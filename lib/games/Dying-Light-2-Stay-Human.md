@@ -3,7 +3,7 @@ class: game
 title: "Dying Light 2: Stay Human"
 igdb-id: 102584
 cover: co65yk
-status: not started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure

@@ -3,7 +3,7 @@ class: game
 title: Grand Theft Auto VI
 igdb-id: 52189
 cover: cocv1v
-status: not started
+status: started
 game-genre:
   - Shooter
   - Racing
@@ -31,7 +31,7 @@ game-themes:
 player-perspective:
   - First person
   - Third person
-platform: PC
+platform: PS5
 engine: RAGE
 developer:
   - "[[Rockstar-Games]]"
@@ -41,7 +41,7 @@ publisher:
 director:
 release: 2026-11-19
 release-precision: day
-release-human: "Nov 19, 2026"
+release-human: Nov 19, 2026
 ---
 
 # Gameplay

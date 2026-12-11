@@ -3,7 +3,7 @@ class: game
 title: Castle Crashers
 igdb-id: 3153
 cover: coaskv
-status: started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -140,7 +140,7 @@ game-genre-tags:
 player-perspective:
   - Side view
 platform: PC
-engine: 
+engine:
 developer:
   - "[[The-Behemoth]]"
 publisher:

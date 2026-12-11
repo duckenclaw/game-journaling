@@ -3,7 +3,7 @@ class: game
 title: "Session: Skate Sim"
 igdb-id: 75694
 cover: co8851
-status: started
+status: finished
 game-genre:
   - Simulator
   - Sport

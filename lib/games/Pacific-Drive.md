@@ -3,7 +3,7 @@ class: game
 title: Pacific Drive
 igdb-id: 217592
 cover: co7t2e
-status: started
+status: finished
 game-genre:
   - Simulator
   - Adventure

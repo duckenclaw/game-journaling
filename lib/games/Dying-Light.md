@@ -3,7 +3,7 @@ class: game
 title: Dying Light
 igdb-id: 3042
 cover: co65yq
-status: started
+status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)

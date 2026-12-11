@@ -3,7 +3,7 @@ class: game
 title: "Wolfenstein II: The New Colossus"
 cover: co21c5
 igdb-id: 36952
-status: started
+status: finished
 game-genre:
   - Shooter
   - Adventure

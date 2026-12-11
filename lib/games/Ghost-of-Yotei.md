@@ -3,7 +3,7 @@ class: game
 title: Ghost of Yotei
 igdb-id: 317627
 cover: co9coo
-status: started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure

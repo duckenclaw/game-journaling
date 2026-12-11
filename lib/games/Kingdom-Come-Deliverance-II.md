@@ -3,7 +3,7 @@ class: game
 title: "Kingdom Come: Deliverance II"
 igdb-id: 298526
 cover: co8qmv
-status: not started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Simulator

@@ -3,7 +3,7 @@ class: game
 title: Ghost of Tsushima
 igdb-id: 75235
 cover: co2crj
-status: started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -28,7 +28,7 @@ game-genre-tags:
 player-perspective:
   - Third person
 platform: PS5
-engine: 
+engine:
 developer:
   - "[[Sucker-Punch-Productions]]"
 publisher:

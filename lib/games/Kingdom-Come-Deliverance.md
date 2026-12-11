@@ -3,7 +3,7 @@ class: game
 title: "Kingdom Come: Deliverance"
 igdb-id: 4843
 cover: co4aqi
-status: started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Simulator

@@ -3,7 +3,7 @@ class: game
 title: "Anno: Mutationem"
 igdb-id: 106980
 cover: co6vn1
-status: started
+status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up

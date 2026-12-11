@@ -3,7 +3,7 @@ class: game
 title: Pseudoregalia
 igdb-id: 242148
 cover: co7tz1
-status: started
+status: finished
 game-genre:
   - Platform
   - Adventure
@@ -17,7 +17,7 @@ game-genre-tags:
 player-perspective:
   - Third person
 platform: PC
-engine: 
+engine:
 developer:
   - "[[rittzler]]"
 publisher:
