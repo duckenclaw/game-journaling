@@ -180,10 +180,17 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 
 ## Deployment (Railway)
 
-`railway.json` builds with `npm run build`, runs `db:migrate` before each deploy and serves
-`npm start`, which pulls `lib/` from GitHub and syncs before starting the server
-(health-checked at `/healthz`). `watchPatterns` limits rebuilds to code changes, so content
-pushes don't redeploy.
+The service settings live in `.railway/railway.ts` (Railway Infrastructure as Code): build with
+`npm run build`, run `db:migrate` before each deploy, and serve `npm start`, which pulls `lib/`
+from GitHub and syncs before starting the server (health-checked at `/healthz`). `watchPatterns`
+limits rebuilds to code changes, so content pushes don't redeploy.
+
+Railway doesn't read this file on deploy. After editing it, preview and apply the change:
+
+```bash
+railway config plan
+railway config apply
+```
 
 Service variables:
 

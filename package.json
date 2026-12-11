@@ -2,7 +2,7 @@
   "name": "game-journaling",
   "version": "1.0.0",
   "type": "module",
-  "description": "Game design journal and game-mechanics wiki: markdown + IGDB \u2192 Postgres \u2192 wiki.duckenclaw.eu",
+  "description": "Game design journal and game-mechanics wiki: markdown + IGDB → Postgres → wiki.duckenclaw.eu",
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router build",
@@ -52,6 +52,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.9",
+    "railway": "^3.22.0",
     "typescript": "^5.9.3",
     "vite": "^8.3.4",
     "vite-tsconfig-paths": "^6.1.1"
