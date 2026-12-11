@@ -1,5 +1,6 @@
 import { z } from "zod/v4";
 import { parseWikiLink } from "./wiki-link.js";
+import { ENTITY_KINDS, MECHANIC_CATEGORIES } from "../content/categories.js";
 
 // ──────────────────────────────────────────────
 // Shared transforms
@@ -61,24 +62,38 @@ const platformSchema = z
 // Entity schemas
 // ──────────────────────────────────────────────
 
+/** Optional trimmed string; empty becomes null */
+const optionalText = z
+  .union([z.string(), z.number()])
+  .optional()
+  .nullable()
+  .transform((v) => (v == null ? null : String(v).trim() || null));
+
 export const gameFrontmatterSchema = z.object({
   class: z.literal("game"),
+  title: optionalText,
+  "igdb-id": z.coerce.number().int().positive().optional().nullable().catch(null),
+  cover: optionalText,
+  "bgg-id": z.coerce.number().int().positive().optional().nullable().catch(null),
+  image: optionalText,
   status: statusSchema,
   "game-genre": optionalStringArray,
   "game-modes": optionalStringArray,
   "game-genre-tags": optionalStringArray,
   "player-perspective": optionalStringArray,
+  designers: optionalStringArray, // people, for tabletop games (video games use director)
   platform: platformSchema,
   engine: z.string().optional().nullable().transform((v) => v?.trim() || null),
   developer: optionalWikiLinkArray,
   publisher: optionalWikiLinkArray,
   director: wikiLinkSchema.optional().nullable(),
   release: z
-    .union([z.string(), z.date()])
+    .union([z.string(), z.date(), z.number()])
     .optional()
     .nullable()
     .transform((val) => {
       if (!val) return null;
+      if (typeof val === "number") return String(val); // a bare year: release: 2001
       if (val instanceof Date) {
         return val.toISOString().split("T")[0];
       }
@@ -121,6 +136,27 @@ export const designerFrontmatterSchema = z
   })
   .passthrough();
 
+export const mechanicFrontmatterSchema = z.object({
+  class: z.literal("mechanic"),
+  title: optionalText,
+  category: z.enum(MECHANIC_CATEGORIES).optional().nullable().transform((v) => v ?? null),
+  aliases: optionalStringArray,
+  tags: optionalStringArray,
+  related: optionalWikiLinkArray,
+});
+
+export const entityFrontmatterSchema = z.object({
+  class: z.enum(ENTITY_KINDS),
+  title: optionalText,
+  game: wikiLinkSchema,
+  mechanics: optionalWikiLinkArray,
+  "variant-of": z
+    .string()
+    .optional()
+    .nullable()
+    .transform((v) => (v ? parseWikiLink(v) : null)),
+});
+
 export const csvRowSchema = z.object({
   name: z.string().transform((v) => v.trim()),
   status: statusSchema,
@@ -140,4 +176,6 @@ export type GameFrontmatter = z.output<typeof gameFrontmatterSchema>;
 export type StudioFrontmatter = z.output<typeof studioFrontmatterSchema>;
 export type PublisherFrontmatter = z.output<typeof publisherFrontmatterSchema>;
 export type DesignerFrontmatter = z.output<typeof designerFrontmatterSchema>;
+export type MechanicFrontmatter = z.output<typeof mechanicFrontmatterSchema>;
+export type EntityFrontmatter = z.output<typeof entityFrontmatterSchema>;
 export type CsvRow = z.output<typeof csvRowSchema>;

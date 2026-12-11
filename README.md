@@ -1,141 +1,209 @@
 # Game Journaling
 
-A TypeScript-powered knowledge base for game design journaling, built on interlinked markdown and Obsidian. The project creates a collection of interconnected markdown files documenting games, studios, publishers, and designers — with game metadata auto-populated from the IGDB API.
+A game design journal and game-mechanics wiki. Games and mechanics are written as interlinked
+markdown (editable in Obsidian), game metadata and cover art come from the IGDB API, and the
+whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**.
 
-## Features
+- `/u/sen`: every game played, being played, owned or planned, with filters
+- `/games/:slug`: a game's details, review and the mechanics written up for it
+- `/games/:slug/:name`: an enemy, boss or obstacle of that game, and the mechanics it uses
+- `/mechanics` and `/mechanics/:slug`: a mechanic's definition and how each game uses it
+- `/admin`: owner-only page to add games and create mechanic and entity pages
 
-**Current:**
-- Markdown templates for games, studios, and publishers with structured YAML frontmatter
-- CSV catalog of ~422 games with status tracking
-- Obsidian vault with Dataview plugin for queryable views
-- Bidirectional wiki-link references between all entity types
-- One fully documented example (`Atomic-Heart.md`) demonstrating the target format
-
-**Planned:**
-- TypeScript CLI to parse the CSV and batch-generate markdown files
-- IGDB API integration to auto-fill game metadata (genres, modes, engine, release date, etc.)
-- Auto-generation of studio and publisher files with back-links to their games
-- Designer/director file generation
-- Game mechanics pages interlinked across titles (e.g., a "Horse Riding" page linked from both Witcher 3 and Red Dead Redemption 2)
-- Web frontend (Docusaurus or similar) for publishing beyond Obsidian
-
-
-## Project Structure
+## How it fits together
 
 ```
-game-journaling/
-├── .env.example              # Twitch API credentials template
-├── lib/
-│   ├── games.csv             # Master game list (name, status, platform, notes)
-│   ├── games/                # Generated game markdown files
-│   ├── studios/              # Studio markdown files
-│   ├── publishers/           # Publisher markdown files
-│   ├── designers/            # Designer/director markdown files
-│   └── templates/            # Markdown templates
-│       ├── game-template.md
-│       ├── studio-template.md
-│       └── publisher-template.md
-└── .obsidian/                # Obsidian vault config (gitignored)
+Obsidian (laptop) ⇄ Obsidian Git ⇄ GitHub (lib/) ──push webhook──▶ server pulls lib/ → sync → Postgres
+                                        ▲                                                     │
+                     /admin commits ────┘                          React Router app (SSR) ◀───┘
+lib/games.csv ──generate──▶ lib/games/*.md          IGDB / BoardGameGeek ──▶ generators
 ```
 
-## Prerequisites
-
-- [Node.js](https://nodejs.org/) >= 18
-- A [Twitch Developer](https://dev.twitch.tv/console) account (for IGDB API access)
-- [Obsidian](https://obsidian.md/) (recommended for viewing/editing the vault)
+Markdown in `lib/` is the source of truth: every sync makes the database match it. Content
+changes don't redeploy the app: a push to GitHub triggers a webhook, the server downloads
+`lib/` and syncs in a few seconds. The schema is already multi-user (statuses live in per-user
+`library_entries`, write-ups have an `author_id`), so accounts and in-browser editing can come
+later without reshaping data.
 
 ## Setup
 
-1. Clone the repository:
-   ```bash
-   git clone <repo-url>
-   cd game-journaling
-   ```
+```bash
+npm install
+cp .env.example .env          # Twitch/IGDB credentials, BGG token, DATABASE_URL
+docker compose up -d          # local Postgres on :5432
+npm run db:migrate
+npm run sync
+npm run dev                   # http://localhost:5173
+```
 
-2. Copy the environment template and fill in your Twitch API credentials:
-   ```bash
-   cp .env.example .env
-   ```
-   - `TWITCH_CLIENT_ID` — from the [Twitch Developer Console](https://dev.twitch.tv/console)
-   - `TWITCH_CLIENT_SECRET` — from the Twitch Developer Console
-   - `TWITCH_GRANT_TYPE` — leave as `client_credentials`
+## Writing
 
-3. Open the project root as an Obsidian vault to browse the markdown files.
+### What goes where
 
-## File Format
+| Page | File | Scope | What it is |
+|---|---|---|---|
+| Mechanic | `lib/mechanics/<Name>.md` | many games | a rule, verb or pattern: definition plus per-game notes |
+| Enemy / boss / obstacle | `lib/entities/<Game>/<Name>.md` | one game | an in-world thing; lists the mechanics it uses |
+| Game | `lib/games/<Game>.md` | one game | metadata, review and notes; can also hold per-game mechanic notes |
 
-### Conventions
+Rule of thumb: **if it has an in-world identity (a name, a look), it's an entity; if it's a
+rule, it's a mechanic.** "Breakable platforms" is a mechanic note; Neva's "Portal Mouth" is an
+obstacle that uses [[Momentum-Portal]] and [[Movement-Refresh]]. `lib/games/Neva.md` and
+`lib/entities/Neva/` are the worked example. Templates for every type are in `lib/templates/`.
 
-- **Filenames:** `Capitalized-Hyphen-Separated.md` (e.g., `Atomic-Heart.md`, `Focus-Entertainment.md`)
-- **Cross-references:** Quoted Obsidian wiki-links in YAML frontmatter — `"[[File-Name]]"`
-- **Status values:** `finished`, `started`, `bought`, `not started`
-- **Dates:** `YYYY-MM-DD`
+### Mechanics
 
-### Game Files
+```bash
+npm run new:mechanic "Horse Riding"     # → lib/mechanics/Horse-Riding.md
+```
 
-YAML frontmatter fields:
+```markdown
+---
+class: mechanic
+title: Horse Riding
+category: player-move
+aliases: [Mounts]
+tags: [traversal]
+related: ["[[Fast-Travel]]"]
+---
+# Definition
+What the mechanic is, independent of any game.
 
-| Field              | Type     | Description                              |
-|--------------------|----------|------------------------------------------|
-| class              | string   | Always `game`                            |
-| status             | string   | `finished` / `started` / `bought` / `not started` |
-| game-genre         | string[] | Genres (e.g., Shooter, RPG, Adventure)   |
-| game-modes         | string[] | Modes (e.g., Single player, Multiplayer) |
-| game-genre-tags    | string[] | Tags (e.g., Open world, Science fiction) |
-| player-perspective | string[] | Camera (e.g., First person, Third person)|
-| platform           | string   | PC, PS5, VR, Nintendo Switch, etc.       |
-| engine             | string   | Game engine name                         |
-| developer          | string[] | Wiki-links to studio files               |
-| publisher          | string[] | Wiki-links to publisher files            |
-| director           | string   | Wiki-link to designer file               |
-| release            | string   | Release date (YYYY-MM-DD)                |
+# Games
+## [[Red-Dead-Redemption-2]]
+How this game uses it.
+```
 
-Content sections: `# Gameplay`, `# Synopsis`, `# Review`, `## Notes`
+`category` groups mechanics on game pages and the mechanics index: `system` (health,
+resources), `player-move`, `combat`, `companion`, `environment` or `enemy-behaviour`.
 
-### Studio Files
+Per-game notes can live in either place:
 
-| Field    | Type     | Description                              |
-|----------|----------|------------------------------------------|
-| class    | string   | Always `studio`                          |
-| director | string   | Wiki-link to director/designer file      |
-| games    | string[] | Wiki-links to game files                 |
-| studios  | string[] | Wiki-links to related studios            |
+- in the mechanic file, as `## [[Game-File-Name]]` under `# Games`;
+- in the game file, as `## [[Mechanic-File-Name]]` under `# Mechanics`, handy when journaling one
+  game. A bare `[[Mechanic]]` line there (or `- [[Mechanic]]`) just marks it as used. A mechanic
+  without a file yet still gets a placeholder page, so you can list them first and write later.
 
-### Publisher Files
+If both places have a note for the same pair, the mechanic file's wins (sync warns).
 
-| Field   | Type     | Description                              |
-|---------|----------|------------------------------------------|
-| class   | string   | Always `publisher`                       |
-| games   | string[] | Wiki-links to game files                 |
-| studios | string[] | Wiki-links to studio files               |
+### Enemies, bosses and obstacles
 
-## CSV Format (`lib/games.csv`)
+```markdown
+---
+class: enemy            # or boss, obstacle
+title: Darkness Mask
+game: "[[Neva]]"
+mechanics:
+  - "[[Burrow-Teleport]]"
+  - "[[Arcing-Projectile]]"
+variant-of:             # another entity of the same game, e.g. "[[Darkness-Mask]]"
+---
+# Description
+# Behaviour
+# Counterplay
+# Notes
+```
 
-The master game list with columns:
+All sections are optional. The mechanic pages list every entity that uses them.
 
-| Column   | Description                                          |
-|----------|------------------------------------------------------|
-| name     | Game title                                           |
-| status   | `finished`, `started`, `bought`, or `not started`    |
-| platform | PC, PS5, VR, Nintendo Switch, Xbox 360, PSP, Mobile, Tabletop |
-| notes    | Optional freeform notes                              |
+### Games
 
-## Usage (Planned)
+Personal parts of a game file (`status`, `platform`, `# Review` and `## Notes`) are your
+library entry. `# Gameplay` and `# Synopsis` are the IGDB summary.
 
-Once the TypeScript CLI is implemented, the intended workflow will be:
+| Field | Description |
+|---|---|
+| `title` | Display title from IGDB (the filename loses punctuation) |
+| `igdb-id`, `cover` | IGDB game id and cover `image_id` |
+| `bgg-id`, `image`, `designers` | Tabletop games: BoardGameGeek id, image URL, designer names |
+| `status` | `finished` / `started` / `bought` / `not started` |
+| `platform`, `engine`, `release`, `release-precision`, `release-human` | |
+| `game-genre`, `game-modes`, `game-genre-tags`, `player-perspective` | lists |
+| `developer`, `publisher`, `director` | `"[[Wiki-Links]]"` to studio/publisher/designer files |
 
-1. Add games to `lib/games.csv`
-2. Run the CLI tool to fetch metadata from IGDB and generate markdown files
-3. Open the Obsidian vault to browse, edit, and annotate games
-4. Use Dataview queries to filter and sort games by status, genre, platform, etc.
-5. Write mechanic pages and link them across game files
+## Editing from anywhere
 
-## Roadmap
+### Obsidian on your laptop
 
-1. **Template design & catalog** — Markdown templates, CSV game list, Obsidian vault *(done)*
-2. **TypeScript project setup** — `package.json`, `tsconfig.json`, build tooling
-3. **CSV parser + markdown generator** — Create game files from CSV entries
-4. **IGDB API integration** — Auto-fill metadata from the IGDB API
-5. **Studio/publisher auto-generation** — Create entity files with back-links
-6. **Game mechanics cross-linking** — Shared mechanic pages across titles
-7. **Web frontend** — Publish the vault as a browsable website
+1. Clone the repo: `git clone https://github.com/duckenclaw/game-journaling.git`.
+2. In Obsidian, *Open folder as vault* and pick the repo's `lib/` folder.
+3. Install the community plugin **Obsidian Git**. In its settings set *Custom base path (Git
+   repository path)* to `..`, and turn on auto pull on startup, and auto commit-and-sync
+   every few minutes.
+
+Each push reaches the site through the webhook, usually within seconds. Pull before editing
+on another machine; Obsidian Git does it on startup.
+
+### Admin page
+
+`/admin` (needs `ADMIN_PASSWORD` and `SESSION_SECRET`; without them it doesn't exist):
+
+- **Add game**: search IGDB or BoardGameGeek, pick a result, set status and platform. It
+  writes the game, studio and publisher files and the `games.csv` row. Using an existing list
+  name refreshes that game and keeps its Review and Notes.
+- **New mechanic** and **New enemy / obstacle**: create files from the templates.
+- **Pull & sync now**, plus the last sync's warnings.
+
+With GitHub configured, every change is one commit on `main` (Obsidian picks it up on its
+next pull) and the site updates right away. Without it (local dev), files are written to
+`lib/` directly.
+
+## Finding the right game
+
+IGDB search is fuzzy ("No More Heroes 2" also finds Guitar Hero II), so lookups combine a full-text
+and a prefix query, drop DLC, packs, bundles and mods, and rank by name match and then rating
+count. A match is only taken automatically when it clearly wins; otherwise you get a picker
+(or, with `--auto`, a list to go through later). When a game's file turns out to have been
+generated from a different game, the backfill prints a `generate:single … --igdb-id` command;
+regenerating keeps everything from `# Review` on.
+
+Tabletop games use the same ranking against BoardGameGeek (board games and RPG books), using
+BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
+(register at <https://boardgamegeek.com/applications>), and its terms ask for a
+"Powered by BGG" credit, which is in the footer.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | Web app (React Router, SSR) |
+| `npm run sync` | Load `lib/` into Postgres; prints changes and broken links |
+| `npm run refresh` | Pull `lib/` from GitHub (if configured) and sync, as at boot |
+| `npm run db:generate` / `db:migrate` | Create / apply Drizzle migrations after editing `src/db/schema.ts` |
+| `npm run generate` | Create markdown for every CSV game from IGDB |
+| `npm run generate:single "Name"` | One game, with a picker (`--igdb-id 123` to skip it) |
+| `npm run backfill:igdb` | Add `title`/`igdb-id`/`cover` to older files (`-- --auto` for clear matches only) |
+| `npm run generate:tabletop` | Board games and TTRPGs (CSV platform `Tabletop`) from BoardGameGeek; `-- "Name" --bgg-id 123` for one |
+| `npm run new:mechanic "Name"` | New mechanic file from the template |
+| `npm run calendar` | Add upcoming releases to Apple Calendar |
+| `npm run typecheck` | Route typegen + `tsc` |
+
+## Deployment (Railway)
+
+`railway.json` builds with `npm run build`, runs `db:migrate` before each deploy and serves
+`npm start`, which pulls `lib/` from GitHub and syncs before starting the server
+(health-checked at `/healthz`). `watchPatterns` limits rebuilds to code changes, so content
+pushes don't redeploy.
+
+Service variables:
+
+| Variable | Value |
+|---|---|
+| `DATABASE_URL` | from the Postgres plugin |
+| `GITHUB_TOKEN` | fine-grained token: only this repository, *Contents* read and write |
+| `GITHUB_REPO`, `GITHUB_BRANCH` | `duckenclaw/game-journaling`, `main` |
+| `GITHUB_WEBHOOK_SECRET` | random string, the same as in the webhook below |
+| `CONTENT_DIR` | `/tmp/content` |
+| `ADMIN_PASSWORD`, `SESSION_SECRET` | for `/admin` (`openssl rand -hex 32` for the secret) |
+| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
+| `WIKI_OWNER` | optional, default `sen` |
+
+Webhook: in the GitHub repo, *Settings → Webhooks → Add webhook*. Payload URL
+`https://wiki.duckenclaw.eu/hooks/github`, content type `application/json`, the secret above,
+*Just the push event*.
+
+If GitHub can't be reached at boot, the server syncs the `lib/` that was in the build and
+starts anyway. A sync never runs against an empty folder.
+
+Domain: in Railway, add the custom domain `wiki.duckenclaw.eu`, then in Namecheap add a
+`CNAME` record for host `wiki` pointing at the target Railway shows.

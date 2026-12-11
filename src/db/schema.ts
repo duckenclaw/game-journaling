@@ -1,123 +1,273 @@
-import { sqliteTable, text, integer, index, primaryKey } from "drizzle-orm/sqlite-core";
-import { sql } from "drizzle-orm";
+import {
+  pgTable,
+  pgEnum,
+  type AnyPgColumn,
+  serial,
+  integer,
+  text,
+  timestamp,
+  index,
+  primaryKey,
+} from "drizzle-orm/pg-core";
+import { ENTITY_KINDS } from "../content/categories";
+
+// Every entity has a surrogate id and a unique slug, so pages can be renamed and many
+// people can write about the same game without the slug being the identity.
+
+const timestamps = {
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+};
+
+// ──────────────────────────────────────────────
+// Users
+// ──────────────────────────────────────────────
+
+/** Only the owner exists for now; accounts and auth come later. */
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  handle: text("handle").notNull().unique(), // URL handle, e.g. "sen" → /u/sen
+  displayName: text("display_name"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
 
 // ──────────────────────────────────────────────
 // Entity tables
 // ──────────────────────────────────────────────
 
-export const games = sqliteTable(
+export const designers = pgTable("designers", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  overviewMd: text("overview_md"),
+  sourceFile: text("source_file"),
+  ...timestamps,
+});
+
+export const studios = pgTable("studios", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  directorId: integer("director_id").references(() => designers.id, { onDelete: "set null" }),
+  overviewMd: text("overview_md"),
+  sourceFile: text("source_file"),
+  ...timestamps,
+});
+
+export const publishers = pgTable("publishers", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  overviewMd: text("overview_md"),
+  sourceFile: text("source_file"),
+  ...timestamps,
+});
+
+/** Facts about a game, shared by everyone. Personal status lives in library_entries. */
+export const games = pgTable(
   "games",
   {
-    slug: text("slug").primaryKey(), // filename stem, e.g. "Atomic-Heart"
+    id: serial("id").primaryKey(),
+    slug: text("slug").notNull().unique(), // filename stem, e.g. "Atomic-Heart"
+    title: text("title").notNull(),
+    igdbId: integer("igdb_id").unique(),
+    coverImageId: text("cover_image_id"), // IGDB image_id for images.igdb.com
+    bggId: integer("bgg_id").unique(), // BoardGameGeek thing id, for tabletop games
+    imageUrl: text("image_url"), // full cover URL when it isn't an IGDB image (BGG)
 
-    // Frontmatter scalars
-    status: text("status"), // "finished" | "started" | "bought" | "not started"
-    platform: text("platform"),
     engine: text("engine"),
     release: text("release"), // YYYY-MM-DD
     releasePrecision: text("release_precision"), // day | month | quarter | year | tba
     releaseHuman: text("release_human"), // e.g. "Q4 2026"
-    director: text("director"), // designer slug, e.g. "Robert-Bagratuni"
+    directorId: integer("director_id").references(() => designers.id, { onDelete: "set null" }),
 
-    // Frontmatter arrays (stored as JSON text)
-    gameGenre: text("game_genre", { mode: "json" }).$type<string[]>(),
-    gameModes: text("game_modes", { mode: "json" }).$type<string[]>(),
-    gameGenreTags: text("game_genre_tags", { mode: "json" }).$type<string[]>(),
-    playerPerspective: text("player_perspective", { mode: "json" }).$type<string[]>(),
+    genres: text("genres").array().notNull().default([]),
+    modes: text("modes").array().notNull().default([]),
+    tags: text("tags").array().notNull().default([]),
+    perspectives: text("perspectives").array().notNull().default([]),
+    designers: text("designers").array().notNull().default([]), // tabletop: people from BGG
 
-    // Content sections
-    gameplayText: text("gameplay_text"),
-    synopsisText: text("synopsis_text"),
-    reviewText: text("review_text"),
-    notesText: text("notes_text"),
+    gameplayMd: text("gameplay_md"),
+    synopsisMd: text("synopsis_md"),
 
-    // Sync metadata
-    sourceFile: text("source_file").notNull(),
-    lastSyncedAt: integer("last_synced_at", { mode: "timestamp_ms" })
+    sourceFile: text("source_file"),
+    ...timestamps,
+  },
+  (table) => [index("games_release_idx").on(table.release)],
+);
+
+export const gameStatus = pgEnum("game_status", ["finished", "started", "bought", "not started"]);
+
+/** One person's relationship with a game: their status, platform and review. */
+export const libraryEntries = pgTable(
+  "library_entries",
+  {
+    userId: integer("user_id")
       .notNull()
-      .default(sql`(unixepoch() * 1000)`),
+      .references(() => users.id, { onDelete: "cascade" }),
+    gameId: integer("game_id")
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    status: gameStatus("status"),
+    platform: text("platform"),
+    reviewMd: text("review_md"),
+    notesMd: text("notes_md"),
+    ...timestamps,
   },
   (table) => [
-    index("games_status_idx").on(table.status),
-    index("games_platform_idx").on(table.platform),
-    index("games_release_idx").on(table.release),
+    primaryKey({ columns: [table.userId, table.gameId] }),
+    index("library_entries_status_idx").on(table.userId, table.status),
   ],
 );
 
-export const studios = sqliteTable("studios", {
-  slug: text("slug").primaryKey(),
-  director: text("director"), // designer slug
-
-  overviewText: text("overview_text"),
-
-  sourceFile: text("source_file").notNull(),
-  lastSyncedAt: integer("last_synced_at", { mode: "timestamp_ms" })
-    .notNull()
-    .default(sql`(unixepoch() * 1000)`),
+export const mechanics = pgTable("mechanics", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  aliases: text("aliases").array().notNull().default([]),
+  tags: text("tags").array().notNull().default([]),
+  /** One of MECHANIC_CATEGORIES; free text in the DB so new categories need no migration. */
+  category: text("category"),
+  definitionMd: text("definition_md"),
+  createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
+  sourceFile: text("source_file"),
+  ...timestamps,
 });
 
-export const publishers = sqliteTable("publishers", {
-  slug: text("slug").primaryKey(),
+// drizzle-kit loads this file with a plain require, so imports here stay extensionless.
+export { MECHANIC_CATEGORIES, type MechanicCategory } from "../content/categories";
 
-  overviewText: text("overview_text"),
+/** Things with an in-world identity that belong to one game: enemies, bosses, obstacles. */
+export const entityKind = pgEnum("entity_kind", ENTITY_KINDS);
 
-  sourceFile: text("source_file").notNull(),
-  lastSyncedAt: integer("last_synced_at", { mode: "timestamp_ms" })
-    .notNull()
-    .default(sql`(unixepoch() * 1000)`),
-});
-
-export const designers = sqliteTable("designers", {
-  slug: text("slug").primaryKey(),
-
-  overviewText: text("overview_text"),
-
-  sourceFile: text("source_file").notNull(),
-  lastSyncedAt: integer("last_synced_at", { mode: "timestamp_ms" })
-    .notNull()
-    .default(sql`(unixepoch() * 1000)`),
-});
+export const entities = pgTable(
+  "entities",
+  {
+    id: serial("id").primaryKey(),
+    /** "<Game>/<Name>", from lib/entities/<Game>/<Name>.md */
+    slug: text("slug").notNull().unique(),
+    gameId: integer("game_id")
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    kind: entityKind("kind").notNull(),
+    title: text("title").notNull(),
+    variantOfId: integer("variant_of_id").references((): AnyPgColumn => entities.id, { onDelete: "set null" }),
+    descriptionMd: text("description_md"),
+    behaviourMd: text("behaviour_md"),
+    counterplayMd: text("counterplay_md"),
+    notesMd: text("notes_md"),
+    authorId: integer("author_id").references(() => users.id, { onDelete: "set null" }),
+    sourceFile: text("source_file"),
+    ...timestamps,
+  },
+  (table) => [index("entities_game_idx").on(table.gameId)],
+);
 
 // ──────────────────────────────────────────────
-// Junction tables (many-to-many relationships)
+// Junction tables
 // ──────────────────────────────────────────────
+
+/** How a mechanic is used in a specific game: the core unit of the wiki. */
+export const gameMechanics = pgTable(
+  "game_mechanics",
+  {
+    gameId: integer("game_id")
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    mechanicId: integer("mechanic_id")
+      .notNull()
+      .references(() => mechanics.id, { onDelete: "cascade" }),
+    bodyMd: text("body_md"),
+    authorId: integer("author_id").references(() => users.id, { onDelete: "set null" }),
+    ...timestamps,
+  },
+  (table) => [
+    primaryKey({ columns: [table.gameId, table.mechanicId] }),
+    index("game_mechanics_mechanic_idx").on(table.mechanicId),
+  ],
+);
+
+export const mechanicRelations = pgTable(
+  "mechanic_relations",
+  {
+    mechanicId: integer("mechanic_id")
+      .notNull()
+      .references(() => mechanics.id, { onDelete: "cascade" }),
+    relatedId: integer("related_id")
+      .notNull()
+      .references(() => mechanics.id, { onDelete: "cascade" }),
+  },
+  (table) => [primaryKey({ columns: [table.mechanicId, table.relatedId] })],
+);
 
 /** game <-> studio (from game.developer AND studio.games) */
-export const gameDevelopers = sqliteTable(
+export const gameDevelopers = pgTable(
   "game_developers",
   {
-    gameSlug: text("game_slug").notNull(),
-    studioSlug: text("studio_slug").notNull(),
+    gameId: integer("game_id")
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    studioId: integer("studio_id")
+      .notNull()
+      .references(() => studios.id, { onDelete: "cascade" }),
   },
-  (table) => [primaryKey({ columns: [table.gameSlug, table.studioSlug] })],
+  (table) => [primaryKey({ columns: [table.gameId, table.studioId] })],
 );
 
 /** game <-> publisher (from game.publisher AND publisher.games) */
-export const gamePublishers = sqliteTable(
+export const gamePublishers = pgTable(
   "game_publishers",
   {
-    gameSlug: text("game_slug").notNull(),
-    publisherSlug: text("publisher_slug").notNull(),
+    gameId: integer("game_id")
+      .notNull()
+      .references(() => games.id, { onDelete: "cascade" }),
+    publisherId: integer("publisher_id")
+      .notNull()
+      .references(() => publishers.id, { onDelete: "cascade" }),
   },
-  (table) => [primaryKey({ columns: [table.gameSlug, table.publisherSlug] })],
+  (table) => [primaryKey({ columns: [table.gameId, table.publisherId] })],
 );
 
 /** publisher <-> studio (from publisher.studios) */
-export const publisherStudios = sqliteTable(
+export const publisherStudios = pgTable(
   "publisher_studios",
   {
-    publisherSlug: text("publisher_slug").notNull(),
-    studioSlug: text("studio_slug").notNull(),
+    publisherId: integer("publisher_id")
+      .notNull()
+      .references(() => publishers.id, { onDelete: "cascade" }),
+    studioId: integer("studio_id")
+      .notNull()
+      .references(() => studios.id, { onDelete: "cascade" }),
   },
-  (table) => [primaryKey({ columns: [table.publisherSlug, table.studioSlug] })],
+  (table) => [primaryKey({ columns: [table.publisherId, table.studioId] })],
 );
 
 /** studio <-> studio (from studio.studios — subsidiaries/related) */
-export const relatedStudios = sqliteTable(
+export const relatedStudios = pgTable(
   "related_studios",
   {
-    studioSlug: text("studio_slug").notNull(),
-    relatedStudioSlug: text("related_studio_slug").notNull(),
+    studioId: integer("studio_id")
+      .notNull()
+      .references(() => studios.id, { onDelete: "cascade" }),
+    relatedStudioId: integer("related_studio_id")
+      .notNull()
+      .references(() => studios.id, { onDelete: "cascade" }),
   },
-  (table) => [primaryKey({ columns: [table.studioSlug, table.relatedStudioSlug] })],
+  (table) => [primaryKey({ columns: [table.studioId, table.relatedStudioId] })],
 );
+
+/** entity <-> mechanic (from entity.mechanics) */
+export const entityMechanics = pgTable(
+  "entity_mechanics",
+  {
+    entityId: integer("entity_id")
+      .notNull()
+      .references(() => entities.id, { onDelete: "cascade" }),
+    mechanicId: integer("mechanic_id")
+      .notNull()
+      .references(() => mechanics.id, { onDelete: "cascade" }),
+  },
+  (table) => [
+    primaryKey({ columns: [table.entityId, table.mechanicId] }),
+    index("entity_mechanics_mechanic_idx").on(table.mechanicId),
+  ],
+);
+
+export type EntityKind = (typeof entityKind.enumValues)[number];
+export type GameStatus = (typeof gameStatus.enumValues)[number];

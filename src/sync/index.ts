@@ -1,38 +1,42 @@
 import "dotenv/config";
-import { syncAll } from "./sync-engine.js";
+import { db, pool } from "../db/index.js";
+import { syncAll, type EntityCounts } from "./sync-engine.js";
 
-const DATABASE_URL = process.env.DATABASE_URL ?? "data/game-journaling.db";
+const OWNER = process.env.WIKI_OWNER ?? "sen";
 
 console.log("=== Game Journaling Sync ===");
-console.log(`Database: ${DATABASE_URL}\n`);
+console.log(`Owner: ${OWNER}\n`);
 
-const report = syncAll(DATABASE_URL);
+const report = await syncAll(db, OWNER);
+await pool.end();
 
 // ── Print results ─────────────────────────────
 
-console.log("\n=== Sync Complete ===\n");
+const fmt = (c: EntityCounts) =>
+  `+${c.created} ~${c.updated} =${c.unchanged}` + (c.deleted ? ` -${c.deleted}` : "");
 
-console.log(`  Games:      ${report.gamesProcessed}`);
-console.log(`  Studios:    ${report.studiosProcessed}`);
-console.log(`  Publishers: ${report.publishersProcessed}`);
-console.log(`  Designers:  ${report.designersProcessed}`);
-console.log();
-console.log(`  Created: ${report.created}`);
-console.log(`  Updated: ${report.updated}`);
-console.log(`  Unchanged: ${report.unchanged}`);
+console.log("\n=== Sync Complete ===  (+created ~updated =unchanged -deleted)\n");
+for (const [type, counts] of Object.entries(report.counts)) {
+  console.log(`  ${type.padEnd(10)} ${fmt(counts)}`);
+}
 
 if (report.changes.length > 0) {
-  console.log(`\n  Changes detected (${report.changes.length}):`);
-  for (const c of report.changes) {
-    console.log(`    [${c.entityType}] ${c.entity}.${c.field}: ${c.oldValue} → ${c.newValue}`);
+  console.log(`\n  Changes (${report.changes.length}):`);
+  for (const c of report.changes.slice(0, 50)) {
+    console.log(`    [${c.entityType}] ${c.entity}: ${c.fields.join(", ")}`);
   }
+  if (report.changes.length > 50) console.log(`    …and ${report.changes.length - 50} more`);
+}
+
+if (report.warnings.length > 0) {
+  console.log(`\n  Warnings (${report.warnings.length}):`);
+  for (const w of report.warnings) console.log(`    ${w}`);
 }
 
 if (report.errors.length > 0) {
   console.log(`\n  Errors (${report.errors.length}):`);
-  for (const err of report.errors) {
-    console.log(`    ${err}`);
-  }
+  for (const err of report.errors) console.log(`    ${err}`);
+  process.exitCode = 1;
 }
 
 console.log();

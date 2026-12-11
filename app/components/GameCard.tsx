@@ -1,0 +1,33 @@
+import { Link } from "react-router";
+import { STATUS_LABELS } from "../lib/format";
+import { Cover } from "./Cover";
+
+interface Props {
+  slug: string;
+  title: string;
+  cover: string | null;
+  image?: string | null;
+  status?: string | null;
+  platform?: string | null;
+  mechanicCount?: number;
+}
+
+export function GameCard({ slug, title, cover, image, status, platform, mechanicCount = 0 }: Props) {
+  return (
+    <Link className="card" to={`/games/${slug}`}>
+      <Cover id={cover} src={image} title={title} />
+      {mechanicCount > 0 && (
+        <span className="card-badge" title={`${mechanicCount} mechanic write-up${mechanicCount === 1 ? "" : "s"}`}>
+          {mechanicCount}
+        </span>
+      )}
+      <span className="card-title">{title}</span>
+      {(status || platform) && (
+        <span className="card-meta">
+          {status && <span className={`dot dot-${status.replace(" ", "-")}`} />}
+          {[status && STATUS_LABELS[status], platform].filter(Boolean).join(" · ")}
+        </span>
+      )}
+    </Link>
+  );
+}

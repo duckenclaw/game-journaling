@@ -1,0 +1,171 @@
+import { data, Form, Link, useSubmit } from "react-router";
+import type { Route } from "./+types/library";
+import { GameCard } from "../components/GameCard";
+import { ArticleHeader } from "../components/wiki";
+import { getLibrary, getUser } from "../lib/db.server";
+import { STATUS_LABELS, STATUSES, statusRank } from "../lib/format";
+
+const SORTS = { status: "By status", title: "Title", release: "Newest release", oldest: "Oldest release" } as const;
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const user = await getUser(params.handle);
+  if (!user) throw data(null, { status: 404 });
+
+  const url = new URL(request.url);
+  const status = url.searchParams.get("status") ?? "";
+  const q = url.searchParams.get("q")?.trim() ?? "";
+  const platform = url.searchParams.get("platform") ?? "";
+  const genre = url.searchParams.get("genre") ?? "";
+  const sort = (url.searchParams.get("sort") ?? "status") as keyof typeof SORTS;
+
+  const library = await getLibrary(user.id);
+
+  // Facets come from the whole library so a filter never hides its own options.
+  const platforms = [...new Set(library.map((g) => g.platform).filter((p): p is string => !!p))].sort();
+  const genres = [...new Set(library.flatMap((g) => g.genres))].sort();
+
+  const needle = q.toLowerCase();
+  const matchesFilters = (g: (typeof library)[number]) =>
+    (!needle || g.title.toLowerCase().includes(needle)) &&
+    (!platform || g.platform === platform) &&
+    (!genre || g.genres.includes(genre));
+
+  const filtered = library.filter(matchesFilters);
+  const counts = Object.fromEntries(STATUSES.map((s) => [s, filtered.filter((g) => g.status === s).length]));
+  const games = filtered.filter((g) => !status || g.status === status);
+
+  // getLibrary returns games by title, and sort() is stable, so title stays the tie-break.
+  if (sort === "status") {
+    games.sort((a, b) => statusRank(a.status) - statusRank(b.status));
+  } else if (sort !== "title") {
+    const dir = sort === "release" ? -1 : 1;
+    // Unknown release dates sink to the bottom either way.
+    games.sort((a, b) => (a.release ?? "") === (b.release ?? "") ? 0 : !a.release ? 1 : !b.release ? -1 : a.release < b.release ? -dir : dir);
+  }
+
+  // Only on the All tab: a status tab already shows one status.
+  const playing = status ? [] : filtered.filter((g) => g.status === "started");
+
+  return {
+    user: { handle: user.handle, name: user.displayName ?? user.handle },
+    games,
+    playing,
+    total: filtered.length,
+    counts,
+    platforms,
+    genres,
+    filters: { status, q, platform, genre, sort },
+  };
+}
+
+export function meta({ loaderData: data }: Route.MetaArgs) {
+  if (!data) return [{ title: "Not found · duckenclaw wiki" }];
+  return [
+    { title: `${data.user.name}'s games · duckenclaw wiki` },
+    { name: "description", content: `Every game ${data.user.name} has finished, is playing or plans to play.` },
+  ];
+}
+
+export default function Library({ loaderData }: Route.ComponentProps) {
+  const { user, games, playing, total, counts, platforms, genres, filters } = loaderData;
+  const submit = useSubmit();
+
+  const tabHref = (status: string) => {
+    const params = new URLSearchParams();
+    for (const [k, v] of Object.entries({ ...filters, status })) if (v && !(k === "sort" && v === "status")) params.set(k, v);
+    const qs = params.toString();
+    return qs ? `?${qs}` : ".";
+  };
+
+  return (
+    <article className="article">
+      <ArticleHeader title={`${user.name}'s games`} kicker="Game library" />
+      <p className="lead">
+        Every game {user.name} has finished, is playing, owns or plans to play: {total} in all. A number on a cover
+        means the game has mechanic notes.
+      </p>
+
+      <nav className="tabs" aria-label="Status">
+        <Link to={tabHref("")} aria-current={!filters.status ? "page" : undefined} preventScrollReset>
+          All <span>{total}</span>
+        </Link>
+        {STATUSES.map((s) => (
+          <Link key={s} to={tabHref(s)} aria-current={filters.status === s ? "page" : undefined} preventScrollReset>
+            {STATUS_LABELS[s]} <span>{counts[s]}</span>
+          </Link>
+        ))}
+      </nav>
+
+      <Form
+        // Remount on navigation so the uncontrolled inputs pick up the new URL's values.
+        key={JSON.stringify(filters)}
+        className="filters"
+        method="get"
+        preventScrollReset
+        onChange={(e) => {
+          // Selects apply immediately; the search box waits for Enter or Apply.
+          if ((e.target as HTMLElement).tagName === "SELECT") submit(e.currentTarget, { preventScrollReset: true, replace: true });
+        }}
+      >
+        {filters.status && <input type="hidden" name="status" value={filters.status} />}
+        <label className="field field-grow">
+          <span>Search</span>
+          <input type="search" name="q" defaultValue={filters.q} placeholder="Game title" />
+        </label>
+        <label className="field">
+          <span>Platform</span>
+          <select name="platform" defaultValue={filters.platform}>
+            <option value="">Any</option>
+            {platforms.map((p) => (
+              <option key={p}>{p}</option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Genre</span>
+          <select name="genre" defaultValue={filters.genre}>
+            <option value="">Any</option>
+            {genres.map((g) => (
+              <option key={g}>{g}</option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>Sort</span>
+          <select name="sort" defaultValue={filters.sort}>
+            {Object.entries(SORTS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="button" type="submit">
+          Apply
+        </button>
+      </Form>
+
+      {playing.length > 0 && (
+        <section aria-labelledby="playing-title">
+          <h2 id="playing-title">Currently playing</h2>
+          <div className="gallery">
+            {playing.map((g) => (
+              <GameCard key={g.slug} {...g} />
+            ))}
+          </div>
+        </section>
+      )}
+      {playing.length > 0 && <h2>All games</h2>}
+
+      {games.length ? (
+        <div className="gallery">
+          {games.map((g) => (
+            <GameCard key={g.slug} {...g} />
+          ))}
+        </div>
+      ) : (
+        <p className="empty">No games match these filters.</p>
+      )}
+    </article>
+  );
+}

@@ -2,16 +2,24 @@
   "name": "game-journaling",
   "version": "1.0.0",
   "type": "module",
-  "description": "A TypeScript-powered knowledge base for game design journaling, built on interlinked markdown and Obsidian.",
+  "description": "Game design journal and game-mechanics wiki: markdown + IGDB \u2192 Postgres \u2192 wiki.duckenclaw.eu",
   "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "tsx src/content/refresh.ts && react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:push": "drizzle-kit push",
+    "db:migrate": "tsx src/db/migrate.ts",
     "db:studio": "drizzle-kit studio",
     "sync": "tsx src/sync/index.ts",
     "generate": "tsx src/generate/index.ts",
     "generate:single": "tsx src/generate/index.ts single",
+    "backfill:igdb": "tsx src/generate/backfill-igdb.ts",
+    "generate:tabletop": "tsx src/generate/generate-tabletop.ts",
+    "new:mechanic": "tsx src/generate/new-mechanic.ts",
     "calendar": "tsx src/calendar/index.ts",
-    "dev": "tsx src/index.ts"
+    "cli": "tsx src/index.ts",
+    "refresh": "tsx src/content/refresh.ts"
   },
   "repository": {
     "type": "git",
@@ -19,18 +27,36 @@
   },
   "license": "ISC",
   "dependencies": {
-    "better-sqlite3": "^12.6.2",
+    "@fontsource/nunito": "^5.3.0",
+    "@react-router/node": "^8.4.0",
+    "@react-router/serve": "^8.4.0",
     "dotenv": "^17.3.1",
     "drizzle-orm": "^0.45.1",
+    "fast-xml-parser": "^5.11.2",
     "glob": "^13.0.3",
     "gray-matter": "^4.0.3",
+    "isbot": "^5.2.2",
+    "marked": "^18.1.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "react-router": "^8.4.0",
+    "tar": "^7.5.24",
+    "tsx": "^4.23.15",
     "zod": "^4.3.6"
   },
   "devDependencies": {
-    "@types/better-sqlite3": "^7.6.13",
+    "@react-router/dev": "^8.4.0",
     "@types/node": "^25.2.3",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
     "drizzle-kit": "^0.31.9",
-    "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vite": "^8.3.4",
+    "vite-tsconfig-paths": "^6.1.1"
+  },
+  "engines": {
+    "node": ">=22"
   }
 }
