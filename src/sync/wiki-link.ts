@@ -1,10 +1,11 @@
 /**
  * Parse a wiki-link string like "[[Some-Name]]" into the plain name "Some-Name".
+ * Obsidian aliases and heading anchors are dropped: "[[Some-Name|shown#x]]" → "Some-Name".
  * Returns the input unchanged if it doesn't match the wiki-link pattern.
  */
 export function parseWikiLink(raw: string): string {
   const match = raw.match(/^\[\[(.+)\]\]$/);
-  return match ? match[1] : raw;
+  return match ? match[1].split(/[|#]/)[0].trim() : raw;
 }
 
 /**

@@ -1,12 +1,26 @@
 {
   "version": "7",
-  "dialect": "sqlite",
+  "dialect": "postgresql",
   "entries": [
     {
       "idx": 0,
-      "version": "6",
-      "when": 1771184850905,
-      "tag": "0000_fair_ricochet",
+      "version": "7",
+      "when": 1791802761334,
+      "tag": "0000_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791806191924,
+      "tag": "0001_bgg",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796922706027,
+      "tag": "0002_entities",
       "breakpoints": true
     }
   ]

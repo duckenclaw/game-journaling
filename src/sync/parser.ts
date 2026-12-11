@@ -55,3 +55,24 @@ function splitContentSections(content: string): Record<string, string> {
 
   return sections;
 }
+
+export interface HeadingSection {
+  heading: string;
+  body: string;
+}
+
+/**
+ * Split markdown into sections at one exact heading depth, keeping deeper headings inside
+ * the body. Text before the first heading is dropped.
+ * splitAtDepth("# A\nx\n## B\ny\n# C\nz", 1) → [{A, "x\n## B\ny"}, {C, "z"}]
+ */
+export function splitAtDepth(content: string, depth: number): HeadingSection[] {
+  const headingRegex = new RegExp(`^#{${depth}}\\s+(.+?)\\s*$`, "gm");
+  const matches = [...content.matchAll(headingRegex)];
+
+  return matches.map((match, i) => {
+    const start = match.index! + match[0].length;
+    const end = i + 1 < matches.length ? matches[i + 1].index! : content.length;
+    return { heading: match[1], body: content.slice(start, end).trim() };
+  });
+}

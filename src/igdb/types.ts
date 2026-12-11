@@ -21,6 +21,10 @@ export interface IgdbGame {
   release_dates?: IgdbReleaseDate[];
   /** Game type: 0 main game, 1 DLC, 2 expansion, 3 bundle, 13 pack, etc. */
   game_type?: number;
+  /** Expanded via `cover.image_id`; the id goes into images.igdb.com URLs. */
+  cover?: { id: number; image_id: string };
+  /** Number of user and critic ratings; a good proxy for "the well-known one". */
+  total_rating_count?: number;
 }
 
 /**
@@ -88,6 +92,7 @@ export type ReleasePrecision = "day" | "month" | "quarter" | "year" | "tba";
 export interface ResolvedGameData {
   igdbId: number;
   name: string;
+  coverImageId: string | null;
   genres: string[];
   gameModes: string[];
   playerPerspectives: string[];

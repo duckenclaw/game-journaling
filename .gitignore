@@ -20,8 +20,10 @@ data/*.db-journal
 data/*.db-wal
 data/calendar-events.json
 
-# Generated files
-/lib/games/*
-/lib/publishers/*
-/lib/studios/*
-/lib/designers/*
+# React Router
+/build/
+/.react-router/
+.DS_Store
+
+# Last content sync (src/content/refresh.ts)
+.sync-state.json

@@ -1,0 +1,47 @@
+export {
+  CATEGORY_LABELS,
+  ENTITY_KIND_LABELS,
+  ENTITY_KINDS,
+  MECHANIC_CATEGORIES,
+} from "../../src/content/categories";
+import { CATEGORY_LABELS, MECHANIC_CATEGORIES, type MechanicCategory } from "../../src/content/categories";
+
+/** Label for a mechanic category; uncategorized mechanics go under "Other". */
+export function categoryLabel(category: string | null): string {
+  return CATEGORY_LABELS[category as MechanicCategory] ?? "Other";
+}
+
+/** Group items by mechanic category in display order, "Other" last. */
+export function groupByCategory<T extends { category: string | null }>(items: T[]): { label: string; items: T[] }[] {
+  const order = [...MECHANIC_CATEGORIES, null];
+  return order
+    .map((c) => ({
+      label: categoryLabel(c),
+      items: items.filter((i) => (MECHANIC_CATEGORIES.includes(i.category as MechanicCategory) ? i.category : null) === c),
+    }))
+    .filter((g) => g.items.length);
+}
+
+/** Display order of library statuses; matches the game_status enum. */
+export const STATUSES = ["finished", "started", "bought", "not started"] as const;
+
+/** Rank for sorting by progress: finished first, backlog last; unknown statuses sink. */
+export function statusRank(status: string | null): number {
+  const i = STATUSES.indexOf(status as (typeof STATUSES)[number]);
+  return i === -1 ? STATUSES.length : i;
+}
+
+export const STATUS_LABELS: Record<string, string> = {
+  finished: "Finished",
+  started: "Playing",
+  bought: "Owned",
+  "not started": "Backlog",
+};
+
+export function humanize(slug: string): string {
+  return slug.replace(/-/g, " ");
+}
+
+export function releaseYear(release: string | null): string | null {
+  return release?.slice(0, 4) ?? null;
+}

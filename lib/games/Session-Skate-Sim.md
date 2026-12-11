@@ -1,0 +1,36 @@
+---
+class: game
+title: "Session: Skate Sim"
+igdb-id: 75694
+cover: co8851
+status: started
+game-genre:
+  - Simulator
+  - Sport
+  - Strategy
+  - Indie
+game-modes:
+  - Single player
+game-genre-tags:
+  - crowdfunding - kickstarter
+  - skateboarding
+player-perspective:
+  - Third person
+platform: PC
+engine: Unreal Engine 4
+developer:
+  - "[[Crea-ture-Studios]]"
+publisher:
+  - "[[Nacon]]"
+director:
+release: 2022-09-22
+---
+
+# Gameplay
+Inspired by the golden era of skateboarding, the early 90s and early 2000, Session's primary goal is to make you experience what skateboarding really is; an incredible sport where there are no other goals other than expressing your creativity and achieving success through hard work, perseverance and bits of madness for no one else other than yourself.
+
+# Synopsis
+
+# Review
+
+## Notes

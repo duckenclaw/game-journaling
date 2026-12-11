@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseCsvFile } from "../sync/csv-parser.js";
 import { toSlug } from "../sync/wiki-link.js";
-import { syncAll } from "../sync/sync-engine.js";
+import { syncIfConfigured, summarize } from "../sync/run.js";
 import { resolveReleasePrecision } from "../igdb/release-precision.js";
 import { syncCalendarQuietly } from "../calendar/sync-calendar.js";
 import {
@@ -35,7 +35,6 @@ import {
   writePublisherMarkdown,
 } from "./markdown-writer.js";
 
-const DATABASE_URL = process.env.DATABASE_URL ?? "data/game-journaling.db";
 const MIN_FILE_SIZE = 50; // bytes — files smaller than this are considered stubs
 
 interface SearchResult {
@@ -58,7 +57,9 @@ export async function generateAll(): Promise<void> {
   console.log(`Found ${csvGames.length} games in CSV\n`);
 
   // ── Phase 2: Filter — skip existing populated files ──
-  const gamesToProcess = csvGames.filter(({ slug }) => {
+  // Tabletop games are not on IGDB; `npm run generate:tabletop` uses BoardGameGeek instead.
+  const gamesToProcess = csvGames.filter(({ slug, row }) => {
+    if (row.platform === "Tabletop") return false;
     const filePath = path.resolve("lib/games", `${slug}.md`);
     if (!fs.existsSync(filePath)) return true;
     const stat = fs.statSync(filePath);
@@ -83,7 +84,7 @@ export async function generateAll(): Promise<void> {
 
   for (let i = 0; i < gamesToProcess.length; i++) {
     const { slug, row } = gamesToProcess[i];
-    const name = slug.replace(/-/g, " "); // Convert slug back to search name
+    const name = row.name;
 
     if ((i + 1) % 10 === 0 || i === 0) {
       console.log(`  [${i + 1}/${gamesToProcess.length}] Searching...`);
@@ -100,7 +101,9 @@ export async function generateAll(): Promise<void> {
           igdbGame,
         });
       } else {
+        // No clear match: better no file than one written from the wrong game.
         notFound++;
+        console.log(`  [skip] "${name}": no clear IGDB match, use \`npm run generate:single "${name}"\``);
       }
     } catch (err) {
       console.warn(`  [warn] Failed to search "${name}": ${err}`);
@@ -235,7 +238,8 @@ export async function generateAll(): Promise<void> {
 
   // ── Phase 6: Sync to database ─────────────────
   console.log("Syncing to database...\n");
-  const report = syncAll(DATABASE_URL);
+  const report = await syncIfConfigured();
+  const db = report ? summarize(report) : { created: 0, updated: 0 };
 
   // ── Phase 7: Calendar events for upcoming releases ──
   syncCalendarQuietly(searchResults.map((r) => r.slug));
@@ -245,10 +249,10 @@ export async function generateAll(): Promise<void> {
   console.log(`  Studios written:  ${studioGames.size}`);
   console.log(`  Publishers written: ${publisherGames.size}`);
   console.log(`  IGDB not found:   ${notFound}`);
-  console.log(`  DB created:       ${report.created}`);
-  console.log(`  DB updated:       ${report.updated}`);
+  console.log(`  DB created:       ${db.created}`);
+  console.log(`  DB updated:       ${db.updated}`);
 
-  if (report.errors.length > 0) {
+  if (report && report.errors.length > 0) {
     console.log(`\n  Errors (${report.errors.length}):`);
     for (const err of report.errors) {
       console.log(`    ${err}`);
@@ -303,6 +307,7 @@ function resolveGameData(
   return {
     igdbId: igdbGame.id,
     name: igdbGame.name,
+    coverImageId: igdbGame.cover?.image_id ?? null,
     genres: resolveNames(igdbGame.genres, genreMap),
     gameModes: resolveNames(igdbGame.game_modes, gameModeMap),
     playerPerspectives: resolveNames(igdbGame.player_perspectives, perspectiveMap),

@@ -1,8 +1,8 @@
-import fs from "node:fs";
-import path from "node:path";
 import matter from "gray-matter";
 import type { ResolvedGameData } from "../igdb/types.js";
+import type { BggThing } from "../bgg/client.js";
 import { toSlug } from "../sync/wiki-link.js";
+import { fsIO, type ContentIO } from "../content/io.js";
 
 // ──────────────────────────────────────────────
 // Game markdown
@@ -21,16 +21,17 @@ export function writeGameMarkdown(
   slug: string,
   data: ResolvedGameData,
   options: GameWriteOptions,
+  io: ContentIO = fsIO(),
 ): void {
-  const dir = path.resolve("lib/games");
-  fs.mkdirSync(dir, { recursive: true });
-
-  const filePath = path.join(dir, `${slug}.md`);
+  const filePath = `lib/games/${slug}.md`;
 
   // Build YAML frontmatter manually to ensure correct formatting
   const lines: string[] = ["---"];
 
   lines.push("class: game");
+  lines.push(`title: ${yamlString(data.name)}`);
+  lines.push(`igdb-id: ${data.igdbId || ""}`);
+  lines.push(`cover: ${data.coverImageId ?? ""}`);
   lines.push(`status: ${options.status ?? "not started"}`);
 
   // Array fields — use YAML list syntax
@@ -42,10 +43,7 @@ export function writeGameMarkdown(
 
   lines.push(`platform: ${options.platform ?? ""}`);
 
-  // Quote engine if it contains special YAML characters (colon, etc.)
-  const engineValue = data.engine ?? "";
-  const needsQuotes = engineValue.includes(":") || engineValue.includes("#") || engineValue.includes("[");
-  lines.push(`engine: ${needsQuotes && engineValue ? `"${engineValue}"` : engineValue}`);
+  lines.push(`engine: ${yamlString(data.engine ?? "")}`);
 
   // Wiki-link arrays for developer/publisher (slugified for filename matching)
   lines.push(...yamlWikiLinkArray("developer", data.developers.map(toSlug)));
@@ -75,13 +73,87 @@ export function writeGameMarkdown(
   }
 
   lines.push("");
-  lines.push("# Review");
+  // Regenerating must never lose writing: keep everything from "# Review" on.
+  const personal = existingPersonalSections(io, filePath);
+  if (personal) {
+    lines.push(personal);
+  } else {
+    lines.push("# Review");
+    lines.push("");
+    lines.push("## Notes");
+  }
+
+  io.write(filePath, lines.join("\n") + "\n");
+}
+
+// ──────────────────────────────────────────────
+// Tabletop game markdown (BoardGameGeek)
+// ──────────────────────────────────────────────
+
+/**
+ * Write a tabletop game file from BGG data, in the same shape as video game files so the
+ * wiki treats them alike: categories become genres, BGG mechanics become tags, publishers
+ * are wiki-links. Review and Notes in an existing file are kept.
+ */
+export function writeTabletopMarkdown(
+  slug: string,
+  thing: BggThing,
+  options: GameWriteOptions,
+  io: ContentIO = fsIO(),
+): void {
+  const filePath = `lib/games/${slug}.md`;
+
+  const players =
+    thing.minPlayers && thing.maxPlayers
+      ? thing.minPlayers === thing.maxPlayers
+        ? `${thing.minPlayers} players`
+        : `${thing.minPlayers}–${thing.maxPlayers} players`
+      : null;
+
+  const lines: string[] = ["---"];
+  lines.push("class: game");
+  lines.push(`title: ${yamlString(thing.name)}`);
+  lines.push(`bgg-id: ${thing.id}`);
+  lines.push(`image: ${thing.image ?? ""}`);
+  lines.push(`status: ${options.status ?? "not started"}`);
+  lines.push(...yamlArray("game-genre", thing.categories));
+  lines.push(...yamlArray("game-modes", [players, thing.playingTime ? `${thing.playingTime} min` : null].filter((v): v is string => !!v)));
+  lines.push(...yamlArray("game-genre-tags", thing.mechanics));
+  lines.push(...yamlArray("designers", thing.designers));
+  lines.push(`platform: ${options.platform ?? "Tabletop"}`);
+  lines.push(...yamlWikiLinkArray("publisher", thing.publishers.slice(0, 3).map(toSlug)));
+  lines.push(`release: ${thing.year ? yamlString(String(thing.year)) : ""}`);
+  lines.push(`release-precision: ${thing.year ? "year" : ""}`);
+  lines.push("---");
 
   lines.push("");
-  lines.push("## Notes");
+  lines.push("# Gameplay");
+  const summary = bggSummary(thing.description);
+  if (summary) lines.push(summary);
 
-  const content = lines.join("\n") + "\n";
-  fs.writeFileSync(filePath, content, "utf-8");
+  lines.push("");
+  lines.push("# Synopsis");
+  lines.push("");
+
+  const personal = existingPersonalSections(io, filePath);
+  lines.push(personal ?? "# Review\n\n## Notes");
+
+  io.write(filePath, lines.join("\n") + "\n");
+}
+
+/** BGG descriptions run long; keep the first few paragraphs. */
+function bggSummary(description: string | null): string | null {
+  if (!description) return null;
+  const paragraphs = description
+    .split(/\n\s*\n|\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  let out = "";
+  for (const p of paragraphs) {
+    if (out && out.length + p.length > 1200) break;
+    out += (out ? "\n\n" : "") + p;
+  }
+  return out || null;
 }
 
 // ──────────────────────────────────────────────
@@ -95,14 +167,12 @@ export function writeGameMarkdown(
 export function writeStudioMarkdown(
   slug: string,
   newGameSlugs: string[],
+  io: ContentIO = fsIO(),
 ): void {
-  const dir = path.resolve("lib/studios");
-  fs.mkdirSync(dir, { recursive: true });
-
-  const filePath = path.join(dir, `${slug}.md`);
+  const filePath = `lib/studios/${slug}.md`;
 
   // Read existing file if present and has content
-  const existing = readExistingFrontmatter(filePath);
+  const existing = readExistingFrontmatter(io, filePath);
 
   // Merge game lists (deduplicate)
   const existingGames: string[] = existing?.games ?? [];
@@ -127,7 +197,7 @@ export function writeStudioMarkdown(
 
   lines.push("");
 
-  fs.writeFileSync(filePath, lines.join("\n"), "utf-8");
+  io.write(filePath, lines.join("\n"));
 }
 
 // ──────────────────────────────────────────────
@@ -142,14 +212,12 @@ export function writePublisherMarkdown(
   slug: string,
   newGameSlugs: string[],
   newStudioSlugs: string[],
+  io: ContentIO = fsIO(),
 ): void {
-  const dir = path.resolve("lib/publishers");
-  fs.mkdirSync(dir, { recursive: true });
-
-  const filePath = path.join(dir, `${slug}.md`);
+  const filePath = `lib/publishers/${slug}.md`;
 
   // Read existing file if present
-  const existing = readExistingFrontmatter(filePath);
+  const existing = readExistingFrontmatter(io, filePath);
 
   // Merge lists
   const existingGames: string[] = existing?.games ?? [];
@@ -170,17 +238,35 @@ export function writePublisherMarkdown(
 
   lines.push("");
 
-  fs.writeFileSync(filePath, lines.join("\n"), "utf-8");
+  io.write(filePath, lines.join("\n"));
 }
 
 // ──────────────────────────────────────────────
 // Helpers
 // ──────────────────────────────────────────────
 
+/** The "# Review" heading and everything after it in an existing game file, if any. */
+function existingPersonalSections(io: ContentIO, filePath: string): string | null {
+  const raw = io.read(filePath);
+  if (raw == null) return null;
+  const at = raw.search(/^# Review\s*$/m);
+  return at >= 0 ? raw.slice(at).trimEnd() : null;
+}
+
 /** Format a string array as YAML list */
 function yamlArray(key: string, values: string[]): string[] {
   if (values.length === 0) return [`${key}:`];
-  return [`${key}:`, ...values.map((v) => `  - ${v}`)];
+  return [`${key}:`, ...values.map((v) => `  - ${yamlString(v)}`)];
+}
+
+/**
+ * Quote a scalar when plain YAML would misread it: "nominee: 2016" would otherwise become a
+ * map, "#1" a comment, "[x]" a list, "123" a number.
+ */
+export function yamlString(value: string): string {
+  if (value === "") return "";
+  const plainSafe = !/^[\s\-?:,\[\]{}#&*!|>'"%@`]|: |:$|\s#|^\d+(\.\d+)?$|^(true|false|yes|no|null|~)$|\s$/i.test(value);
+  return plainSafe ? value : JSON.stringify(value);
 }
 
 /** Format a slug array as YAML list with wiki-links */
@@ -201,13 +287,12 @@ interface ExistingFrontmatterData {
  * Returns null if file doesn't exist or is empty/stub.
  */
 function readExistingFrontmatter(
+  io: ContentIO,
   filePath: string,
 ): ExistingFrontmatterData | null {
   try {
-    if (!fs.existsSync(filePath)) return null;
-
-    const raw = fs.readFileSync(filePath, "utf-8");
-    if (raw.trim().length === 0) return null;
+    const raw = io.read(filePath);
+    if (raw == null || raw.trim().length === 0) return null;
 
     const { data, content } = matter(raw);
 

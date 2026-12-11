@@ -1,4 +1,6 @@
 import { getAccessToken } from "./token-manager.js";
+import { rankByTitle, type Ranked } from "../generate/title-match.js";
+export { normalizeTitle } from "../generate/title-match.js";
 import type {
   IgdbGame,
   IgdbInvolvedCompany,
@@ -93,7 +95,16 @@ const GAME_FIELDS = [
   "release_dates.date",
   "release_dates.human",
   "game_type",
+  "cover.image_id",
+  "total_rating_count",
 ].join(",");
+
+/**
+ * Game types that are a game in their own right. Leaves out DLC, bundles, mods, episodes,
+ * seasons, packs and updates, which otherwise crowd out the real game in search results.
+ * 0 main, 4 standalone expansion, 8 remake, 9 remaster, 10 expanded game, 11 port.
+ */
+const PLAYABLE_GAME_TYPES = "(0,4,8,9,10,11)";
 
 /**
  * Search for games by name. Returns up to `limit` matches, best first.
@@ -110,6 +121,33 @@ export async function searchGames(
   );
 }
 
+export type RankedCandidates = Ranked<IgdbGame>;
+
+/**
+ * Find the IGDB entry for a title. Full-text search alone matches on single words
+ * ("No More Heroes 2" → Guitar Hero II), so it is combined with a prefix query, filtered
+ * to real games and ranked by name match and rating count (the real game is nearly
+ * always the one people have actually rated).
+ */
+export async function findGameCandidates(title: string): Promise<RankedCandidates> {
+  const escaped = title.trim().replace(/"/g, '\\"');
+  const [searched, prefixed] = await Promise.all([
+    query<IgdbGame>(
+      "games",
+      `search "${escaped}"; fields ${GAME_FIELDS}; where game_type = ${PLAYABLE_GAME_TYPES}; limit 50;`,
+    ),
+    query<IgdbGame>(
+      "games",
+      `fields ${GAME_FIELDS}; where name ~ "${escaped}"* & game_type = ${PLAYABLE_GAME_TYPES}; sort total_rating_count desc; limit 20;`,
+    ),
+  ]);
+
+  const byId = new Map<number, IgdbGame>();
+  for (const g of [...prefixed, ...searched]) byId.set(g.id, g);
+
+  return rankByTitle([...byId.values()], title, (g) => g.name, (g) => g.total_rating_count ?? 0);
+}
+
 /**
  * Fetch a specific game by its IGDB id. Lets callers bypass fuzzy search
  * when they already know exactly which entry they want.
@@ -123,13 +161,13 @@ export async function fetchGameById(id: number): Promise<IgdbGame | null> {
 }
 
 /**
- * Search for a game by name. Returns the best match or null.
+ * Search for a game by name. Returns the match only when it is unambiguous, so bulk
+ * generation never writes a file from the wrong game.
  */
 export async function searchGame(
   name: string,
 ): Promise<IgdbGame | null> {
-  const results = await searchGames(name, 1);
-  return results[0] ?? null;
+  return (await findGameCandidates(name)).confident;
 }
 
 // ──────────────────────────────────────────────
