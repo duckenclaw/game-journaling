@@ -32,6 +32,7 @@ publisher:
   - "[[Kepler-Interactive]]"
 director:
 release: 2024-07-18
+approximate-time: 12
 ---
 
 # Gameplay

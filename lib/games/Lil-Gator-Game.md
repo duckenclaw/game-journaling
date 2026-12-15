@@ -109,6 +109,7 @@ publisher:
   - "[[Playtonic-Friends]]"
 director:
 release: 2022-12-14
+approximate-time: 3.5
 ---
 
 # Gameplay

@@ -27,6 +27,7 @@ publisher:
   - "[[Rockstar-Games]]"
 director:
 release: 2015-04-14
+approximate-time: 126.5
 ---
 
 # Gameplay

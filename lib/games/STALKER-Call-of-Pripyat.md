@@ -65,6 +65,7 @@ publisher:
   - "[[bitComposer-Games]]"
 director:
 release: 2009-10-02
+approximate-time: 15
 ---
 
 # Gameplay

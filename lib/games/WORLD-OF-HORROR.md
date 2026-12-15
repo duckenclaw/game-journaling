@@ -22,6 +22,7 @@ developer:
 publisher:
 director:
 release: 2025-02-10
+approximate-time: 4
 ---
 
 # Gameplay

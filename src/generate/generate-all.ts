@@ -16,6 +16,8 @@ import {
   fetchGameEngines,
   fetchInvolvedCompanies,
   fetchCompanies,
+  fetchTimeToBeats,
+  approximateHours,
 } from "../igdb/client.js";
 import type {
   IgdbGame,
@@ -154,6 +156,7 @@ export async function generateAll(): Promise<void> {
     allCompanyIds.add(ic.company);
   }
   const companies = await fetchCompanies([...allCompanyIds]);
+  const timeToBeats = await fetchTimeToBeats(searchResults.map((r) => r.igdbGame.id));
 
   // Build lookup maps
   const genreMap = buildLookup(genres);
@@ -193,6 +196,7 @@ export async function generateAll(): Promise<void> {
       companyMap,
       involvedCompanyMap,
     );
+    resolved.approximateHours = approximateHours(timeToBeats.get(igdbGame.id));
 
     // Write game file
     writeGameMarkdown(slug, resolved, { status, platform });

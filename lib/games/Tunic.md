@@ -59,6 +59,7 @@ publisher:
   - "[[Finji]]"
 director:
 release: 2022-03-16
+approximate-time: 18
 ---
 
 # Gameplay

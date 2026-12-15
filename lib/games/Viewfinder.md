@@ -27,6 +27,7 @@ publisher:
   - "[[Thunderful]]"
 director:
 release: 2023-07-18
+approximate-time: 6
 ---
 
 # Gameplay

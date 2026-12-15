@@ -48,6 +48,7 @@ publisher:
   - "[[New-Blood-Interactive]]"
 director:
 release: 2020-09-03
+approximate-time: 14
 ---
 
 # Gameplay

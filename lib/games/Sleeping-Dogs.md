@@ -57,6 +57,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2012-08-13
+approximate-time: 20
 ---
 
 # Gameplay

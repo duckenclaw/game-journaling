@@ -45,3 +45,10 @@ export function humanize(slug: string): string {
 export function releaseYear(release: string | null): string | null {
   return release?.slice(0, 4) ?? null;
 }
+
+/** "~12 h", "~30 min" for a time-to-beat in hours. */
+export function formatHours(hours: number | null | undefined): string | null {
+  if (hours == null) return null;
+  if (hours < 1) return `~${Math.round(hours * 60)} min`;
+  return `~${Number.isInteger(hours) ? hours : hours.toFixed(1)} h`;
+}

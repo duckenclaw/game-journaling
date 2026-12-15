@@ -41,6 +41,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: 2011-03-08
+approximate-time: 28
 ---
 
 # Gameplay

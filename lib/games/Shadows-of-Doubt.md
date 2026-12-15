@@ -66,6 +66,7 @@ publisher:
   - "[[Fireshine-Games]]"
 director:
 release: 2024-09-26
+approximate-time: 38
 ---
 
 # Gameplay

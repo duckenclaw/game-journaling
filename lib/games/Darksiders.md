@@ -23,6 +23,7 @@ publisher:
   - "[[Akupara-Games]]"
 director:
 release: 2021-04-15
+approximate-time: 24.5
 ---
 
 # Gameplay

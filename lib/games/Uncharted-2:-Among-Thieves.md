@@ -51,6 +51,7 @@ publisher:
   - "[[Sony-Computer-Entertainment]]"
 director:
 release: 2009-10-13
+approximate-time: 14.5
 ---
 
 # Gameplay

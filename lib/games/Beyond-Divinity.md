@@ -24,6 +24,7 @@ publisher:
   - "[[Ubisoft-Europe]]"
 director:
 release: 2004-04-27
+approximate-time: 34
 ---
 
 # Gameplay

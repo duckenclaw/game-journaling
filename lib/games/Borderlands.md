@@ -43,6 +43,7 @@ publisher:
   - "[[Feral-Interactive]]"
 director:
 release: 2009-10-20
+approximate-time: 40
 ---
 
 # Gameplay

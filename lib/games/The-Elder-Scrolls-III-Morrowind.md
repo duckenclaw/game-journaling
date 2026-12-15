@@ -152,6 +152,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2002-05-01
+approximate-time: 89.5
 ---
 
 # Gameplay

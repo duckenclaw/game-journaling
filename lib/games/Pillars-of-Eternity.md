@@ -67,6 +67,7 @@ publisher:
   - "[[Paradox-Interactive]]"
 director:
 release: 2015-03-26
+approximate-time: 60.5
 ---
 
 # Gameplay

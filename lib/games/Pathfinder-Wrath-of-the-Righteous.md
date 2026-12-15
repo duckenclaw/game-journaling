@@ -38,6 +38,7 @@ publisher:
   - "[[Owlcat-Games]]"
 director:
 release: 2021-09-02
+approximate-time: 136
 ---
 
 # Gameplay

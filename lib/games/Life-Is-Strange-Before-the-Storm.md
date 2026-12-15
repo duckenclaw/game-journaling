@@ -36,6 +36,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2017-08-31
+approximate-time: 11.5
 ---
 
 # Gameplay

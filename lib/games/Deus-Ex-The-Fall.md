@@ -90,6 +90,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2013-07-10
+approximate-time: 3
 ---
 
 # Gameplay

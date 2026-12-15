@@ -39,6 +39,7 @@ publisher:
   - "[[THQ-Nordic]]"
 director:
 release: 2026-06-05
+approximate-time: 36.5
 ---
 
 # Gameplay

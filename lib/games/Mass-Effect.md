@@ -17,6 +17,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: YYYY-MM-DD
+approximate-time: 30
 ---
 
 # Gameplay

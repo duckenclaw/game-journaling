@@ -23,6 +23,7 @@ publisher:
   - "[[Curve-Games]]"
 director:
 release: 2024-07-18
+approximate-time: 24
 ---
 
 # Gameplay

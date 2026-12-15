@@ -30,6 +30,7 @@ director:
 release: 2026-09-03
 release-precision: day
 release-human: Sep 03, 2026
+approximate-time: 41.5
 ---
 
 # Gameplay

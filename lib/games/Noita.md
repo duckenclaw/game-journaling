@@ -28,6 +28,7 @@ publisher:
   - "[[Nolla-Games]]"
 director:
 release: 2020-10-15
+approximate-time: 83
 ---
 
 # Gameplay

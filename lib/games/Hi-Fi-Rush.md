@@ -24,6 +24,7 @@ publisher:
   - "[[Krafton]]"
 director:
 release: 2023-01-25
+approximate-time: 13.5
 ---
 
 # Gameplay

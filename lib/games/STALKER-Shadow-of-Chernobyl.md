@@ -70,6 +70,7 @@ publisher:
   - "[[GSC-Game-World]]"
 director:
 release: 2007-03-23
+approximate-time: 17.5
 ---
 
 # Gameplay

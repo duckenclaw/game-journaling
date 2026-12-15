@@ -26,6 +26,7 @@ publisher:
   - "[[Aggro-Crab-Games]]"
 director:
 release: 2024-04-25
+approximate-time: 20
 ---
 
 # Gameplay

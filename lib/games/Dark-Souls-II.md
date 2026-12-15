@@ -84,6 +84,7 @@ publisher:
   - "[[Bandai-Namco-Entertainment]]"
 director:
 release: 2014-03-11
+approximate-time: 60
 ---
 
 # Gameplay

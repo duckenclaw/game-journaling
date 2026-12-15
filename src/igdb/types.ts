@@ -106,4 +106,5 @@ export interface ResolvedGameData {
   releaseDate: string | null; // "YYYY-MM-DD"
   releasePrecision: ReleasePrecision | null;
   releaseHuman: string | null; // e.g. "Q4 2026"
+  approximateHours?: number | null; // IGDB time to beat, main story + extras
 }

@@ -31,6 +31,7 @@ publisher:
   - "[[SUPERHOT-Team]]"
 director:
 release: 2016-12-06
+approximate-time: 3
 ---
 
 # Gameplay

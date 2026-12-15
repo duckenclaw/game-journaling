@@ -80,6 +80,7 @@ publisher:
   - "[[Eidos-Montréal]]"
 director:
 release: 2003-12-02
+approximate-time: 31
 ---
 
 # Gameplay

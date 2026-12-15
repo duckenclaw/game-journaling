@@ -43,6 +43,7 @@ publisher:
   - "[[Humble-Games]]"
 director:
 release: 2017-10-05
+approximate-time: 13
 ---
 
 # Gameplay

@@ -119,6 +119,7 @@ publisher:
   - "[[CIRCLE-Entertainment]]"
 director:
 release: 2017-12-27
+approximate-time: 16
 ---
 
 # Gameplay

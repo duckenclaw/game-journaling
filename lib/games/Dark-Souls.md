@@ -101,6 +101,7 @@ publisher:
   - "[[Bandai-Namco-Entertainment]]"
 director:
 release: 2011-09-22
+approximate-time: 49.5
 ---
 
 # Gameplay

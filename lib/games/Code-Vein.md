@@ -20,6 +20,7 @@ publisher:
   - "[[Bandai-Namco-Entertainment]]"
 director:
 release: 2020-02-26
+approximate-time: 33.5
 ---
 
 # Gameplay

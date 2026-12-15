@@ -119,6 +119,7 @@ publisher:
   - "[[Aspyr-Media]]"
 director:
 release: 2004-12-06
+approximate-time: 35.5
 ---
 
 # Gameplay

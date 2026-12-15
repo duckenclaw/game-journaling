@@ -56,6 +56,8 @@ export function writeGameMarkdown(
   lines.push(`release: ${data.releaseDate ?? "YYYY-MM-DD"}`);
   lines.push(`release-precision: ${data.releasePrecision ?? ""}`);
   lines.push(`release-human: ${data.releaseHuman ? `"${data.releaseHuman}"` : ""}`);
+  // Hours to finish the main story plus side content (IGDB "normally"); edit by hand if you like.
+  lines.push(`approximate-time: ${data.approximateHours ?? ""}`);
 
   lines.push("---");
 

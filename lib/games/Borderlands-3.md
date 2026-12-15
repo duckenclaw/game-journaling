@@ -26,6 +26,7 @@ publisher:
   - "[[2K-Games]]"
 director:
 release: 2019-09-13
+approximate-time: 41.5
 ---
 
 # Gameplay

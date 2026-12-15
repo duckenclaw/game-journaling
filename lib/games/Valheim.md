@@ -32,6 +32,7 @@ publisher:
   - "[[Coffee-Stain-Publishing]]"
 director:
 release: 2021-02-02
+approximate-time: 43.5
 ---
 
 # Gameplay

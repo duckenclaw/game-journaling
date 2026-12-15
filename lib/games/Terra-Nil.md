@@ -25,6 +25,7 @@ developer:
 publisher:
 director:
 release: 2019-10-06
+approximate-time: 7.5
 ---
 
 # Gameplay

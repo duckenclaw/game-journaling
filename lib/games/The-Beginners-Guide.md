@@ -25,6 +25,7 @@ publisher:
   - "[[Everything-Unlimited-Ltd.]]"
 director:
 release: 2015-10-01
+approximate-time: 1.5
 ---
 
 # Gameplay

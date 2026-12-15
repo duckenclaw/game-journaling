@@ -33,6 +33,7 @@ publisher:
   - "[[Mossmouth]]"
 director:
 release: 2020-09-15
+approximate-time: 80
 ---
 
 # Gameplay

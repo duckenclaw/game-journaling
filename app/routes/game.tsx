@@ -3,7 +3,7 @@ import type { Route } from "./+types/game";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc, type TocItem } from "../components/wiki";
 import { getGame, getLinkIndex, getUser, OWNER } from "../lib/db.server";
-import { ENTITY_KIND_LABELS, ENTITY_KINDS, groupByCategory, humanize, STATUS_LABELS } from "../lib/format";
+import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
 export async function loader({ params }: Route.LoaderArgs) {
@@ -27,6 +27,7 @@ export async function loader({ params }: Route.LoaderArgs) {
       source: game.bggId ? "BoardGameGeek" : "IGDB",
       designers: game.designers,
       release: game.releaseHuman ?? game.release,
+      hours: game.approximateHours,
       engine: game.engine,
       genres: game.genres,
       modes: game.modes,
@@ -122,6 +123,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
               ["Designers", game.designers.join(", ")],
               ["Engine", game.engine],
               ["Released", game.release],
+              ["Time to beat", game.hours != null && `${formatHours(game.hours)} (main + sides)`],
               ["Genres", game.genres.join(", ")],
               [game.source === "BoardGameGeek" ? "Players" : "Modes", game.modes.join(", ")],
               ["Perspective", game.perspectives.join(", ")],

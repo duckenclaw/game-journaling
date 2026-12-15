@@ -86,6 +86,7 @@ publisher:
   - "[[MINTROCKET]]"
 director:
 release: 2023-06-28
+approximate-time: 28
 ---
 
 # Gameplay

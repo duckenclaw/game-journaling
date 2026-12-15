@@ -69,6 +69,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director:
 release: 2025-10-02
+approximate-time: 47.5
 ---
 
 # Gameplay

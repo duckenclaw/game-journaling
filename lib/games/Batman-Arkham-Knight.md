@@ -24,6 +24,7 @@ publisher:
   - "[[Warner-Bros.-Interactive-Entertainment]]"
 director:
 release: 2015-12-22
+approximate-time: 39.5
 ---
 
 # Gameplay

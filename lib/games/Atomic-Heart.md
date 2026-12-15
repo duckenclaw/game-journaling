@@ -28,6 +28,7 @@ publisher:
   - "[[Focus-Entertainment]]"
 director:
 release: 2023-02-21
+approximate-time: 21.5
 ---
 
 # Gameplay

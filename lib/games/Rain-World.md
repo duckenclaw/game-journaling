@@ -54,6 +54,7 @@ publisher:
   - "[[Adult-Swim-Games]]"
 director:
 release: 2017-03-28
+approximate-time: 23
 ---
 
 # Gameplay

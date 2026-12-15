@@ -28,6 +28,7 @@ publisher:
   - "[[Spike-Chunsoft]]"
 director:
 release: 2022-02-03
+approximate-time: 51
 ---
 
 # Gameplay

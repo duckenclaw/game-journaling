@@ -44,6 +44,7 @@ publisher:
   - "[[Galactic-Cafe]]"
 director:
 release: 2013-10-17
+approximate-time: 2.5
 ---
 
 # Gameplay

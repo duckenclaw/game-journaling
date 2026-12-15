@@ -36,6 +36,7 @@ publisher:
   - "[[Axolot-Games]]"
 director:
 release: 2016-01-20
+approximate-time: 50
 ---
 
 # Gameplay

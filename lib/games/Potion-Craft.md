@@ -27,6 +27,7 @@ publisher:
   - "[[tinyBuild]]"
 director:
 release: 2022-12-13
+approximate-time: 20.5
 ---
 
 # Gameplay

@@ -33,6 +33,7 @@ publisher:
   - "[[Playstack]]"
 director:
 release: 2024-02-20
+approximate-time: 46
 ---
 
 # Gameplay

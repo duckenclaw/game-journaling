@@ -64,6 +64,7 @@ publisher:
   - "[[Lo-Fi-Games]]"
 director:
 release: 2018-12-06
+approximate-time: 128.5
 ---
 
 # Gameplay

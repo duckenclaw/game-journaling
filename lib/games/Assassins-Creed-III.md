@@ -52,6 +52,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2012-10-30
+approximate-time: 21.5
 ---
 
 # Gameplay

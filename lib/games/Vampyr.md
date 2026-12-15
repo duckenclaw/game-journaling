@@ -34,6 +34,7 @@ publisher:
   - "[[Focus-Entertainment]]"
 director:
 release: 2018-06-04
+approximate-time: 30
 ---
 
 # Gameplay

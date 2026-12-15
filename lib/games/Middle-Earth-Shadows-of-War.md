@@ -54,6 +54,7 @@ publisher:
   - "[[WB-Games]]"
 director:
 release: 2017-10-10
+approximate-time: 36.5
 ---
 
 # Gameplay

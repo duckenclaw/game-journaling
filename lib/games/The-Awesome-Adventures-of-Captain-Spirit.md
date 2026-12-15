@@ -20,6 +20,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2018-06-25
+approximate-time: 4
 ---
 
 # Gameplay

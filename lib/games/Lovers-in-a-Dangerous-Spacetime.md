@@ -38,6 +38,7 @@ publisher:
   - "[[Asteroid-Base]]"
 director:
 release: 2015-09-09
+approximate-time: 7
 ---
 
 # Gameplay

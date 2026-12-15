@@ -111,6 +111,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: 2004-11-16
+approximate-time: 34
 ---
 
 # Gameplay

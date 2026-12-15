@@ -25,6 +25,7 @@ publisher:
   - "[[Starwave]]"
 director:
 release: 2010-01-05
+approximate-time: 16
 ---
 
 # Gameplay

@@ -54,6 +54,7 @@ publisher:
   - "[[Xbox-Game-Studios]]"
 director:
 release: 2021-08-24
+approximate-time: 22
 ---
 
 # Gameplay

@@ -39,6 +39,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2021-09-10
+approximate-time: 12
 ---
 
 # Gameplay

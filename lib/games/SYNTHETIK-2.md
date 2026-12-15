@@ -23,6 +23,7 @@ publisher:
   - "[[Flow-Fire-Games]]"
 director:
 release: 2021-11-11
+approximate-time: 4
 ---
 
 # Gameplay

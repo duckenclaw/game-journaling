@@ -29,6 +29,7 @@ publisher:
   - "[[Paradox-Interactive]]"
 director:
 release: 2015-05-26
+approximate-time: 10
 ---
 
 # Gameplay

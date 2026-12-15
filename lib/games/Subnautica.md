@@ -19,6 +19,7 @@ publisher:
   - "[[Unknown-Worlds-Entertainment]]"
 director:
 release: 2021-05-14
+approximate-time: 51
 ---
 
 # Gameplay

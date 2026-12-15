@@ -15,6 +15,7 @@ developer:
 publisher:
 director:
 release: 2017-12-31
+approximate-time: 36
 ---
 
 # Gameplay

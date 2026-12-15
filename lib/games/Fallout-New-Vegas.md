@@ -219,6 +219,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2010-10-19
+approximate-time: 52.5
 ---
 
 # Gameplay

@@ -20,6 +20,7 @@ publisher:
   - "[[Toster12D3]]"
 director:
 release: 2016-10-26
+approximate-time: 10
 ---
 
 # Gameplay

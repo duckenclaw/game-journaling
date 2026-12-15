@@ -38,6 +38,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2017-10-26
+approximate-time: 16.5
 ---
 
 # Gameplay

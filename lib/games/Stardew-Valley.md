@@ -101,6 +101,7 @@ publisher:
   - "[[505-Games]]"
 director:
 release: 2016-02-26
+approximate-time: 90
 ---
 
 # Gameplay

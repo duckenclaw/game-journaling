@@ -24,6 +24,7 @@ publisher:
   - "[[Poncle]]"
 director:
 release: 2024-08-01
+approximate-time: 44
 ---
 
 # Gameplay

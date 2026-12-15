@@ -55,6 +55,7 @@ publisher:
   - "[[Supergiant-Games]]"
 director:
 release: 2014-05-20
+approximate-time: 7.5
 ---
 
 # Gameplay

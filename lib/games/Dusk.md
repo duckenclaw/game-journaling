@@ -21,6 +21,7 @@ publisher:
   - "[[Arc-System-Works]]"
 director:
 release: 2017-08-31
+approximate-time: 6.5
 ---
 
 # Gameplay

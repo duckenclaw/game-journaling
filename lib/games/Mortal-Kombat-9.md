@@ -23,6 +23,7 @@ publisher:
   - "[[WB-Games]]"
 director:
 release: 2012-02-28
+approximate-time: 52.5
 ---
 
 # Gameplay

@@ -68,6 +68,7 @@ publisher:
   - "[[Koei]]"
 director:
 release: 2006-07-13
+approximate-time: 105
 ---
 
 # Gameplay

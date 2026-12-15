@@ -23,6 +23,7 @@ publisher:
   - "[[PlayStal-Games]]"
 director:
 release: 2021-12-31
+approximate-time: 10.5
 ---
 
 # Gameplay

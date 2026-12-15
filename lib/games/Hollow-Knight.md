@@ -20,6 +20,7 @@ developer:
 publisher:
 director:
 release: 2023-11-13
+approximate-time: 36.5
 ---
 
 # Gameplay

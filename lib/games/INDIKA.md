@@ -24,6 +24,7 @@ publisher:
   - "[[Merge-Games]]"
 director:
 release: 2024-05-02
+approximate-time: 5
 ---
 
 # Gameplay

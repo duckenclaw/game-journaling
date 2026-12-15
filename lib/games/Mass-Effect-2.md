@@ -22,6 +22,7 @@ publisher:
   - "[[Electronic-Arts,-Inc.]]"
 director:
 release: 2010-03-23
+approximate-time: 37
 ---
 
 # Gameplay

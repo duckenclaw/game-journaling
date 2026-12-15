@@ -31,6 +31,7 @@ publisher:
   - "[[Activision]]"
 director:
 release: 2019-03-22
+approximate-time: 41.5
 ---
 
 # Gameplay

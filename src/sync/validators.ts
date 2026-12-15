@@ -115,6 +115,16 @@ export const gameFrontmatterSchema = z.object({
     .optional()
     .nullable()
     .transform((v) => v?.trim() || null),
+  // Hours for main story + side content. Accepts 12, 12.5 or "12h".
+  "approximate-time": z
+    .union([z.number(), z.string()])
+    .optional()
+    .nullable()
+    .transform((v) => {
+      const n = typeof v === "string" ? parseFloat(v) : v;
+      return n != null && Number.isFinite(n) && n > 0 ? n : null;
+    })
+    .catch(null),
 });
 
 export const studioFrontmatterSchema = z.object({

@@ -28,6 +28,7 @@ publisher:
   - "[[Gearbox-Publishing]]"
 director:
 release: 2020-08-11
+approximate-time: 44
 ---
 
 # Gameplay

@@ -35,6 +35,7 @@ publisher:
   - "[[Devolver-Digital]]"
 director:
 release: 2017-09-26
+approximate-time: 8.5
 ---
 
 # Gameplay

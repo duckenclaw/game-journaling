@@ -23,6 +23,7 @@ publisher:
   - "[[Daedalic-Entertainment]]"
 director:
 release: 2019-09-09
+approximate-time: 9
 ---
 
 # Gameplay

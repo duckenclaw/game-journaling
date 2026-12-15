@@ -22,6 +22,7 @@ publisher:
   - "[[KalypsoMediaGroup]]"
 director:
 release: 2018-11-15
+approximate-time: 27
 ---
 
 # Gameplay

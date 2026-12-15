@@ -24,6 +24,7 @@ publisher:
   - "[[HL2:-Survivor-PC-Port-Team]]"
 director:
 release: 2013-06-22
+approximate-time: 13.5
 ---
 
 # Gameplay

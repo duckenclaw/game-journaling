@@ -45,6 +45,7 @@ publisher:
   - "[[THQ]]"
 director:
 release: 2012-08-14
+approximate-time: 35
 ---
 
 # Gameplay

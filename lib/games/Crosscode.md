@@ -37,6 +37,7 @@ publisher:
   - "[[DANGEN-Entertainment]]"
 director:
 release: 2018-09-20
+approximate-time: 46.5
 ---
 
 # Gameplay

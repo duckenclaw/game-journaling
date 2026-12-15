@@ -27,6 +27,7 @@ publisher:
   - "[[Coffee-Stain-Publishing]]"
 director:
 release: 2024-09-10
+approximate-time: 236.5
 ---
 
 # Gameplay

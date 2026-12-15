@@ -23,6 +23,7 @@ publisher:
   - "[[iam8bit]]"
 director:
 release: 2020-03-10
+approximate-time: 17
 ---
 
 # Gameplay

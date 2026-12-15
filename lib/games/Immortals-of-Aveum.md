@@ -21,6 +21,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: 2023-08-22
+approximate-time: 56
 ---
 
 # Gameplay

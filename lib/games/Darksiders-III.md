@@ -26,6 +26,7 @@ publisher:
   - "[[THQ-Nordic]]"
 director:
 release: 2018-11-27
+approximate-time: 18
 ---
 
 # Gameplay

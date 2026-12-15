@@ -14,6 +14,7 @@ developer:
 publisher:
 director:
 release: YYYY-MM-DD
+approximate-time: 52.5
 ---
 
 # Gameplay

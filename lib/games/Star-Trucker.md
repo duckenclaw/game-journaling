@@ -24,6 +24,7 @@ publisher:
   - "[[Raw-Fury]]"
 director:
 release: 2024-09-03
+approximate-time: 45
 ---
 
 # Gameplay

@@ -58,6 +58,7 @@ publisher:
   - "[[Raw-Fury]]"
 director:
 release: 2025-04-10
+approximate-time: 21.5
 ---
 
 # Gameplay

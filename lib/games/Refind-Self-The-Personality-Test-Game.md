@@ -20,6 +20,7 @@ publisher:
   - "[[PLAYISM]]"
 director:
 release: 2023-11-14
+approximate-time: 2
 ---
 
 # Gameplay

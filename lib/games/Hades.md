@@ -43,6 +43,7 @@ publisher:
   - "[[Netflix]]"
 director:
 release: 2020-09-17
+approximate-time: 70.5
 ---
 
 # Gameplay

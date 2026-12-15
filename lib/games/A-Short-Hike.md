@@ -93,6 +93,7 @@ publisher:
   - "[[Whippoorwill]]"
 director:
 release: 2019-07-30
+approximate-time: 2.5
 ---
 
 # Gameplay

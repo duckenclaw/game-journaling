@@ -54,6 +54,7 @@ publisher:
   - "[[FromSoftware]]"
 director:
 release: 2016-03-24
+approximate-time: 51
 ---
 
 # Gameplay

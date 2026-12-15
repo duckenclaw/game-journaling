@@ -49,6 +49,7 @@ publisher:
   - "[[Eidos-Montréal]]"
 director:
 release: 2000-03-21
+approximate-time: 32
 ---
 
 # Gameplay

@@ -139,6 +139,7 @@ publisher:
   - "[[Xbox-Game-Studios]]"
 director:
 release: 2005-04-19
+approximate-time: 13.5
 ---
 
 # Gameplay

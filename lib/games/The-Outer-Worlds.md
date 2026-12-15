@@ -31,6 +31,7 @@ publisher:
   - "[[Private-Division]]"
 director:
 release: 2019-10-25
+approximate-time: 37
 ---
 
 # Gameplay

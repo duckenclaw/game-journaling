@@ -21,6 +21,7 @@ publisher:
   - "[[Fellow-Traveller]]"
 director:
 release: 2025-01-31
+approximate-time: 12
 ---
 
 # Gameplay

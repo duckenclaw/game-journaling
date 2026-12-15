@@ -19,6 +19,7 @@ publisher:
   - "[[Eagle-Dynamics]]"
 director:
 release: 2018-09-26
+approximate-time: 13
 ---
 
 # Gameplay

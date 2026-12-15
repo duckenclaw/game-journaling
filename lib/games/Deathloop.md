@@ -48,6 +48,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2021-09-14
+approximate-time: 19
 ---
 
 # Gameplay

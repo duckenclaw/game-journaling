@@ -37,6 +37,7 @@ publisher:
   - "[[Daedalic-Entertainment]]"
 director:
 release: 2023-03-13
+approximate-time: 76.5
 ---
 
 # Gameplay

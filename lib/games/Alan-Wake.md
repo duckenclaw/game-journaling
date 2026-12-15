@@ -43,6 +43,7 @@ publisher:
   - "[[Epic-Games-Publishing]]"
 director:
 release: 2023-10-27
+approximate-time: 13
 ---
 
 # Gameplay

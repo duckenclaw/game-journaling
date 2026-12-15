@@ -38,6 +38,7 @@ publisher:
   - "[[hempuli]]"
 director:
 release: 2021-11-17
+approximate-time: 18.5
 ---
 
 # Gameplay

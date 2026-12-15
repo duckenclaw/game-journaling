@@ -87,6 +87,7 @@ publisher:
   - "[[Sega]]"
 director:
 release: 2010-02-16
+approximate-time: 6
 ---
 
 # Gameplay

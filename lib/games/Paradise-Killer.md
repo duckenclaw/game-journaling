@@ -30,6 +30,7 @@ publisher:
   - "[[Fellow-Traveller]]"
 director:
 release: 2020-09-04
+approximate-time: 12
 ---
 
 # Gameplay

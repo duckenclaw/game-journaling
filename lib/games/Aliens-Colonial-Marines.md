@@ -66,6 +66,7 @@ publisher:
   - "[[Sega]]"
 director:
 release: 2013-02-12
+approximate-time: 8.5
 ---
 
 # Gameplay

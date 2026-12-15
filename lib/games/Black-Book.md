@@ -38,6 +38,7 @@ publisher:
   - "[[HypeTrain-Digital]]"
 director:
 release: 2021-08-10
+approximate-time: 25
 ---
 
 # Gameplay

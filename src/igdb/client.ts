@@ -256,3 +256,36 @@ export async function fetchInvolvedCompanies(
 
   return results;
 }
+
+// ──────────────────────────────────────────────
+// Time to beat
+// ──────────────────────────────────────────────
+
+/** IGDB's crowd-sourced completion times, in seconds. `normally` = main story + side content. */
+export interface IgdbTimeToBeat {
+  game_id: number;
+  hastily?: number;
+  normally?: number;
+  completely?: number;
+  count?: number;
+}
+
+/** Main + extras time in hours, rounded to the half hour (IGDB stores seconds). */
+export function approximateHours(ttb: IgdbTimeToBeat | undefined): number | null {
+  const seconds = ttb?.normally ?? null;
+  return seconds ? Math.max(0.5, Math.round(seconds / 1800) / 2) : null;
+}
+
+/** Time-to-beat rows for many games at once (games without data are simply missing). */
+export async function fetchTimeToBeats(gameIds: number[]): Promise<Map<number, IgdbTimeToBeat>> {
+  const out = new Map<number, IgdbTimeToBeat>();
+  for (let i = 0; i < gameIds.length; i += BATCH_SIZE) {
+    const ids = gameIds.slice(i, i + BATCH_SIZE);
+    const rows = await query<IgdbTimeToBeat>(
+      "game_time_to_beats",
+      `fields game_id,hastily,normally,completely,count; where game_id = (${ids.join(",")}); limit ${BATCH_SIZE};`,
+    );
+    for (const r of rows) out.set(r.game_id, r);
+  }
+  return out;
+}

@@ -57,6 +57,7 @@ interface GameRecord {
     release: string | null;
     releasePrecision: string | null;
     releaseHuman: string | null;
+    approximateHours: number | null;
     genres: string[];
     modes: string[];
     tags: string[];
@@ -421,6 +422,7 @@ function readContent(root: string, report: SyncReport) {
           release: fm?.release ?? null,
           releasePrecision: fm?.["release-precision"] ?? null,
           releaseHuman: fm?.["release-human"] ?? null,
+          approximateHours: fm?.["approximate-time"] ?? null,
           genres: fm?.["game-genre"] ?? [],
           modes: fm?.["game-modes"] ?? [],
           tags: fm?.["game-genre-tags"] ?? [],
@@ -462,6 +464,7 @@ function readContent(root: string, report: SyncReport) {
         release: null,
         releasePrecision: null,
         releaseHuman: null,
+        approximateHours: null,
         genres: [],
         modes: [],
         tags: [],

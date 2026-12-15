@@ -21,6 +21,7 @@ publisher:
   - "[[2K-Games]]"
 director:
 release: 2013-10-15
+approximate-time: 53
 ---
 
 # Gameplay

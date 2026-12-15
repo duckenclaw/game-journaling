@@ -30,6 +30,7 @@ publisher:
   - "[[505-Games]]"
 director:
 release: 2019-11-08
+approximate-time: 62
 ---
 
 # Gameplay

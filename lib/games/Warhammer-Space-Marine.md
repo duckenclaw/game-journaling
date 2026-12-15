@@ -71,6 +71,7 @@ publisher:
   - "[[Sega]]"
 director:
 release: 2011-09-06
+approximate-time: 10.5
 ---
 
 # Gameplay

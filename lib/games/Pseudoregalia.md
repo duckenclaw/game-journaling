@@ -24,6 +24,7 @@ publisher:
   - "[[rittzler]]"
 director:
 release: 2023-03-15
+approximate-time: 5
 ---
 
 # Gameplay

@@ -151,6 +151,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2011-08-23
+approximate-time: 40.5
 ---
 
 # Gameplay

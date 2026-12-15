@@ -28,6 +28,7 @@ publisher:
   - "[[MP2-Games]]"
 director:
 release: 2023-11-14
+approximate-time: 23
 ---
 
 # Gameplay

@@ -27,6 +27,7 @@ publisher:
   - "[[Devolver-Digital]]"
 director: "[[Conrad-Roset]]"
 release: 2024-10-15
+approximate-time: 5
 ---
 
 # Gameplay

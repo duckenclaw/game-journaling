@@ -26,6 +26,7 @@ publisher:
   - "[[Take-Two-Interactive]]"
 director:
 release: 2018-02-01
+approximate-time: 45
 ---
 
 # Gameplay

@@ -31,6 +31,7 @@ publisher:
   - "[[Anshar-Publishing]]"
 director:
 release: 2021-09-16
+approximate-time: 20.5
 ---
 
 # Gameplay

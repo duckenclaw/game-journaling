@@ -74,6 +74,7 @@ publisher:
   - "[[Larian-Studios]]"
 director:
 release: 2023-08-03
+approximate-time: 132
 ---
 
 # Gameplay

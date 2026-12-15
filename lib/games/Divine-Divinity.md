@@ -31,6 +31,7 @@ publisher:
   - "[[cdv-Software-Entertainment]]"
 director:
 release: 2002-09-22
+approximate-time: 60
 ---
 
 # Gameplay

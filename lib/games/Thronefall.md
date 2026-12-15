@@ -23,6 +23,7 @@ publisher:
   - "[[GrizzlyGames]]"
 director:
 release: 2024-10-11
+approximate-time: 13
 ---
 
 # Gameplay
