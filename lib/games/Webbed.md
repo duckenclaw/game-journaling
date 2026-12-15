@@ -3,7 +3,7 @@ class: game
 title: Webbed
 igdb-id: 139458
 cover: co2i5f
-status: started
+status: played
 game-genre:
   - Platform
   - Puzzle

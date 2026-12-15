@@ -3,7 +3,7 @@ class: game
 title: Risk of Rain 2
 igdb-id: 28512
 cover: coaavb
-status: started
+status: played
 game-genre:
   - Shooter
   - Adventure

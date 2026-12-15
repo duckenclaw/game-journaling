@@ -3,7 +3,7 @@ class: game
 title: Magicka 2
 igdb-id: 9807
 cover: co1qrv
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure

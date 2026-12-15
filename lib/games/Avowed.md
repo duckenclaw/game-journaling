@@ -3,7 +3,7 @@ class: game
 title: Avowed
 igdb-id: 135994
 cover: co7nbb
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure

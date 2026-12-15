@@ -3,7 +3,7 @@ class: game
 title: "Half-Life: Alyx"
 igdb-id: 126098
 cover: co87vg
-status: started
+status: played
 game-genre:
   - Shooter
   - Puzzle

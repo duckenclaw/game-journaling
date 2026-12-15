@@ -92,7 +92,7 @@ export const games = pgTable(
   (table) => [index("games_release_idx").on(table.release)],
 );
 
-export const gameStatus = pgEnum("game_status", ["finished", "started", "bought", "not started"]);
+export const gameStatus = pgEnum("game_status", ["finished", "playing", "played", "bought", "not started"]);
 
 /** One person's relationship with a game: their status, platform and review. */
 export const libraryEntries = pgTable(

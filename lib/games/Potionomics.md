@@ -3,7 +3,7 @@ class: game
 title: Potionomics
 igdb-id: 75994
 cover: co2kdr
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Simulator

@@ -3,7 +3,7 @@ class: game
 title: Grand Theft Auto V
 igdb-id: 1020
 cover: co2lbd
-status: started
+status: played
 game-genre:
   - Shooter
   - Racing
