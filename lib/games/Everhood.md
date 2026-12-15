@@ -29,6 +29,7 @@ publisher:
   - "[[Foreign-Gnomes]]"
 director:
 release: 2025-03-04
+approximate-time: 5
 ---
 
 # Gameplay

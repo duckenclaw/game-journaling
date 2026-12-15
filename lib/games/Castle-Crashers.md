@@ -147,6 +147,7 @@ publisher:
   - "[[The-Behemoth]]"
 director:
 release: 2008-08-27
+approximate-time: 6.5
 ---
 
 # Gameplay

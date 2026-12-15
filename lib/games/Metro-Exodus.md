@@ -30,6 +30,7 @@ publisher:
   - "[[Deep-Silver]]"
 director:
 release: 2019-02-15
+approximate-time: 17.5
 ---
 
 # Gameplay

@@ -128,6 +128,7 @@ publisher:
   - "[[Interplay-Entertainment]]"
 director:
 release: 1999-12-12
+approximate-time: 50
 ---
 
 # Gameplay

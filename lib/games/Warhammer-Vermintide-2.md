@@ -28,6 +28,7 @@ publisher:
   - "[[Fatshark]]"
 director:
 release: 2018-03-08
+approximate-time: 29.5
 ---
 
 # Gameplay

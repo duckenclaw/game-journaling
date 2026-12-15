@@ -20,6 +20,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2011-03-08
+approximate-time: 23
 ---
 
 # Gameplay

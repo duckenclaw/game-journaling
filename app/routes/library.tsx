@@ -5,7 +5,14 @@ import { ArticleHeader } from "../components/wiki";
 import { getLibrary, getUser } from "../lib/db.server";
 import { STATUS_LABELS, STATUSES, statusRank } from "../lib/format";
 
-const SORTS = { status: "By status", title: "Title", release: "Newest release", oldest: "Oldest release" } as const;
+const SORTS = {
+  status: "By status",
+  title: "Title",
+  release: "Newest release",
+  oldest: "Oldest release",
+  shortest: "Shortest first",
+  longest: "Longest first",
+} as const;
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const user = await getUser(params.handle);
@@ -37,6 +44,10 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   // getLibrary returns games by title, and sort() is stable, so title stays the tie-break.
   if (sort === "status") {
     games.sort((a, b) => statusRank(a.status) - statusRank(b.status));
+  } else if (sort === "shortest" || sort === "longest") {
+    const dir = sort === "shortest" ? 1 : -1;
+    // Games without a time sink to the bottom either way.
+    games.sort((a, b) => (a.hours == null ? (b.hours == null ? 0 : 1) : b.hours == null ? -1 : (a.hours - b.hours) * dir));
   } else if (sort !== "title") {
     const dir = sort === "release" ? -1 : 1;
     // Unknown release dates sink to the bottom either way.

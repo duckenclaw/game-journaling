@@ -22,6 +22,7 @@ publisher:
   - "[[WB-Games]]"
 director:
 release: YYYY-MM-DD
+approximate-time: 25
 ---
 
 # Gameplay

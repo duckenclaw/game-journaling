@@ -24,6 +24,7 @@ publisher:
   - "[[Focus-Entertainment]]"
 director: "[[Dmitriy-Grigorenko]]"
 release: 2024-09-09
+approximate-time: 33
 ---
 
 # Gameplay

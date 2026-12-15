@@ -28,6 +28,7 @@ publisher:
   - "[[Daniel-Mullins-Games]]"
 director:
 release: 2021-10-19
+approximate-time: 16
 ---
 
 # Gameplay

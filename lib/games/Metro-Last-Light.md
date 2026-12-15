@@ -123,6 +123,7 @@ publisher:
   - "[[Deep-Silver]]"
 director:
 release: 2013-05-14
+approximate-time: 12.5
 ---
 
 # Gameplay

@@ -33,6 +33,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director: "[[Kim-Hyung-tae]]"
 release: 2024-04-26
+approximate-time: 27.5
 ---
 
 # Gameplay

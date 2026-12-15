@@ -30,6 +30,7 @@ publisher:
   - "[[Red-Hook-Studios]]"
 director:
 release: 2023-05-08
+approximate-time: 83.5
 ---
 
 # Gameplay

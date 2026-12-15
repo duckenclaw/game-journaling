@@ -29,6 +29,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2023-09-06
+approximate-time: 101
 ---
 
 # Gameplay

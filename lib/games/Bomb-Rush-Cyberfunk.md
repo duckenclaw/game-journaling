@@ -27,6 +27,7 @@ publisher:
   - "[[Team-Reptile]]"
 director:
 release: 2023-08-18
+approximate-time: 14
 ---
 
 # Gameplay

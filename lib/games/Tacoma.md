@@ -31,6 +31,7 @@ publisher:
   - "[[Fullbright]]"
 director:
 release: 2017-08-02
+approximate-time: 3.5
 ---
 
 # Gameplay

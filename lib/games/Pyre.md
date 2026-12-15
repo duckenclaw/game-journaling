@@ -46,6 +46,7 @@ publisher:
   - "[[Supergiant-Games]]"
 director:
 release: 2017-07-25
+approximate-time: 16
 ---
 
 # Gameplay

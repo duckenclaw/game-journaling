@@ -23,6 +23,7 @@ publisher:
   - "[[Critical-Reflex]]"
 director:
 release: 2023-12-28
+approximate-time: 1
 ---
 
 # Gameplay

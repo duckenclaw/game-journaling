@@ -16,6 +16,7 @@ publisher:
   - "[[Hello-Games]]"
 director:
 release: 2025-01-29
+approximate-time: 77
 ---
 
 # Gameplay

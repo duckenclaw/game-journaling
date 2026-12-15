@@ -24,6 +24,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director:
 release: 2022-09-02
+approximate-time: 19
 ---
 
 # Gameplay

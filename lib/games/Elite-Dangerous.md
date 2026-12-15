@@ -49,6 +49,7 @@ publisher:
   - "[[Frontier-Developments]]"
 director:
 release: 2014-12-16
+approximate-time: 254
 ---
 
 # Gameplay

@@ -81,6 +81,7 @@ publisher:
   - "[[WB-Games]]"
 director:
 release: 2015-01-26
+approximate-time: 28.5
 ---
 
 # Gameplay

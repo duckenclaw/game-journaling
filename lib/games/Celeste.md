@@ -50,6 +50,7 @@ publisher:
   - "[[Maddy-Makes-Games]]"
 director:
 release: 2018-01-25
+approximate-time: 20.5
 ---
 
 # Gameplay

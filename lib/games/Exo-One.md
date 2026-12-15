@@ -30,6 +30,7 @@ publisher:
   - "[[Future-Friends-Games]]"
 director:
 release: 2021-11-18
+approximate-time: 2.5
 ---
 
 # Gameplay

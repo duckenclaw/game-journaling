@@ -26,6 +26,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director:
 release: 2018-05-25
+approximate-time: 14
 ---
 
 # Gameplay

@@ -120,6 +120,7 @@ publisher:
   - "[[THQ]]"
 director:
 release: 2010-03-16
+approximate-time: 10.5
 ---
 
 # Gameplay

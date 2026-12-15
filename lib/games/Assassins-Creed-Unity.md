@@ -67,6 +67,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2014-11-11
+approximate-time: 28
 ---
 
 # Gameplay

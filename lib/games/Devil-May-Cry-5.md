@@ -21,6 +21,7 @@ publisher:
   - "[[Capcom]]"
 director:
 release: 2021-08-31
+approximate-time: 10.5
 ---
 
 # Gameplay

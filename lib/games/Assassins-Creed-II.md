@@ -181,6 +181,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2009-11-17
+approximate-time: 26
 ---
 
 # Gameplay

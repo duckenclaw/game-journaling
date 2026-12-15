@@ -72,6 +72,7 @@ publisher:
   - "[[Rockstar-Games]]"
 director:
 release: 2018-10-26
+approximate-time: 89.5
 ---
 
 # Gameplay

@@ -23,6 +23,7 @@ publisher:
   - "[[Team17]]"
 director:
 release: 2023-02-11
+approximate-time: 24
 ---
 
 # Gameplay

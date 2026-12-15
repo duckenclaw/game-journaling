@@ -32,6 +32,7 @@ publisher:
   - "[[Lightning-Games]]"
 director:
 release: 2022-03-17
+approximate-time: 15
 ---
 
 # Gameplay

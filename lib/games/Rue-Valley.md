@@ -26,6 +26,7 @@ publisher:
   - "[[Owlcat-Games]]"
 director:
 release: 2025-11-11
+approximate-time: 10
 ---
 
 # Gameplay

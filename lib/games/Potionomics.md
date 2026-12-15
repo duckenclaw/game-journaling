@@ -26,6 +26,7 @@ publisher:
   - "[[XSEED-Games]]"
 director:
 release: 2022-10-17
+approximate-time: 31
 ---
 
 # Gameplay

@@ -60,6 +60,7 @@ publisher:
   - "[[Activision-Value]]"
 director:
 release: 1998-11-30
+approximate-time: 19
 ---
 
 # Gameplay

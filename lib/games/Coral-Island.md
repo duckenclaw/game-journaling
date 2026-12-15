@@ -46,6 +46,7 @@ publisher:
   - "[[Humble-Games]]"
 director:
 release: 2023-11-14
+approximate-time: 52
 ---
 
 # Gameplay

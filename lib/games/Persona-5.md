@@ -26,6 +26,7 @@ publisher:
   - "[[Sega-Games]]"
 director:
 release: 2020-02-20
+approximate-time: 119
 ---
 
 # Gameplay

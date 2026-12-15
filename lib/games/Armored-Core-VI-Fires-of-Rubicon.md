@@ -37,6 +37,7 @@ publisher:
   - "[[FromSoftware]]"
 director:
 release: 2023-08-24
+approximate-time: 62.5
 ---
 
 # Gameplay

@@ -22,6 +22,7 @@ publisher:
   - "[[Bandai-Namco-Entertainment]]"
 director:
 release: 2018-10-26
+approximate-time: 72
 ---
 
 # Gameplay

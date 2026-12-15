@@ -20,6 +20,7 @@ publisher:
   - "[[Capcom]]"
 director:
 release: 2024-03-22
+approximate-time: 48.5
 ---
 
 # Gameplay

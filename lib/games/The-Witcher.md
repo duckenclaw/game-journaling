@@ -21,6 +21,7 @@ publisher:
   - "[[CD-Projekt-RED]]"
 director:
 release: YYYY-MM-DD
+approximate-time: 61
 ---
 
 # Gameplay

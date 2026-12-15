@@ -73,6 +73,7 @@ publisher:
   - "[[Panic]]"
 director:
 release: 2016-02-09
+approximate-time: 4.5
 ---
 
 # Gameplay

@@ -29,6 +29,7 @@ publisher:
   - "[[11-bit-studios]]"
 director: "[[Jakub-Rokosz]]"
 release: 2024-03-04
+approximate-time: 26
 ---
 
 # Gameplay

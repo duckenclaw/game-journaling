@@ -109,6 +109,7 @@ publisher:
   - "[[WB-Games]]"
 director:
 release: 2014-09-30
+approximate-time: 18
 ---
 
 # Gameplay

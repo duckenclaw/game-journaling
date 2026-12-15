@@ -57,6 +57,7 @@ publisher:
   - "[[Sony-Computer-Entertainment]]"
 director:
 release: 2015-03-24
+approximate-time: 36.5
 ---
 
 # Gameplay

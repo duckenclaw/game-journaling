@@ -35,6 +35,7 @@ publisher:
   - "[[Plug-In-Digital]]"
 director:
 release: 2021-07-28
+approximate-time: 9
 ---
 
 # Gameplay

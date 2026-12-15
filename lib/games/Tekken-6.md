@@ -23,6 +23,7 @@ publisher:
   - "[[Bandai-Namco-Entertainment]]"
 director:
 release: 2023-10-17
+approximate-time: 39
 ---
 
 # Gameplay

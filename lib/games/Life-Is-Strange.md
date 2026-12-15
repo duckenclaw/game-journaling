@@ -23,6 +23,7 @@ publisher:
   - "[[Feral-Interactive]]"
 director:
 release: 2018-09-26
+approximate-time: 15.5
 ---
 
 # Gameplay

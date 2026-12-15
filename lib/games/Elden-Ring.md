@@ -108,6 +108,7 @@ publisher:
   - "[[FromSoftware]]"
 director:
 release: 2022-02-25
+approximate-time: 115
 ---
 
 # Gameplay

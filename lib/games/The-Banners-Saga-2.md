@@ -84,6 +84,7 @@ publisher:
   - "[[Versus-Evil]]"
 director:
 release: 2016-04-19
+approximate-time: 15
 ---
 
 # Gameplay

@@ -33,6 +33,7 @@ publisher:
   - "[[3909]]"
 director:
 release: 2018-10-18
+approximate-time: 10.5
 ---
 
 # Gameplay

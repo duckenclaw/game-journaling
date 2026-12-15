@@ -32,6 +32,7 @@ publisher:
   - "[[inXile-Entertainment]]"
 director:
 release: 2020-08-27
+approximate-time: 46
 ---
 
 # Gameplay

@@ -20,6 +20,7 @@ publisher:
   - "[[Eidos-Interactive]]"
 director:
 release: 2009-07-26
+approximate-time: 32
 ---
 
 # Gameplay

@@ -63,6 +63,7 @@ publisher:
   - "[[Kepler-Interactive]]"
 director:
 release: 2025-04-24
+approximate-time: 41
 ---
 
 # Gameplay

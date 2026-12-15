@@ -76,6 +76,7 @@ publisher:
   - "[[Versus-Evil]]"
 director:
 release: 2014-01-14
+approximate-time: 11
 ---
 
 # Gameplay

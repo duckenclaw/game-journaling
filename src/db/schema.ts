@@ -8,6 +8,7 @@ import {
   timestamp,
   index,
   primaryKey,
+  real,
 } from "drizzle-orm/pg-core";
 import { ENTITY_KINDS } from "../content/categories";
 
@@ -75,6 +76,7 @@ export const games = pgTable(
     release: text("release"), // YYYY-MM-DD
     releasePrecision: text("release_precision"), // day | month | quarter | year | tba
     releaseHuman: text("release_human"), // e.g. "Q4 2026"
+    approximateHours: real("approximate_hours"), // main + sides, from IGDB time to beat
     directorId: integer("director_id").references(() => designers.id, { onDelete: "set null" }),
 
     genres: text("genres").array().notNull().default([]),

@@ -30,6 +30,7 @@ publisher:
   - "[[Daedalic-Entertainment]]"
 director:
 release: 2017-10-25
+approximate-time: 4
 ---
 
 # Gameplay

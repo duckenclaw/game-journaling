@@ -71,6 +71,7 @@ publisher:
   - "[[Portkey-Games]]"
 director:
 release: 2023-02-10
+approximate-time: 53
 ---
 
 # Gameplay

@@ -27,6 +27,7 @@ publisher:
   - "[[Sbug-Games]]"
 director:
 release: 2021-09-09
+approximate-time: 5.5
 ---
 
 # Gameplay

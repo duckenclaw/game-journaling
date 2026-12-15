@@ -24,6 +24,7 @@ publisher:
   - "[[Merge-Games]]"
 director:
 release: 2020-04-23
+approximate-time: 13.5
 ---
 
 # Gameplay

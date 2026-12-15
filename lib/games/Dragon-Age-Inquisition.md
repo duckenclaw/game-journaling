@@ -56,6 +56,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: 2014-11-18
+approximate-time: 71.5
 ---
 
 # Gameplay

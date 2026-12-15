@@ -31,6 +31,7 @@ publisher:
   - "[[Noodlecake-Studios]]"
 director:
 release: 2019-11-12
+approximate-time: 4
 ---
 
 # Gameplay

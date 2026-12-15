@@ -15,6 +15,7 @@ developer:
 publisher:
 director:
 release: 2022-06-19
+approximate-time: 2
 ---
 
 # Gameplay

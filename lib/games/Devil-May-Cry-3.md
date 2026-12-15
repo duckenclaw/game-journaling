@@ -89,6 +89,7 @@ publisher:
   - "[[Capcom]]"
 director:
 release: 2005-02-17
+approximate-time: 16
 ---
 
 # Gameplay

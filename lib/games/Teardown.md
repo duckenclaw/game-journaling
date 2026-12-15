@@ -30,6 +30,7 @@ publisher:
   - "[[Tuxedo-Labs]]"
 director:
 release: 2022-04-21
+approximate-time: 42
 ---
 
 # Gameplay

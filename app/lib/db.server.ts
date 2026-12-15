@@ -29,6 +29,7 @@ export async function getLibrary(userId: number) {
       cover: t.games.coverImageId,
       image: t.games.imageUrl,
       release: t.games.release,
+      hours: t.games.approximateHours,
       genres: t.games.genres,
       status: t.libraryEntries.status,
       platform: t.libraryEntries.platform,

@@ -26,6 +26,7 @@ publisher:
   - "[[DMM-GAMES]]"
 director:
 release: 2016-05-09
+approximate-time: 78.5
 ---
 
 # Gameplay

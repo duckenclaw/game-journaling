@@ -36,6 +36,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director:
 release: 2017-08-22
+approximate-time: 9
 ---
 
 # Gameplay

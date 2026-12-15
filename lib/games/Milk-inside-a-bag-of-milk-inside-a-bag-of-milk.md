@@ -21,6 +21,7 @@ publisher:
   - "[[Nikita-Kaf-Publishing]]"
 director:
 release: 2020-08-26
+approximate-time: 1
 ---
 
 # Gameplay

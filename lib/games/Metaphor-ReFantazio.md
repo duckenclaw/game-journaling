@@ -23,6 +23,7 @@ publisher:
   - "[[Sega]]"
 director:
 release: 2024-10-11
+approximate-time: 92
 ---
 
 # Gameplay

@@ -70,6 +70,7 @@ publisher:
   - "[[Coffee-Stain-Publishing]]"
 director:
 release: 2020-05-13
+approximate-time: 110
 ---
 
 # Gameplay

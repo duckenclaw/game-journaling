@@ -895,6 +895,11 @@ img {
   font-size: 12px;
 }
 
+.card-time {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
 .card-badge {
   position: absolute;
   top: 8px;

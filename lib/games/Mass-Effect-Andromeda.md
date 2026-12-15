@@ -43,6 +43,7 @@ publisher:
   - "[[Electronic-Arts]]"
 director:
 release: 2017-03-21
+approximate-time: 42.5
 ---
 
 # Gameplay

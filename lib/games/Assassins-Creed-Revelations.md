@@ -20,6 +20,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2016-11-15
+approximate-time: 18
 ---
 
 # Gameplay

@@ -61,6 +61,7 @@ publisher:
   - "[[DC-Entertainment]]"
 director:
 release: 2011-10-18
+approximate-time: 24.5
 ---
 
 # Gameplay

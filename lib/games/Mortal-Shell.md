@@ -23,6 +23,7 @@ publisher:
   - "[[Playstack]]"
 director:
 release: 2020-08-18
+approximate-time: 15
 ---
 
 # Gameplay

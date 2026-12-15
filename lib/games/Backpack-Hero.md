@@ -43,6 +43,7 @@ publisher:
   - "[[IndieArk]]"
 director:
 release: 2023-11-14
+approximate-time: 60
 ---
 
 # Gameplay

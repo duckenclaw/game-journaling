@@ -36,6 +36,7 @@ publisher:
   - "[[Sony-Computer-Entertainment]]"
 director:
 release: 2007-11-16
+approximate-time: 11
 ---
 
 # Gameplay

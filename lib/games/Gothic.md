@@ -81,6 +81,7 @@ publisher:
   - "[[JoWooD-Entertainment-AG]]"
 director:
 release: 2003-08-21
+approximate-time: 29.5
 ---
 
 # Gameplay

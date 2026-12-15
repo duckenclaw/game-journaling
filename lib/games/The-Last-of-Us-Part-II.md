@@ -36,6 +36,7 @@ publisher:
   - "[[Sony-Interactive-Entertainment]]"
 director:
 release: 2020-06-19
+approximate-time: 31
 ---
 
 # Gameplay

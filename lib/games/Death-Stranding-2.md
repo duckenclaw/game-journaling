@@ -88,6 +88,7 @@ publisher:
   - "[[Kojima-Productions]]"
 director:
 release: 2025-06-26
+approximate-time: 68
 ---
 
 # Gameplay

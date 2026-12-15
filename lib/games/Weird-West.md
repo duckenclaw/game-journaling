@@ -23,6 +23,7 @@ publisher:
   - "[[Devolver-Digital]]"
 director:
 release: 2022-03-31
+approximate-time: 33
 ---
 
 # Gameplay

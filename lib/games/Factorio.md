@@ -35,6 +35,7 @@ publisher:
   - "[[Wube-Software]]"
 director:
 release: 2020-08-14
+approximate-time: 62
 ---
 
 # Gameplay

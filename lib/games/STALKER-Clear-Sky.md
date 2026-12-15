@@ -59,6 +59,7 @@ publisher:
   - "[[GSC-World-Publishing]]"
 director:
 release: 2008-08-22
+approximate-time: 14.5
 ---
 
 # Gameplay

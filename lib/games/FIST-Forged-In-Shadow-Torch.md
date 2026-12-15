@@ -25,6 +25,7 @@ publisher:
   - "[[Bilibili-Game]]"
 director:
 release: 2021-09-07
+approximate-time: 17
 ---
 
 # Gameplay

@@ -25,6 +25,7 @@ publisher:
   - "[[Ravenscourt]]"
 director:
 release: 2021-08-16
+approximate-time: 7
 ---
 
 # Gameplay

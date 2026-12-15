@@ -8,6 +8,8 @@ import {
   fetchGameEngines,
   fetchInvolvedCompanies,
   fetchCompanies,
+  fetchTimeToBeats,
+  approximateHours,
 } from "../igdb/client.js";
 import type { IgdbGame, IgdbInvolvedCompany, ResolvedGameData } from "../igdb/types.js";
 import { resolveReleasePrecision } from "../igdb/release-precision.js";
@@ -35,7 +37,8 @@ export async function resolveIgdbGame(igdbGame: IgdbGame): Promise<ResolvedGameD
   ]);
   const companies = await fetchCompanies(involvedCompanies.map((ic) => ic.company));
 
-  return resolveGameData(
+  const timeToBeat = await fetchTimeToBeats([igdbGame.id]);
+  const resolved = resolveGameData(
     igdbGame,
     new Map(genres.map((g) => [g.id, g.name])),
     new Map(gameModes.map((m) => [m.id, m.name])),
@@ -46,6 +49,7 @@ export async function resolveIgdbGame(igdbGame: IgdbGame): Promise<ResolvedGameD
     new Map(companies.map((c) => [c.id, c.name])),
     new Map(involvedCompanies.map((ic) => [ic.id, ic])),
   );
+  return { ...resolved, approximateHours: approximateHours(timeToBeat.get(igdbGame.id)) };
 }
 
 /** Write a game file plus its studio and publisher files. Returns the paths written. */

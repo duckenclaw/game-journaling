@@ -31,6 +31,7 @@ publisher:
   - "[[System-Era-Softworks]]"
 director:
 release: 2019-02-06
+approximate-time: 51
 ---
 
 # Gameplay

@@ -25,6 +25,7 @@ publisher:
   - "[[Tactical-Adventures]]"
 director:
 release: 2020-10-20
+approximate-time: 36
 ---
 
 # Gameplay

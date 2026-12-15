@@ -19,6 +19,7 @@ publisher:
   - "[[Square-Enix]]"
 director:
 release: 2024-10-29
+approximate-time: 12.5
 ---
 
 # Gameplay

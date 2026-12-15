@@ -151,6 +151,7 @@ publisher:
   - "[[Edmund-McMillen]]"
 director:
 release: 2011-09-28
+approximate-time: 167
 ---
 
 # Gameplay

@@ -18,6 +18,7 @@ publisher:
   - "[[Planning-Office-Wada]]"
 director:
 release: 1994-07-01
+approximate-time: 4.5
 ---
 
 # Gameplay

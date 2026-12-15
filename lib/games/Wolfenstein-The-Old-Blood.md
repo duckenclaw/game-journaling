@@ -60,6 +60,7 @@ publisher:
   - "[[Bethesda-Softworks]]"
 director:
 release: 2015-05-04
+approximate-time: 10
 ---
 
 # Gameplay

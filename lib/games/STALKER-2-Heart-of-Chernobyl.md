@@ -36,6 +36,7 @@ publisher:
   - "[[GSC-Game-World]]"
 director:
 release: 2024-11-20
+approximate-time: 72
 ---
 
 # Gameplay

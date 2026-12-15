@@ -21,6 +21,7 @@ publisher:
   - "[[Sega]]"
 director:
 release: 2014-10-24
+approximate-time: 15
 ---
 
 # Gameplay

@@ -22,6 +22,7 @@ publisher:
   - "[[Rogue-Duck-Interactive]]"
 director:
 release: 2025-04-04
+approximate-time: 15
 ---
 
 # Gameplay

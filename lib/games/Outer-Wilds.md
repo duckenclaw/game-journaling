@@ -27,6 +27,7 @@ publisher:
   - "[[Limited-Run-Games]]"
 director:
 release: 2019-05-28
+approximate-time: 19
 ---
 
 # Gameplay

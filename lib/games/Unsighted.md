@@ -33,6 +33,7 @@ publisher:
   - "[[Humble-Games]]"
 director:
 release: 2021-09-30
+approximate-time: 18.5
 ---
 
 # Gameplay

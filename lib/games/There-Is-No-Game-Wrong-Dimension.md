@@ -30,6 +30,7 @@ publisher:
   - "[[Draw-Me-A-Pixel]]"
 director:
 release: 2020-08-06
+approximate-time: 5
 ---
 
 # Gameplay

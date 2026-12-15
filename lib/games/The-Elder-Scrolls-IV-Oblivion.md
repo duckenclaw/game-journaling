@@ -251,6 +251,7 @@ publisher:
   - "[[Ubisoft-Entertainment]]"
 director:
 release: 2006-03-20
+approximate-time: 45.5
 ---
 
 # Gameplay

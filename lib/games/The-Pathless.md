@@ -29,6 +29,7 @@ publisher:
   - "[[Annapurna-Interactive]]"
 director:
 release: 2020-11-12
+approximate-time: 6
 ---
 
 # Gameplay

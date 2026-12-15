@@ -23,6 +23,7 @@ publisher:
   - "[[Nintendo]]"
 director:
 release: 2018-02-16
+approximate-time: 14
 ---
 
 # Gameplay

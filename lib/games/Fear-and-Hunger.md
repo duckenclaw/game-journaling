@@ -38,6 +38,7 @@ publisher:
   - "[[Happy-Paintings]]"
 director:
 release: 2018-12-11
+approximate-time: 20
 ---
 
 # Gameplay

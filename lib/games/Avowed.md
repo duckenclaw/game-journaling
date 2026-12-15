@@ -28,6 +28,7 @@ publisher:
   - "[[Xbox-Game-Studios]]"
 director:
 release: 2025-02-18
+approximate-time: 48.5
 ---
 
 # Gameplay

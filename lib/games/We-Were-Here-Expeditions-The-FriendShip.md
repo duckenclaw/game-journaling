@@ -24,6 +24,7 @@ publisher:
   - "[[Total-Mayhem-Games]]"
 director:
 release: 2023-09-14
+approximate-time: 2
 ---
 
 # Gameplay

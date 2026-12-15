@@ -28,6 +28,7 @@ publisher:
   - "[[Playdigious]]"
 director:
 release: 2021-03-04
+approximate-time: 26
 ---
 
 # Gameplay

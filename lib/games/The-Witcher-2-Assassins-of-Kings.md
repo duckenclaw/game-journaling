@@ -72,6 +72,7 @@ publisher:
   - "[[Atari,-Inc.]]"
 director:
 release: 2011-05-17
+approximate-time: 28.5
 ---
 
 # Gameplay

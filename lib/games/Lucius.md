@@ -52,6 +52,7 @@ publisher:
   - "[[Lace-Mamba-Global]]"
 director:
 release: 2012-10-26
+approximate-time: 4
 ---
 
 # Gameplay

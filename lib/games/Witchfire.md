@@ -23,6 +23,7 @@ publisher:
   - "[[The-Astronauts]]"
 director:
 release: 2024-09-23
+approximate-time: 22
 ---
 
 # Gameplay

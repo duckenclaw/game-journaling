@@ -23,6 +23,7 @@ publisher:
   - "[[Mega-Crit-Games]]"
 director:
 release: 2026-03-01
+approximate-time: 49
 ---
 
 # Gameplay

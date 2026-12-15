@@ -38,6 +38,7 @@ publisher:
   - "[[Deep-Silver]]"
 director:
 release: 2025-02-04
+approximate-time: 91
 ---
 
 # Gameplay

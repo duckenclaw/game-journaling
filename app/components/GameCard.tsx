@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { STATUS_LABELS } from "../lib/format";
+import { formatHours, STATUS_LABELS } from "../lib/format";
 import { Cover } from "./Cover";
 
 interface Props {
@@ -10,9 +10,10 @@ interface Props {
   status?: string | null;
   platform?: string | null;
   mechanicCount?: number;
+  hours?: number | null;
 }
 
-export function GameCard({ slug, title, cover, image, status, platform, mechanicCount = 0 }: Props) {
+export function GameCard({ slug, title, cover, image, status, platform, mechanicCount = 0, hours }: Props) {
   return (
     <Link className="card" to={`/games/${slug}`}>
       <Cover id={cover} src={image} title={title} />
@@ -26,6 +27,11 @@ export function GameCard({ slug, title, cover, image, status, platform, mechanic
         <span className="card-meta">
           {status && <span className={`dot dot-${status.replace(" ", "-")}`} />}
           {[status && STATUS_LABELS[status], platform].filter(Boolean).join(" · ")}
+        </span>
+      )}
+      {hours != null && (
+        <span className="card-time" title="Main story + side content (IGDB time to beat)">
+          {formatHours(hours)}
         </span>
       )}
     </Link>

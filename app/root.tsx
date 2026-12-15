@@ -1,4 +1,16 @@
-import { Form, isRouteErrorResponse, Link, Links, Meta, NavLink, Outlet, Scripts, ScrollRestoration, useSearchParams } from "react-router";
+import {
+  Form,
+  isRouteErrorResponse,
+  Link,
+  Links,
+  Meta,
+  NavLink,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+  useSearchParams,
+} from "react-router";
 import type { Route } from "./+types/root";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
 import "./styles/app.css";
@@ -6,7 +18,6 @@ import "./styles/app.css";
 const OWNER = "sen";
 
 export const links: Route.LinksFunction = () => [
-  { rel: "icon", type: "image/png", href: "/favicon.png" },
   { rel: "preconnect", href: "https://images.igdb.com" },
 ];
 
@@ -78,12 +89,25 @@ function Sidebar() {
   );
 }
 
+/** Pixel favicons (drawn in scripts/favicons.py): a book for the wiki, the book and a pencil for admin. */
+function Favicons() {
+  const icon = useLocation().pathname.startsWith("/admin") ? "admin" : "wiki";
+  return (
+    <>
+      <link rel="icon" type="image/svg+xml" href={`/icons/${icon}.svg`} />
+      <link rel="icon" type="image/png" sizes="32x32" href={`/icons/${icon}-32.png`} />
+      <link rel="apple-touch-icon" href={`/icons/${icon}-180.png`} />
+    </>
+  );
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <Favicons />
         <Meta />
         <Links />
       </head>

@@ -173,6 +173,7 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run generate` | Create markdown for every CSV game from IGDB |
 | `npm run generate:single "Name"` | One game, with a picker (`--igdb-id 123` to skip it) |
 | `npm run backfill:igdb` | Add `title`/`igdb-id`/`cover` to older files (`-- --auto` for clear matches only) |
+| `npm run backfill:time` | Add `approximate-time` (hours, main story + sides, from IGDB time to beat) to games that lack it (`-- --force` refreshes all) |
 | `npm run generate:tabletop` | Board games and TTRPGs (CSV platform `Tabletop`) from BoardGameGeek; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |

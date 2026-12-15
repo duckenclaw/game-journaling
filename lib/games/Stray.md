@@ -21,6 +21,7 @@ publisher:
   - "[[Phoenixx-Inc.]]"
 director:
 release: 2022-03-31
+approximate-time: 7
 ---
 
 # Gameplay
