@@ -738,8 +738,8 @@ type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type SlugTable = PgTable & { id: PgColumn; slug: PgColumn; updatedAt: PgColumn };
 
 /**
- * Make `table` hold exactly `rows`: insert new slugs, update changed rows, delete slugs that
- * are gone. Returns slug → id for every incoming row.
+ * Make `table` hold exactly `rows`: delete slugs that are gone, update changed rows, insert
+ * new slugs. Returns slug → id for every incoming row.
  */
 async function upsertBySlug<Row extends { slug: string }>(
   tx: Tx,
@@ -749,6 +749,16 @@ async function upsertBySlug<Row extends { slug: string }>(
   report: SyncReport,
 ): Promise<Map<string, number>> {
   const counts = report.counts[entityType];
+
+  // Delete first: a removed row can hold a unique value (an IGDB id) that a kept row is
+  // about to take, e.g. when one of two duplicate files is deleted.
+  const keep = rows.map((r) => r.slug);
+  const deleted = await tx
+    .delete(table)
+    .where(keep.length ? notInArray(table.slug, keep) : sql`true`)
+    .returning({ slug: table.slug });
+  counts.deleted += deleted.length;
+
   const existing = (await tx.select().from(table as PgTable)) as Array<Record<string, unknown> & { id: number; slug: string }>;
   const bySlug = new Map(existing.map((r) => [r.slug, r]));
   const ids = new Map<string, number>();
@@ -783,13 +793,6 @@ async function upsertBySlug<Row extends { slug: string }>(
     for (const r of inserted) ids.set(r.slug, r.id);
     counts.created += inserted.length;
   }
-
-  const keep = rows.map((r) => r.slug);
-  const deleted = await tx
-    .delete(table)
-    .where(keep.length ? notInArray(table.slug, keep) : sql`true`)
-    .returning({ slug: table.slug });
-  counts.deleted += deleted.length;
 
   return ids;
 }
