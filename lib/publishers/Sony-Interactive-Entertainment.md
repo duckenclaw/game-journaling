@@ -7,8 +7,6 @@ games:
   - "[[Death-Stranding-2]]"
   - "[[Ghost-of-Tsushima]]"
   - "[[Detroit-Become-Human]]"
-  - "[[Uncharted-4:-A-Thief's-End]]"
-  - "[[Uncharted:-The-Lost-Legacy]]"
   - "[[Uncharted-4-A-Thief's-End]]"
   - "[[Uncharted-The-Lost-Legacy]]"
   - "[[Ghost-of-Yotei]]"

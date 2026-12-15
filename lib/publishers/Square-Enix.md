@@ -7,7 +7,7 @@ games:
   - "[[Deus-Ex-Human-Revolution]]"
   - "[[Deus-Ex-The-Fall]]"
   - "[[Deus-Ex-Mankind-Divided]]"
-  - "[[Thief-II:-The-Metal-Age]]"
+  - "[[Thief-II-The-Metal-Age]]"
   - "[[Thief]]"
   - "[[Sleeping-Dogs]]"
   - "[[Life-Is-Strange]]"
@@ -16,7 +16,6 @@ games:
   - "[[Life-Is-Strange-2]]"
   - "[[Life-Is-Strange-True-Colors]]"
   - "[[Life-Is-Strange-Double-Exposure]]"
-  - "[[Thief-II-The-Metal-Age]]"
 studios:
   - "[[Cavia]]"
   - "[[PlatinumGames]]"
