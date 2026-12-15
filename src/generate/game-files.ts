@@ -161,10 +161,11 @@ function normalizeStatus(val: string | null): string | null {
   if (!val) return null;
   const n = val.trim().toLowerCase();
   if (n === "finished") return "finished";
-  if (n === "started") return "started";
+  if (n === "playing") return "playing";
+  if (n === "played" || n === "started") return "played";
   if (n === "bought") return "bought";
   if (n.startsWith("not start")) return "not started";
-  if (n === "not finished") return "started";
+  if (n === "not finished") return "played";
   return null;
 }
 

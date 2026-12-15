@@ -39,10 +39,11 @@ const statusSchema = z
     if (!val) return null;
     const n = val.trim().toLowerCase();
     if (n === "finished") return "finished";
-    if (n === "started") return "started";
+    if (n === "playing") return "playing";
+    if (n === "played" || n === "started") return "played";
     if (n === "bought") return "bought";
     if (n.startsWith("not start")) return "not started"; // "not startedv", "not start"
-    if (n === "not finished") return "started"; // reasonable mapping
+    if (n === "not finished") return "played"; // reasonable mapping
     return null;
   });
 

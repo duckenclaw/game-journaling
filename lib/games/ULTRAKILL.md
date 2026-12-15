@@ -3,7 +3,7 @@ class: game
 title: Ultrakill
 igdb-id: 124333
 cover: co46s3
-status: started
+status: played
 game-genre:
   - Shooter
   - Platform

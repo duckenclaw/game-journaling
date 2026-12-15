@@ -3,7 +3,7 @@ class: game
 title: Grand Theft Auto VI
 igdb-id: 52189
 cover: cocv1v
-status: started
+status: played
 game-genre:
   - Shooter
   - Racing

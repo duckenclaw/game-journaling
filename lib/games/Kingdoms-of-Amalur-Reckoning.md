@@ -3,7 +3,7 @@ class: game
 title: "Kingdoms of Amalur: Reckoning"
 igdb-id: 1059
 cover: co25rk
-status: bought
+status: playing
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up

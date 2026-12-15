@@ -28,7 +28,8 @@
   --link-new: #d73333;
 
   --finished: #00894a;
-  --started: #c77d00;
+  --playing: #c77d00;
+  --played: #8a5cb8;
   --bought: #3a6fd8;
   --not-started: #72777d;
 
@@ -401,7 +402,7 @@ img {
   margin: 0.5em 0 1em;
   padding: 8px 12px;
   border: 1px solid var(--border-soft);
-  border-left: 4px solid var(--started);
+  border-left: 4px solid var(--playing);
   background: var(--surface-sunk);
 }
 
@@ -968,9 +969,13 @@ img {
 .pill-finished {
   background: var(--finished);
 }
-.dot-started,
-.pill-started {
-  background: var(--started);
+.dot-playing,
+.pill-playing {
+  background: var(--playing);
+}
+.dot-played,
+.pill-played {
+  background: var(--played);
 }
 .dot-bought,
 .pill-bought {

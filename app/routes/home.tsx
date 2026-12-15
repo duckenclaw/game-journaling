@@ -155,7 +155,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               ))}
             </div>
             <p className="small">
-              <Link to={`${library}?status=started`}>All games being played →</Link>
+              <Link to={`${library}?status=playing`}>All games being played →</Link>
             </p>
           </div>
         </section>

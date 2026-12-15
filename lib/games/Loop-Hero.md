@@ -3,7 +3,7 @@ class: game
 title: Loop Hero
 igdb-id: 141533
 cover: co2mfy
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Strategy

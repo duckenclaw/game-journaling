@@ -3,7 +3,7 @@ class: game
 title: Coral Island
 igdb-id: 143061
 cover: co5ftd
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Simulator

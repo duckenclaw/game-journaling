@@ -3,7 +3,7 @@ class: game
 title: Inscryption
 igdb-id: 139090
 cover: co401c
-status: started
+status: played
 game-genre:
   - Puzzle
   - Strategy

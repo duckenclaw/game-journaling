@@ -3,7 +3,7 @@ class: game
 title: CrossCode
 igdb-id: 35282
 cover: co28wy
-status: started
+status: played
 game-genre:
   - Shooter
   - Puzzle

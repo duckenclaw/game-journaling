@@ -3,7 +3,7 @@ class: game
 title: "No More Heroes 2: Desperate Struggle"
 igdb-id: 2273
 cover: cobp4c
-status: started
+status: played
 game-genre:
   - Visual Novel
 game-modes:

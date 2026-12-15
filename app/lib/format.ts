@@ -23,7 +23,7 @@ export function groupByCategory<T extends { category: string | null }>(items: T[
 }
 
 /** Display order of library statuses; matches the game_status enum. */
-export const STATUSES = ["finished", "started", "bought", "not started"] as const;
+export const STATUSES = ["finished", "playing", "played", "bought", "not started"] as const;
 
 /** Rank for sorting by progress: finished first, backlog last; unknown statuses sink. */
 export function statusRank(status: string | null): number {
@@ -33,7 +33,8 @@ export function statusRank(status: string | null): number {
 
 export const STATUS_LABELS: Record<string, string> = {
   finished: "Finished",
-  started: "Playing",
+  playing: "Playing",
+  played: "Played",
   bought: "Owned",
   "not started": "Backlog",
 };
