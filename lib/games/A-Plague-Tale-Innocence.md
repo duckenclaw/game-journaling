@@ -3,7 +3,7 @@ class: game
 title: "A Plague Tale: Innocence"
 igdb-id: 27316
 cover: co1lat
-status: started
+status: played
 game-genre:
   - Adventure
 game-modes:

@@ -55,7 +55,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   }
 
   // Only on the All tab: a status tab already shows one status.
-  const playing = status ? [] : filtered.filter((g) => g.status === "started");
+  const playing = status ? [] : filtered.filter((g) => g.status === "playing");
 
   return {
     user: { handle: user.handle, name: user.displayName ?? user.handle },

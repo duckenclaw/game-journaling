@@ -273,8 +273,13 @@ export interface IgdbTimeToBeat {
 /** Main + extras time in hours, rounded to the half hour (IGDB stores seconds). */
 export function approximateHours(ttb: IgdbTimeToBeat | undefined): number | null {
   const seconds = ttb?.normally ?? null;
-  return seconds ? Math.max(0.5, Math.round(seconds / 1800) / 2) : null;
+  if (!seconds) return null;
+  const hours = Math.max(0.5, Math.round(seconds / 1800) / 2);
+  // Crowd-sourced: a handful of joke submissions (Gorilla Tag at 277,000 h) would top every sort.
+  return hours <= MAX_PLAUSIBLE_HOURS ? hours : null;
 }
+
+const MAX_PLAUSIBLE_HOURS = 1000;
 
 /** Time-to-beat rows for many games at once (games without data are simply missing). */
 export async function fetchTimeToBeats(gameIds: number[]): Promise<Map<number, IgdbTimeToBeat>> {

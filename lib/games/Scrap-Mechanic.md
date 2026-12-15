@@ -3,7 +3,7 @@ class: game
 title: Scrap Mechanic
 igdb-id: 16611
 cover: cocxak
-status: started
+status: played
 game-genre:
   - Simulator
   - Adventure

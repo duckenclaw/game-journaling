@@ -116,7 +116,7 @@ library entry. `# Gameplay` and `# Synopsis` are the IGDB summary.
 | `title` | Display title from IGDB (the filename loses punctuation) |
 | `igdb-id`, `cover` | IGDB game id and cover `image_id` |
 | `bgg-id`, `image`, `designers` | Tabletop games: BoardGameGeek id, image URL, designer names |
-| `status` | `finished` / `started` / `bought` / `not started` |
+| `status` | `finished` / `playing` / `played` / `bought` / `not started` |
 | `platform`, `engine`, `release`, `release-precision`, `release-human` | |
 | `game-genre`, `game-modes`, `game-genre-tags`, `player-perspective` | lists |
 | `developer`, `publisher`, `director` | `"[[Wiki-Links]]"` to studio/publisher/designer files |

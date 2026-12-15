@@ -3,7 +3,7 @@ class: game
 title: Valheim
 igdb-id: 104967
 cover: cocygu
-status: started
+status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure

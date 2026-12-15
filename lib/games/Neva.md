@@ -3,7 +3,7 @@ class: game
 title: Neva
 igdb-id: 250621
 cover: co8x5c
-status: started
+status: played
 game-genre:
   - Platform
   - Puzzle

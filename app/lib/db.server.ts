@@ -244,7 +244,7 @@ export async function getOverview(userId: number) {
       .select({ slug: t.games.slug, title: t.games.title, cover: t.games.coverImageId, image: t.games.imageUrl })
       .from(t.libraryEntries)
       .innerJoin(t.games, eq(t.games.id, t.libraryEntries.gameId))
-      .where(and(eq(t.libraryEntries.userId, userId), eq(t.libraryEntries.status, "started")))
+      .where(and(eq(t.libraryEntries.userId, userId), eq(t.libraryEntries.status, "playing")))
       .orderBy(desc(t.libraryEntries.updatedAt))
       .limit(8),
     db

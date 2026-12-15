@@ -3,7 +3,7 @@ class: game
 title: Dusk
 igdb-id: 25260
 cover: co4b39
-status: started
+status: played
 game-genre:
   - Adventure
 game-modes:

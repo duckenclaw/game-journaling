@@ -24,7 +24,7 @@ publisher:
   - "[[Another-Axiom]]"
 director:
 release: 2022-12-15
-approximate-time: 277430.5
+approximate-time:
 ---
 
 # Gameplay

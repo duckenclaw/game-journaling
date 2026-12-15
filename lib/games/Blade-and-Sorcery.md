@@ -3,7 +3,7 @@ class: game
 title: Blade & Sorcery
 igdb-id: 111474
 cover: co8zqy
-status: started
+status: played
 game-genre:
   - Fighting
   - Role-playing (RPG)

@@ -3,7 +3,7 @@ class: game
 title: Darkest Dungeon II
 cover: co6grp
 igdb-id: 115425
-status: started
+status: playing
 game-genre:
   - Role-playing (RPG)
   - Strategy

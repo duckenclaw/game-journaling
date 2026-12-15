@@ -3,7 +3,7 @@ class: game
 title: No More Heroes
 igdb-id: 2272
 cover: cobloo
-status: started
+status: played
 game-genre:
   - Simulator
 game-modes:
