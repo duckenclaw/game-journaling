@@ -1,7 +1,7 @@
 ---
 class: publisher
 games:
-  - "[[Vampires-The-Masquerade---Bloodlines]]"
+  - "[[Vampires-The-Masquerade-Bloodlines]]"
   - "[[Mass-Effect]]"
   - "[[Mass-Effect-Andromeda]]"
   - "[[Dragon-Age-Origins]]"
@@ -12,7 +12,6 @@ games:
   - "[[Kingdoms-of-Amalur-Reckoning]]"
   - "[[Spore]]"
   - "[[System-Shock]]"
-  - "[[Vampires-The-Masquerade-Bloodlines]]"
 studios:
   - "[[Troika-Games]]"
   - "[[BioWare]]"

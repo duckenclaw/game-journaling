@@ -3,7 +3,7 @@ class: publisher
 games:
   - "[[Scarlet-Nexus]]"
   - "[[Code-Vein]]"
-  - "[[The-Dark-Pictures-Anthology:-Man-of-Medan]]"
+  - "[[The-Dark-Pictures-Anthology-Man-of-Medan]]"
   - "[[Sleeping-Dogs]]"
   - "[[Dark-Souls]]"
   - "[[Dark-Souls-II]]"
@@ -16,7 +16,6 @@ games:
   - "[[Tekken-6]]"
   - "[[Tekken-7]]"
   - "[[Tekken-8]]"
-  - "[[The-Dark-Pictures-Anthology-Man-of-Medan]]"
   - "[[Blood-of-the-Dawnwalker]]"
 studios:
   - "[[Bandai-Namco-Studios]]"
