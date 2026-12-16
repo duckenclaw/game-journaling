@@ -12,6 +12,7 @@ games:
   - "[[Ghost-of-Yotei]]"
   - "[[Stellar-Blade]]"
   - "[[Spider-Man-2]]"
+  - "[[Astrobot]]"
 studios:
   - "[[Naughty-Dog]]"
   - "[[Kojima-Productions]]"
@@ -19,5 +20,6 @@ studios:
   - "[[Quantic-Dream]]"
   - "[[SHIFT-UP]]"
   - "[[Insomniac-Games]]"
+  - "[[Team-Asobi]]"
 ---
 # Overview
