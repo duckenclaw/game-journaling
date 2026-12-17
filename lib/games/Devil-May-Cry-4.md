@@ -108,6 +108,7 @@ publisher:
   - "[[Capcom]]"
 director:
 release: 2008-01-31
+approximate-time: 13
 ---
 
 # Gameplay
