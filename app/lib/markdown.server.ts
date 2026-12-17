@@ -1,4 +1,5 @@
 import { Marked } from "marked";
+import sanitizeHtml from "sanitize-html";
 import type { LinkIndex } from "./db.server";
 
 const marked = new Marked({ gfm: true });
@@ -10,8 +11,8 @@ const WIKI_LINK_TRAIL = new RegExp(WIKI_LINK.source + "([a-z]+)?", "g");
  * Render a markdown body to HTML, turning Obsidian links into site links: [[Slug]] and
  * [[Slug|label]] point at the game, mechanic or entity page, and unknown targets stay as plain text.
  *
- * Only the owner's markdown is rendered today, so raw HTML passes through. Before anyone
- * else can write, run the output through a sanitizer (e.g. sanitize-html).
+ * The output is sanitized: game text comes partly from IGDB and BoardGameGeek, which anyone can
+ * edit, so scripts, event handlers and javascript: links are stripped whatever the source.
  */
 export function renderMarkdown(md: string | null | undefined, links: LinkIndex, gameSlug?: string): string {
   if (!md) return "";
@@ -25,8 +26,32 @@ export function renderMarkdown(md: string | null | undefined, links: LinkIndex, 
     if (hit.missing) return `<a class="new" href="${hit.href}" title="${escapeHtml(text)} (not written yet)">${escapeHtml(text)}</a>`;
     return `[${text}](${hit.href})`;
   });
-  return marked.parse(withLinks, { async: false });
+  return sanitizeHtml(marked.parse(withLinks, { async: false }), SANITIZE);
 }
+
+/** What marked produces from markdown, plus the wiki's own link markup; nothing that runs code. */
+const SANITIZE: sanitizeHtml.IOptions = {
+  allowedTags: [
+    ...sanitizeHtml.defaults.allowedTags, // headings, lists, tables, code, emphasis, links…
+    "img",
+    "del",
+    "input",
+  ],
+  allowedAttributes: {
+    a: ["href", "title", "class"],
+    span: ["class", "title"],
+    img: ["src", "alt", "title", "width", "height"],
+    code: ["class"],
+    th: ["align"],
+    td: ["align"],
+    ol: ["start"],
+    input: ["type", "checked", "disabled"], // GFM task lists
+  },
+  allowedSchemes: ["http", "https", "mailto"],
+  allowedSchemesByTag: { img: ["https"] },
+  allowProtocolRelative: false,
+  exclusiveFilter: (frame) => frame.tag === "input" && frame.attribs.type !== "checkbox",
+};
 
 /** First paragraph as plain text, for meta descriptions and card blurbs. */
 export function plainExcerpt(md: string | null | undefined, max = 180): string {

@@ -13,6 +13,7 @@ import {
 } from "react-router";
 import type { Route } from "./+types/root";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
+import { useNonce } from "./lib/nonce";
 import "./styles/app.css";
 
 const OWNER = "sen";
@@ -102,6 +103,7 @@ function Favicons() {
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const nonce = useNonce();
   return (
     <html lang="en">
       <head>
@@ -140,8 +142,8 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <a href="https://boardgamegeek.com">Powered by BGG</a>.
           </span>
         </footer>
-        <ScrollRestoration />
-        <Scripts />
+        <ScrollRestoration nonce={nonce} />
+        <Scripts nonce={nonce} />
       </body>
     </html>
   );
