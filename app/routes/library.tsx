@@ -76,13 +76,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 export function meta({ loaderData: data }: Route.MetaArgs) {
   if (!data) return [{ title: "Not found · duckenclaw wiki" }];
   return [
-    { title: `${data.user.name}'s games · duckenclaw wiki` },
-    { name: "description", content: `Every game ${data.user.name} has finished, is playing or plans to play.` },
+    { title: "My games · duckenclaw wiki" },
+    { name: "description", content: "Every game I've finished, am playing or plan to play." },
   ];
 }
 
 export default function Library({ loaderData }: Route.ComponentProps) {
-  const { user, games, playing, stats, total, counts, platforms, genres, filters } = loaderData;
+  const { games, playing, stats, total, counts, platforms, genres, filters } = loaderData;
   const submit = useSubmit();
 
   const tabHref = (status: string, extra: Record<string, string> = {}) => {
@@ -94,10 +94,10 @@ export default function Library({ loaderData }: Route.ComponentProps) {
 
   return (
     <article className="article">
-      <ArticleHeader title={`${user.name}'s games`} kicker="Game library" />
+      <ArticleHeader title="My games" kicker="Game library" />
       <p className="lead">
-        Every game {user.name} has finished, is playing, owns or plans to play: {total} in all. A number on a cover
-        means the game has mechanic notes.
+        Every game I've finished, am playing, own or plan to play: {total} in all. A number on a cover means I've
+        written mechanic notes for that game.
       </p>
 
       <nav className="tabs" aria-label="Status">
@@ -162,7 +162,7 @@ export default function Library({ loaderData }: Route.ComponentProps) {
 
       {playing.length > 0 && (
         <section aria-labelledby="playing-title">
-          <h2 id="playing-title">Currently playing</h2>
+          <h2 id="playing-title">What I'm playing</h2>
           <div className="gallery">
             {playing.map((g) => (
               <GameCard key={g.slug} {...g} />
@@ -174,11 +174,11 @@ export default function Library({ loaderData }: Route.ComponentProps) {
         <section aria-labelledby="stats-title">
           <h2 id="stats-title">Stats</h2>
           <p className="stats-lead">
-            <strong>{stats.finished}</strong> finished games, about <strong>{formatTotalHours(stats.hours)}</strong> to
-            beat (main story and side content).{" "}
+            I've finished <strong>{stats.finished}</strong> games, about <strong>{formatTotalHours(stats.hours)}</strong>{" "}
+            of play (main story and side content).{" "}
             {stats.timed < stats.finished && (
               <span className="small">
-                {stats.finished - stats.timed} of them have no time estimate and add no hours.
+                {stats.finished - stats.timed} of them have no time estimate, so they add no hours.
               </span>
             )}
           </p>

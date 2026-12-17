@@ -133,7 +133,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <footer className="footer">
           <span>
-            Written by <a href="https://sen.duckenclaw.eu">Sen</a>.
+            Written as I play. <a href="https://sen.duckenclaw.eu">About me</a>.
           </span>
           <span>
             Game data and cover art from <a href="https://www.igdb.com">IGDB</a>. Board games{" "}

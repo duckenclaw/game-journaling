@@ -2,7 +2,7 @@ import { data, Link } from "react-router";
 import type { Route } from "./+types/entity";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, Html, Infobox, LastEdited, Toc } from "../components/wiki";
-import { getEntity, getLinkIndex } from "../lib/db.server";
+import { getEntity, getLinkIndex, OWNER } from "../lib/db.server";
 import { categoryLabel, ENTITY_KIND_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
@@ -16,6 +16,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   const md = (text: string | null) => renderMarkdown(text, links, game.slug);
 
   return {
+    library: `/u/${OWNER}`,
     game,
     entity: {
       title: entity.title,
@@ -54,7 +55,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Entity({ loaderData }: Route.ComponentProps) {
-  const { game, entity, mechanics, variantOf, variants } = loaderData;
+  const { library, game, entity, mechanics, variantOf, variants } = loaderData;
   const href = (slug: string) => `/games/${slug}`;
   const gameAnchor = `${href(game.slug)}#${entity.kindPlural.toLowerCase()}`;
 
@@ -71,7 +72,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
       <ArticleHeader
         title={entity.title}
         crumbs={[
-          { label: "Games", to: "/u/sen" },
+          { label: "Games", to: library },
           { label: game.title, to: href(game.slug) },
           { label: entity.kindPlural, to: gameAnchor },
         ]}

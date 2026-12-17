@@ -44,7 +44,7 @@ export function meta() {
     { title: "duckenclaw wiki · the game mechanics wiki" },
     {
       name: "description",
-      content: "A wiki of game mechanics: how games use them, written after playing, plus a full list of games played and planned.",
+      content: "My wiki of game mechanics: how games use them, written after I've played them, plus every game I've played or plan to play.",
     },
   ];
 }
@@ -61,11 +61,11 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           Welcome to <b>duckenclaw wiki</b>
         </p>
         <p>
-          The game mechanics wiki: how games handle health, movement, enemies and everything in between, written after
-          playing them.
+          My game mechanics wiki: how games handle health, movement, enemies and everything in between, written after
+          I've played them.
         </p>
         <p className="welcome-stats">
-          <Link to="/mechanics">{articleCount} mechanic articles</Link> · <Link to={library}>{gameCount} games</Link>
+          <Link to="/mechanics">{articleCount} mechanic articles</Link> · <Link to={library}>{gameCount} games in my library</Link>
         </p>
       </div>
 
@@ -130,7 +130,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           </section>
 
           <section className="portal">
-            <h2>The library</h2>
+            <h2>My library</h2>
             <div className="portal-body">
               <ul className="portal-list">
                 {STATUSES.map((s) => (
@@ -147,7 +147,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
 
       {playing.length > 0 && (
         <section className="portal">
-          <h2>Currently playing</h2>
+          <h2>What I'm playing</h2>
           <div className="portal-body">
             <div className="gallery">
               {playing.map((g) => (
@@ -155,7 +155,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
               ))}
             </div>
             <p className="small">
-              <Link to={`${library}?status=playing`}>All games being played →</Link>
+              <Link to={`${library}?status=playing`}>Everything I'm playing →</Link>
             </p>
           </div>
         </section>
