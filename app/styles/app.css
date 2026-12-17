@@ -990,3 +990,33 @@ img {
 .pill-not-started {
   background: var(--not-started);
 }
+
+/* ── Library stats ───────────────────────────── */
+
+.stats-lead {
+  margin: 0.4em 0 0.6em;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 16px;
+  align-items: start;
+}
+
+.stats-table caption {
+  padding: 4px 0;
+  font-weight: 700;
+  text-align: left;
+}
+
+.stats-table tbody th {
+  font-weight: 400;
+  white-space: normal;
+}
+
+.stats-table .num {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}

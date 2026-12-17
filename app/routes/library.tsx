@@ -4,6 +4,7 @@ import { GameCard } from "../components/GameCard";
 import { ArticleHeader } from "../components/wiki";
 import { getLibrary, getUser } from "../lib/db.server";
 import { STATUS_LABELS, STATUSES, statusRank } from "../lib/format";
+import { formatTotalHours, libraryStats, type StatRow } from "../lib/stats";
 
 const SORTS = {
   status: "By status",
@@ -56,11 +57,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
 
   // Only on the All tab: a status tab already shows one status.
   const playing = status ? [] : filtered.filter((g) => g.status === "playing");
+  // Also All-tab only; it follows the search, platform and genre filters.
+  const stats = status ? null : libraryStats(filtered);
 
   return {
     user: { handle: user.handle, name: user.displayName ?? user.handle },
     games,
     playing,
+    stats,
     total: filtered.length,
     counts,
     platforms,
@@ -78,12 +82,12 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Library({ loaderData }: Route.ComponentProps) {
-  const { user, games, playing, total, counts, platforms, genres, filters } = loaderData;
+  const { user, games, playing, stats, total, counts, platforms, genres, filters } = loaderData;
   const submit = useSubmit();
 
-  const tabHref = (status: string) => {
+  const tabHref = (status: string, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams();
-    for (const [k, v] of Object.entries({ ...filters, status })) if (v && !(k === "sort" && v === "status")) params.set(k, v);
+    for (const [k, v] of Object.entries({ ...filters, ...extra, status })) if (v && !(k === "sort" && v === "status")) params.set(k, v);
     const qs = params.toString();
     return qs ? `?${qs}` : ".";
   };
@@ -166,7 +170,28 @@ export default function Library({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
       )}
-      {playing.length > 0 && <h2>All games</h2>}
+      {stats && stats.finished > 0 && (
+        <section aria-labelledby="stats-title">
+          <h2 id="stats-title">Stats</h2>
+          <p className="stats-lead">
+            <strong>{stats.finished}</strong> finished games, about <strong>{formatTotalHours(stats.hours)}</strong> to
+            beat (main story and side content).{" "}
+            {stats.timed < stats.finished && (
+              <span className="small">
+                {stats.finished - stats.timed} of them have no time estimate and add no hours.
+              </span>
+            )}
+          </p>
+          <div className="stats-grid">
+            <StatTable title="Genre" rows={stats.byGenre} href={(name) => tabHref("finished", { genre: name })} />
+            <StatTable title="Platform" rows={stats.byPlatform} href={(name) => tabHref("finished", { platform: name })} />
+            <StatTable title="Studio" rows={stats.byStudio} />
+            <StatTable title="Publisher" rows={stats.byPublisher} />
+          </div>
+          <p className="small">A game counts once in each of its genres, studios and publishers.</p>
+        </section>
+      )}
+      {(playing.length > 0 || (stats && stats.finished > 0)) && <h2>All games</h2>}
 
       {games.length ? (
         <div className="gallery">
@@ -178,5 +203,46 @@ export default function Library({ loaderData }: Route.ComponentProps) {
         <p className="empty">No games match these filters.</p>
       )}
     </article>
+  );
+}
+
+const STAT_ROWS = 10;
+
+function StatTable({ title, rows, href }: { title: string; rows: StatRow[]; href?: (name: string) => string }) {
+  if (!rows.length) return null;
+  const shown = rows.slice(0, STAT_ROWS);
+  return (
+    <div className="table-scroll">
+      <table className="wikitable stats-table">
+        <caption>
+          {title}
+          {rows.length > STAT_ROWS && <span className="small"> · top {STAT_ROWS} of {rows.length}</span>}
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">{title}</th>
+            <th scope="col" className="num">Games</th>
+            <th scope="col" className="num">Hours</th>
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((r) => (
+            <tr key={r.name}>
+              <th scope="row">
+                {href ? (
+                  <Link to={href(r.name)} preventScrollReset>
+                    {r.name}
+                  </Link>
+                ) : (
+                  r.name
+                )}
+              </th>
+              <td className="num">{r.games}</td>
+              <td className="num">{r.hours ? formatTotalHours(r.hours) : "–"}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

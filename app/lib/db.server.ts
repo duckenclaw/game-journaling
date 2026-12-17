@@ -33,6 +33,8 @@ export async function getLibrary(userId: number) {
       genres: t.games.genres,
       status: t.libraryEntries.status,
       platform: t.libraryEntries.platform,
+      developers: sql<string[]>`array(select s.slug from game_developers gd join studios s on s.id = gd.studio_id where gd.game_id = ${t.games.id} order by s.slug)`,
+      publishers: sql<string[]>`array(select p.slug from game_publishers gp join publishers p on p.id = gp.publisher_id where gp.game_id = ${t.games.id} order by p.slug)`,
       hasReview: sql<boolean>`(${t.libraryEntries.reviewMd} is not null)`,
       mechanicCount: sql<number>`coalesce(${usageCounts.n}, 0)::int`,
     })
