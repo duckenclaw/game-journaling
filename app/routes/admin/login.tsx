@@ -1,6 +1,6 @@
 import { data, Form, redirect, useActionData, useSearchParams } from "react-router";
 import type { Route } from "./+types/login";
-import { adminEnabled, checkPassword, isAdmin, logIn } from "../../lib/auth.server";
+import { adminEnabled, checkPassword, clientAddress, isAdmin, logIn, loginLockout, recordLoginFailure } from "../../lib/auth.server";
 import { adminLinks, adminMeta, ErrorNote, SubmitButton } from "../../admin/ui";
 
 export const links = adminLinks;
@@ -14,8 +14,13 @@ export async function loader({ request }: Route.LoaderArgs) {
 
 export async function action({ request }: Route.ActionArgs) {
   if (!adminEnabled()) throw data(null, { status: 404 });
+  const client = clientAddress(request);
+  const wait = loginLockout(client);
+  if (wait) return data({ error: `Too many failed attempts. Try again in ${wait} min.` }, { status: 429 });
+
   const form = await request.formData();
   if (!checkPassword(String(form.get("password") ?? ""))) {
+    recordLoginFailure(client);
     // A little friction for guessing.
     await new Promise((r) => setTimeout(r, 800));
     return { error: "Wrong password." };
