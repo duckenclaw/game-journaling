@@ -130,7 +130,8 @@ public). Run it again whenever you like; it only adds what is new.
 
 Games are matched by the Steam id IGDB has for them, never by name. Games IGDB doesn't know and DLC are
 skipped. An edition ("Definitive", "Redux", "Remastered") joins the original's page if there is one. To
-attach an app to a page yourself, write its `steam-id` in the file.
+attach an app to a page yourself, write its `steam-id` in the file. To leave games out, put their app ids
+in `STEAM_SKIP`, separated by commas.
 
 ### Admin page
 
@@ -205,6 +206,7 @@ Service variables:
 | `ADMIN_PASSWORD`, `SESSION_SECRET` | for `/admin` (`openssl rand -hex 32` for the secret) |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
 | `STEAM_API_KEY`, `STEAM_ID` | only for *Import from Steam* in `/admin` |
+| `STEAM_SKIP` | optional, Steam app ids to leave out of the import, separated by commas |
 | `WIKI_OWNER` | optional, default `sen` |
 
 Webhook: in the pages repo on GitHub, *Settings → Webhooks → Add webhook*. Payload URL

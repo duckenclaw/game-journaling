@@ -25,7 +25,16 @@ export function steamId(): string {
   return id;
 }
 
-/** Games on the account. Steam answers with nothing at all when the profile hides them. */
+/** Apps to leave out of every import: STEAM_SKIP, app ids separated by commas. */
+export function skippedApps(): Set<number> {
+  const ids = (process.env.STEAM_SKIP ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  const bad = ids.find((s) => !/^\d+$/.test(s));
+  // A typo must not quietly publish a game somebody wanted left out.
+  if (bad) throw new Error(`STEAM_SKIP must be Steam app ids separated by commas, not "${bad}"`);
+  return new Set(ids.map(Number));
+}
+
+/** Games on the account, without the skipped ones. Steam answers with nothing at all when the profile hides them. */
 export async function fetchOwned(steamid: string): Promise<SteamApp[]> {
   const { games } = await steam<{ games?: { appid: number; name?: string }[] }>("IPlayerService/GetOwnedGames", {
     steamid,
@@ -34,12 +43,14 @@ export async function fetchOwned(steamid: string): Promise<SteamApp[]> {
     skip_unvetted_apps: "false",
   });
   if (!games?.length) throw new Error('Steam returned no games. Set "Game details" to public in the profile\'s privacy settings');
-  return games.map((g) => ({ appId: g.appid, name: g.name ?? `App ${g.appid}` }));
+  const skip = skippedApps();
+  return games.filter((g) => !skip.has(g.appid)).map((g) => ({ appId: g.appid, name: g.name ?? `App ${g.appid}` }));
 }
 
 export async function fetchWishlist(steamid: string): Promise<number[]> {
   const { items } = await steam<{ items?: { appid: number }[] }>("IWishlistService/GetWishlist", { steamid });
-  return (items ?? []).map((i) => i.appid);
+  const skip = skippedApps();
+  return (items ?? []).map((i) => i.appid).filter((app) => !skip.has(app));
 }
 
 export interface StoreItem {

@@ -8,6 +8,7 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import type { Database } from "../src/db/index.js";
 import * as schema from "../src/db/schema.js";
 import { setSteamFields } from "../src/generate/markdown-writer.js";
+import { skippedApps } from "../src/steam/client.js";
 import { applyList, planList } from "../src/steam/import-list.js";
 import { igdbGameFor, pageOfEdition, planPages, type IgdbLink } from "../src/steam/match.js";
 
@@ -61,6 +62,15 @@ test("Steam fields are added or replaced, and nothing else changes", () => {
   assert.equal(once, file.replace("cover: x\n", "cover: x\nsteam-id: 7\nsteam-tags:\n  - Indie\n  - 2D\n"));
   assert.equal(setSteamFields(once, [7, 8], ["RPG"]), file.replace("cover: x\n", "cover: x\nsteam-id: [7, 8]\nsteam-tags:\n  - RPG\n"));
   assert.equal(setSteamFields(file.replaceAll("\n", "\r\n"), [7], ["Indie", "2D"]), once.replaceAll("\n", "\r\n"));
+});
+
+test("skipped apps are read strictly", () => {
+  process.env.STEAM_SKIP = " 7, 8,";
+  assert.deepEqual([...skippedApps()], [7, 8]);
+  process.env.STEAM_SKIP = "7 8";
+  assert.throws(skippedApps, /STEAM_SKIP/);
+  delete process.env.STEAM_SKIP;
+  assert.equal(skippedApps().size, 0);
 });
 
 let db: Database;
