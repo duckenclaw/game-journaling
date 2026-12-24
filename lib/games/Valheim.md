@@ -3,7 +3,6 @@ class: game
 title: Valheim
 igdb-id: 104967
 cover: cocygu
-status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -24,7 +23,6 @@ game-genre-tags:
   - open world survival craft
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Iron-Gate-Studios]]"
@@ -41,6 +39,4 @@ Valheim is a brutal exploration and survival game for 1-10 players set in a proc
 # Synopsis
 Explore a world shrouded in mystery. Discover distinct environments with unique enemies to battle, resources to gather and secrets to uncover! Be a viking, sail the open seas in search of lands unknown, and fight bloodthirsty monsters. Raise viking longhouses and build bases that offer reprieve from the dangers ahead. Customise buildings, both inside and out, with a detailed building system. Progress through building tiers to upgrade, expand and defend your base. Struggle to survive as you gather materials and craft weapons, armor, tools, ships, and defenses. Decorate your hearths and sharpen your blades, grow crops and vegetables, prepare food, brew meads and potions, and progress as you defeat more difficult bosses and discover new recipes and blueprints.
 
-# Review
-
-## Notes
+# Mechanics

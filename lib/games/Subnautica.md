@@ -3,14 +3,12 @@ class: game
 title: Subnautica
 igdb-id: 9254
 cover: coa938
-status: not started
 game-genre:
   - Adventure
   - Indie
 game-modes:
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
   - "[[Unknown-Worlds-Entertainment]]"
@@ -27,6 +25,4 @@ Combining the award-winning game Subnautica with its unreleased sequel Subnautic
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

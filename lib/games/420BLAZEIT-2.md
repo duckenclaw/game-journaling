@@ -3,7 +3,6 @@ class: game
 title: "420Blaze It 2: Game of the Year"
 cover: co913m
 igdb-id: 298607
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[Normal-Wholesome-Games]]"
@@ -29,6 +27,4 @@ The illuminati have stolen all the world’s memes! You’re an ex secret-servic
 
 featuring a state of da art creamy meme slider to adjust ur meme levels to your liking. this took a team of 483 developers 7 years to build making this now a AAAAA game get rekt scrubs
 
-# Review
-
-## Notes
+# Mechanics

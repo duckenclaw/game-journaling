@@ -3,12 +3,10 @@ class: game
 title: No Man's Sky
 igdb-id: 3225
 cover: cocnm2
-status: not started
 game-genre:
 game-modes:
 game-genre-tags:
 player-perspective:
-platform: PS5
 engine: 
 developer:
   - "[[Hello-Games]]"
@@ -26,6 +24,4 @@ Our journey continues.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

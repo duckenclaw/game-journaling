@@ -1,6 +1,6 @@
 ---
 class: game
-status: finished
+title: Munchkin
 game-genre:
   - Arcade
 game-modes:
@@ -17,7 +17,6 @@ game-genre-tags:
   - pac-man clone
 player-perspective:
   - Bird view / Isometric
-platform: Tabletop
 engine: 
 developer:
 publisher:
@@ -32,6 +31,4 @@ A copy of Pac-Man, but with various improvements. This game is primarily known f
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

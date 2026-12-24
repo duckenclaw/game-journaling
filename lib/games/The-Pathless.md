@@ -3,7 +3,6 @@ class: game
 title: The Pathless
 igdb-id: 113118
 cover: co2hm5
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -21,7 +20,6 @@ game-genre-tags:
   - previously on - apple arcade
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Giant-Squid]]"
@@ -37,6 +35,4 @@ The Pathless is a mythic adventure where you play as the Hunter, a skilled arche
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

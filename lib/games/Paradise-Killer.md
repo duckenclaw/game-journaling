@@ -3,7 +3,6 @@ class: game
 title: Paradise Killer
 igdb-id: 127816
 cover: co9910
-status: not started
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -22,7 +21,6 @@ game-genre-tags:
   - collectibles
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Kaizen-Game-Works]]"
@@ -38,6 +36,4 @@ Paradise Island, a world outside reality. There’s been a murder that only "inv
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

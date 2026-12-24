@@ -3,7 +3,6 @@ class: game
 title: Devil May Cry 5
 igdb-id: 76253
 cover: co1rb4
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Capcom-Development-Division-1]]"
@@ -31,6 +29,4 @@ Please check your previous purchases to avoid duplication.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

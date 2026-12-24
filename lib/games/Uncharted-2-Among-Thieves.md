@@ -3,7 +3,6 @@ class: game
 title: "Uncharted 2: Among Thieves"
 igdb-id: 565
 cover: co1tnb
-status: finished
 game-genre:
   - Shooter
   - Platform
@@ -43,7 +42,6 @@ game-genre-tags:
   - .45 defender
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -64,6 +62,4 @@ Nate and Flynn break into a museum in Istanbul and find the lamp, which contains
 
 Three months later, Chloe helps free Nate with his longtime friend Victor Sullivan (Richard McGonagle). She reveals that Flynn is working for Zoran Lazarević (Graham McTavish), a Serbian war criminal seeking the stone. In Borneo, Nate and Sully infiltrate Lazarević's camp, with Chloe as a mole. Nate discovers that the stone never left Shambhala, and locates a temple containing the bodies of Polo's crew, as well as a phurba and map detailing that its carrier will gain passage to Shambhala through a temple in Nepal. Nate and Sully escape after being cornered by Flynn and his men.
 
-# Review
-
-## Notes
+# Mechanics

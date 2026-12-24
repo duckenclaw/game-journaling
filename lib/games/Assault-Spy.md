@@ -3,7 +3,6 @@ class: game
 title: Assault Spy
 igdb-id: 86514
 cover: co9nc4
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -14,7 +13,6 @@ game-genre-tags:
   - previously on - utomik
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Wazen]]"
@@ -29,6 +27,4 @@ Dash, evade, and smash your way to the truth as the corporate spy, Asaru; or the
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

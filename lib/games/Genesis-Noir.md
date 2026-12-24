@@ -3,7 +3,6 @@ class: game
 title: Genesis Noir
 igdb-id: 27413
 cover: co2y2b
-status: not started
 game-genre:
   - Point-and-click
   - Adventure
@@ -21,7 +20,6 @@ player-perspective:
   - First person
   - Third person
   - Side view
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Feral-Cat-Den]]"
@@ -39,6 +37,4 @@ You play as No Man, a watch peddler caught in a love triangle with other cosmic 
 # Synopsis
 A noir adventure spanning time and space. When a love triangle between cosmic beings becomes a bitter confrontation, you'll witness a gunshot fired by a jealous god—otherwise known as The Big Bang. Jump into the expanding universe and search for a way to destroy creation and save your love.
 
-# Review
-
-## Notes
+# Mechanics

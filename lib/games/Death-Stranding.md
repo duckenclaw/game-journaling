@@ -3,7 +3,6 @@ class: game
 title: Death Stranding
 igdb-id: 19564
 cover: cocsvh
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -21,7 +20,6 @@ game-genre-tags:
   - delivery
 player-perspective:
   - Third person
-platform: PS5
 engine: Decima
 developer:
   - "[[Kojima-Productions]]"
@@ -45,6 +43,4 @@ With spectral creatures plaguing the landscape, and humanity on the verge of a m
 
 What is the mystery of the Death Stranding? What will Sam discover on the road ahead? An unprecedented gameplay experience holds these answers and more.
 
-# Review
-
-## Notes
+# Mechanics

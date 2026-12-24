@@ -3,7 +3,6 @@ class: game
 title: Black Book
 igdb-id: 121894
 cover: cocotd
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -30,7 +29,6 @@ game-genre-tags:
   - card battler
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Morteshka]]"
@@ -53,6 +51,4 @@ Aching for her lost love, Vasilisa seeks out Black Book – a demonic artifact, 
 
 Join Vasilisa in her adventures across Russian countryside, as she solves the woes of common folk by confronting demons and performing exorcisms.
 
-# Review
-
-## Notes
+# Mechanics

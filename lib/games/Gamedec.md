@@ -3,7 +3,6 @@ class: game
 title: Gamedec
 igdb-id: 121531
 cover: co9fwi
-status: not started
 game-genre:
   - Point-and-click
   - Puzzle
@@ -23,7 +22,6 @@ game-genre-tags:
   - virtual worlds
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Anshar-Studios]]"
@@ -40,6 +38,4 @@ Gamedec is an adaptive cyberpunk RPG. As a private detective, it’s your job to
 # Synopsis
 Welcome to Warsaw City in the XXII century, where "real" is a relative term and "life" and "death" have many meanings. Virtual worlds give rise to real problems: lust, sloth, envy, and pride. That’s why the residents of these virtual game-worlds need specialists – Gamedecs who discover and exploit cheats hidden in the realities of their clients. Whether it’s the Wild West or the jungle of a prehistoric entertainment park, these and many other worlds confront our human nature. Which, despite many changes, has remained all too familiar…
 
-# Review
-
-## Notes
+# Mechanics

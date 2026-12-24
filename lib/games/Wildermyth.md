@@ -3,7 +3,6 @@ class: game
 title: Wildermyth
 igdb-id: 83504
 cover: co87w9
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -33,7 +32,6 @@ game-genre-tags:
   - character relationships
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Worldwalker-Games]]"
@@ -49,6 +47,4 @@ Wildermyth is a character-driven, procedurally-generated tactical RPG. Lead a ba
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Deep Rock Galactic
 igdb-id: 27134
 cover: coaat4
-status: not started
 game-genre:
   - Shooter
   - Adventure
@@ -62,7 +61,6 @@ game-genre-tags:
   - cave
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Ghost-Ship-Games]]"
@@ -78,6 +76,4 @@ Deep Rock Galactic is a first-person co-operative sci-fi shooter for up to 4 pla
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Call of Cthulhu
 igdb-id: 9176
 cover: co2d3a
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -13,7 +12,6 @@ game-genre-tags:
   - investigation
 player-perspective:
   - First person
-platform: Tabletop
 engine: Unreal Engine 4
 developer:
   - "[[Cyanide-Studio]]"
@@ -29,6 +27,4 @@ Developed by seasoned studio Cyanide, Call of Cthulhu is an RPG-Investigation ga
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

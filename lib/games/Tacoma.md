@@ -3,7 +3,6 @@ class: game
 title: Tacoma
 igdb-id: 8259
 cover: co2tge
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -23,7 +22,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Fullbright]]"
@@ -42,6 +40,4 @@ Amitjyoti Ferrier (referred to as Amy in-game) is hired to board the Tacoma Luna
 
 As she explores the station, she can recover various Augmented Reality (AR) logs detailing the lives of the crew.
 
-# Review
-
-## Notes
+# Mechanics

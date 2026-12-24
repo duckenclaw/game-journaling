@@ -3,7 +3,6 @@ class: game
 title: Swords and Sandals Immortals
 igdb-id: 188702
 cover: co5ooj
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -12,7 +11,6 @@ game-modes:
   - Multiplayer
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
   - "[[Whiskeybarrel-Studios]]"
@@ -27,6 +25,4 @@ Gladiator! Grab your sword, equip your sandals and take on the world in multipla
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

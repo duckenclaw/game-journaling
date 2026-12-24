@@ -3,7 +3,6 @@ class: game
 title: Going Under
 igdb-id: 122662
 cover: co1xv5
-status: not started
 game-genre:
   - Adventure
   - Visual Novel
@@ -22,7 +21,6 @@ game-genre-tags:
   - nameable protagonist
 player-perspective:
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[OVERDRIVE]]"
@@ -37,6 +35,4 @@ A standalone expansion of Go! Go! Nippon! that nearly doubles the content of the
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

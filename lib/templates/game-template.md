@@ -1,12 +1,10 @@
 ---
 class: game
-status: not started
 game-genre:
 game-modes:
 game-genre-tags:
 game-themes:
 player-perspective:
-platform: 
 engine: 
 developer:
 publisher:
@@ -27,7 +25,3 @@ To describe how this game does one, give it its own heading instead:
 
 A mechanic without a page yet is fine: it gets a placeholder.
 -->
-
-# Review
-
-## Notes

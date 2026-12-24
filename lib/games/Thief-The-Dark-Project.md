@@ -3,7 +3,6 @@ class: game
 title: "Thief: The Dark Project"
 igdb-id: 2
 cover: co22ne
-status: not started
 game-genre:
   - Simulator
   - Adventure
@@ -51,7 +50,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - First person
-platform: PC
 engine: Dark Engine
 developer:
   - "[[Looking-Glass-Studios]]"
@@ -68,6 +66,4 @@ Thief is a first-person stealth game that likes the dark. You sneak through the 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Fable Anniversary
 igdb-id: 7658
 cover: co22lr
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -41,7 +40,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[Lionhead-Studios]]"
@@ -58,6 +56,4 @@ Fully re-mastered with HD visuals and audio, Fable Anniversary is a stunning ren
 # Synopsis
 Create your life story from childhood to death. Grow from an inexperienced adolescent into the most powerful being in the world. Choose the path of righteousness or dedicate your life to evil. Muscles expand with each feat of strength; force of will increases with each work of wit. Obesity follows gluttony, skin tans with exposure to sunlight and bleaches bone-white by moonlight. Earn scars in battle and lines of experience with age. Each person you aid, each flower you crush, each creature you slay, will change this world forever.
 
-# Review
-
-## Notes
+# Mechanics

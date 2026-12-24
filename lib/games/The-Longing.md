@@ -3,7 +3,6 @@ class: game
 title: The Longing
 igdb-id: 107927
 cover: co5wkm
-status: not started
 game-genre:
   - Puzzle
   - Adventure
@@ -12,7 +11,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -26,6 +24,4 @@ Go on an epic long adventure puzzle with Long - the ridiculously long and always
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

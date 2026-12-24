@@ -9,6 +9,8 @@ games:
   - "[[Sid-Meiers-Civilization-V]]"
   - "[[XCOM-2]]"
   - "[[The-Elder-Scrolls-IV-Oblivion]]"
+  - "[[Borderlands-2]]"
+  - "[[Borderlands-The-Pre-sequel]]"
 studios:
   - "[[IG-Fun]]"
   - "[[2K-Marin]]"
@@ -17,5 +19,6 @@ studios:
   - "[[Feral-Interactive]]"
   - "[[Firaxis-Games]]"
   - "[[Bethesda-Game-Studios]]"
+  - "[[2K-Australia]]"
 ---
 # Overview

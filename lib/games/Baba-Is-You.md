@@ -3,7 +3,6 @@ class: game
 title: Baba Is You
 igdb-id: 76638
 cover: co2hqt
-status: not started
 game-genre:
   - Puzzle
   - Strategy
@@ -30,7 +29,6 @@ game-genre-tags:
   - you can pet the dog
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Multimedia Fusion
 developer:
   - "[[hempuli]]"
@@ -46,6 +44,4 @@ Baba Make Level adds an official level editor, the ability to share levels onlin
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

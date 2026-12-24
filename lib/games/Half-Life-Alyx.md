@@ -3,7 +3,6 @@ class: game
 title: "Half-Life: Alyx"
 igdb-id: 126098
 cover: co87vg
-status: played
 game-genre:
   - Shooter
   - Puzzle
@@ -16,7 +15,6 @@ game-genre-tags:
   - vr only
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: Source 2
 developer:
   - "[[Valve]]"
@@ -37,6 +35,4 @@ As founders of a fledgling resistance, you’ve continued your clandestine scien
 
 Every day, you learn more about your enemy, and every day you work toward finding a weakness.
 
-# Review
-
-## Notes
+# Mechanics

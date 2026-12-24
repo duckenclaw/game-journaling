@@ -3,7 +3,6 @@ class: game
 title: No Longer Home
 igdb-id: 116408
 cover: co6l5y
-status: not started
 game-genre:
   - Point-and-click
   - Adventure
@@ -22,7 +21,6 @@ game-genre-tags:
   - minimalist
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Humble-Grove]]"
@@ -38,6 +36,4 @@ A game about letting go of the life you've built due to circumstances beyond you
 # Synopsis
 Bo and Ao are graduating university and preparing to leave the flat they’ve lived in together for a year. Thanks to visa limitations, Ao is forced to return to Japan, leaving Bo in England. Disillusioned by post-educational life and shoved aside by a government who doesn’t want them there, both are trying to come to terms with their uncertain futures. And deep under their South London flat, something grows...
 
-# Review
-
-## Notes
+# Mechanics

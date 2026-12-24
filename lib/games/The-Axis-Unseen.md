@@ -3,7 +3,6 @@ class: game
 title: The Axis Unseen
 igdb-id: 217404
 cover: co8owc
-status: not started
 game-genre:
   - Simulator
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - bow and arrow
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Just-Purkey-Games]]"
@@ -32,6 +30,4 @@ The Axis Unseen is a heavy metal horror game created by one of the developers of
 # Synopsis
 Find out what happened to the hunters who came before you and what secrets they uncovered by inspecting their journals and drawings. Where did this world come from? How do you stop the creatures from escaping into your world?
 
-# Review
-
-## Notes
+# Mechanics

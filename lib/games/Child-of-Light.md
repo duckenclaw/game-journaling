@@ -3,7 +3,6 @@ class: game
 title: Child of Light
 igdb-id: 4756
 cover: co21q2
-status: finished
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -43,7 +42,6 @@ game-genre-tags:
   - coming of age
 player-perspective:
   - Side view
-platform: PC
 engine: UbiArt Framework
 developer:
   - "[[Ubisoft-Montreal]]"
@@ -59,6 +57,4 @@ The Black Queen has stolen the Sun, the Moon and the Stars. You play as Aurora, 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

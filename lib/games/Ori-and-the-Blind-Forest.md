@@ -3,7 +3,6 @@ class: game
 title: Ori and the Blind Forest
 igdb-id: 7344
 cover: co1y41
-status: finished
 game-genre:
   - Platform
   - Adventure
@@ -17,7 +16,6 @@ game-genre-tags:
   - definitive edition
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Moon-Studios]]"
@@ -40,6 +38,4 @@ NEW IN THE DEFINITIVE EDITION
 # Synopsis
 The forest of Nibel is dying. After a powerful storm sets a series of devastating events in motion, Ori must journey to find courage and confront a dark nemesis to save the forest of Nibel. “Ori and the Blind Forest” tells the tale of a young orphan destined for heroics, through a visually stunning Action-Platformer crafted by Moon Studios. Featuring hand-painted artwork, meticulously animated character performance, a fully orchestrated score and dozens of new features in the Definitive Edition, “Ori and the Blind Forest” explores a deeply emotional story about love and sacrifice, and the hope that exists in us all.
 
-# Review
-
-## Notes
+# Mechanics

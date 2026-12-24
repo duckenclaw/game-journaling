@@ -3,7 +3,6 @@ class: game
 title: Code Vein
 igdb-id: 28168
 cover: co1r69
-status: not started
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Bandai-Namco-Studios]]"
@@ -28,6 +26,4 @@ New powerful foes await in the second CODE VEIN DLC, Frozen Empress. In addition
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Astroneer
 igdb-id: 13205
 cover: cobyfe
-status: finished
 game-genre:
   - Simulator
   - Adventure
@@ -23,7 +22,6 @@ game-genre-tags:
   - pax west 2016
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[System-Era-Softworks]]"
@@ -39,6 +37,4 @@ Interact with strange new worlds in a unique and tactile way, molding the enviro
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

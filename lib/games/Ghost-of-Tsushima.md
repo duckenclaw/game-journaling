@@ -3,7 +3,6 @@ class: game
 title: Ghost of Tsushima
 igdb-id: 75235
 cover: co2crj
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -27,7 +26,6 @@ game-genre-tags:
   - the game awards - game of the year - nominee
 player-perspective:
   - Third person
-platform: PS5
 engine:
 developer:
   - "[[Sucker-Punch-Productions]]"
@@ -44,6 +42,4 @@ Uncover the hidden wonders of Tsushima in this open-world action adventure. Forg
 # Synopsis
 The year is 1274. Samurai warriors are the legendary defenders of Japan — until the fearsome Mongol Empire invades the island of Tsushima, wreaking havoc and conquering the local population. As one of the last surviving samurai, you rise from the ashes to fight back. But, honorable tactics won’t lead you to victory. You must move beyond your samurai traditions to forge a new way of fighting — the way of the Ghost — as you wage an unconventional war for the freedom of Japan.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Slay the Spire
 igdb-id: 40477
 cover: co1iyf
-status: not started
 game-genre:
   - Strategy
   - Indie
@@ -15,7 +14,6 @@ game-genre-tags:
   - deck-building
 player-perspective:
   - Side view
-platform: PC
 engine: Godot Engine
 developer:
   - "[[Mega-Crit-Games]]"
@@ -31,6 +29,4 @@ The iconic roguelike deckbuilder returns. Craft a unique deck, encounter bizarre
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

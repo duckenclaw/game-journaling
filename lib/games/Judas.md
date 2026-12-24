@@ -3,7 +3,6 @@ class: game
 title: Judas
 igdb-id: 29714
 cover: co53zv
-status: not started
 game-genre:
   - Point-and-click
   - Puzzle
@@ -21,7 +20,6 @@ game-themes:
   - Mystery
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Studio48]]"
@@ -44,6 +42,4 @@ Intense psychological tension
 Immersive audio experience
 Gloomy story-rich atmosphere
 
-# Review
-
-## Notes
+# Mechanics

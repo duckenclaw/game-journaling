@@ -3,7 +3,6 @@ class: game
 title: Absolver
 igdb-id: 19333
 cover: co45wq
-status: finished
 game-genre:
   - Fighting
   - Role-playing (RPG)
@@ -21,7 +20,6 @@ game-genre-tags:
   - previously on - xbox gamepass
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Sloclap]]"
@@ -36,6 +34,4 @@ Absolver is an online multiplayer combat RPG where players are placed behind the
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

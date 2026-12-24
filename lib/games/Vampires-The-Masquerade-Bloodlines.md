@@ -3,7 +3,6 @@ class: game
 title: "Vampire: The Masquerade - Bloodlines"
 cover: co2n14
 igdb-id: 11
-status: finished
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -102,7 +101,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Source
 developer:
   - "[[Troika-Games]]"
@@ -120,6 +118,4 @@ A first- and third-person Western RPG based on the Vampire: The Masquerade table
 # Synopsis
 The game plunges players into the dark and gritty vampire underworld of modern-day L.A. as a creature of the night. Players will develop their character's powers, interact with other characters and embark on story-driven quests as they battle mortals and other vampires with an incredible array of vampire powers and weapons.
 
-# Review
-
-## Notes
+# Mechanics

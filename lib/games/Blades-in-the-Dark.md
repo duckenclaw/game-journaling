@@ -1,6 +1,6 @@
 ---
 class: game
-status: not started
+title: Blades in the Dark
 game-genre:
   - Fighting
   - Role-playing (RPG)
@@ -36,7 +36,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: Tabletop
 engine: 
 developer:
   - "[[Rebel-Act-Studios]]"
@@ -52,6 +51,4 @@ Severance: Blade of Darkness follows the fate of four characters and their quest
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

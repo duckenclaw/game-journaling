@@ -3,7 +3,6 @@ class: game
 title: Another Crab's Treasure
 igdb-id: 200903
 cover: co6mrs
-status: not started
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -18,7 +17,6 @@ game-genre-tags:
   - crab
 player-perspective:
   - Third person
-platform: PS5
 engine: Unity
 developer:
   - "[[Aggro-Crab-Games]]"
@@ -37,6 +35,4 @@ In this undersea society, trash is not only a way of life, but a valuable resour
 
 As Kril explores the ocean, he'll gain a variety of Umami Techniques—powerful attacks learned from the denizens of the seas. Punch your enemies with the overwhelming might of a Mantis Shrimp, ensnare them with the horrifying Bobbit Worm, and much more.
 
-# Review
-
-## Notes
+# Mechanics

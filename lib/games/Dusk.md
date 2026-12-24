@@ -3,7 +3,6 @@ class: game
 title: Dusk
 igdb-id: 25260
 cover: co4b39
-status: played
 game-genre:
   - Adventure
 game-modes:
@@ -12,7 +11,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Text
-platform: PC
 engine: 
 developer:
   - "[[Orange]]"
@@ -29,6 +27,4 @@ A shaky lead about a stiff in a haunted house puts Jake Hunter on a perilous pat
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

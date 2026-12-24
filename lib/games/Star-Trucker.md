@@ -3,7 +3,6 @@ class: game
 title: Star Trucker
 igdb-id: 252787
 cover: co6lv0
-status: not started
 game-genre:
   - Simulator
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - trucks
 player-perspective:
   - Third person
-platform: PC
 engine: Unity 2021
 developer:
   - "[[Monster-and-Monster]]"
@@ -32,6 +30,4 @@ Haul cargo, trade salvage and keep your space suit close as you search for fame 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

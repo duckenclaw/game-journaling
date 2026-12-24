@@ -3,7 +3,6 @@ class: game
 title: Guns of Eschaton
 igdb-id: 408607
 cover: cocrqy
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -26,7 +25,6 @@ game-themes:
   - Action
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Eschatology-Entertainment]]"
@@ -43,6 +41,4 @@ The worlds first soulslike FPS pulls you into an apocalyptic Western by the lege
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

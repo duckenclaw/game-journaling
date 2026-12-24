@@ -3,7 +3,6 @@ class: game
 title: UFO 50
 igdb-id: 54555
 cover: co24v0
-status: not started
 game-genre:
   - Shooter
   - Platform
@@ -29,7 +28,6 @@ game-themes:
 player-perspective:
   - Bird view / Isometric
   - Side view
-platform: PC
 engine: "GameMaker: Studio"
 developer:
   - "[[FourbitFriday]]"
@@ -49,6 +47,4 @@ UFO 50 is a collection of 50 single and multiplayer games from the creators of S
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

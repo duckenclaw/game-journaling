@@ -3,7 +3,6 @@ class: game
 title: Immortals of Aveum
 igdb-id: 228531
 cover: co6dtk
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -13,7 +12,6 @@ game-genre-tags:
   - magic
 player-perspective:
   - First person
-platform: PS5
 engine: Unreal Engine 5
 developer:
   - "[[Ascendant-Studios]]"
@@ -30,6 +28,4 @@ From the creative director of Dead Space and multiple Call of Duty campaigns com
 # Synopsis
 In the universe of Aveum, those that can wield magic, use sigils to focus the power within them, making it more effective and deadly in combat. Sigils are an integral part of Immortals' moment-to-moment magic shooter action and visceral, cinematic campaign experience.
 
-# Review
-
-## Notes
+# Mechanics

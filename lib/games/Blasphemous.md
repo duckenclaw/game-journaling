@@ -3,7 +3,6 @@ class: game
 title: Blasphemous
 igdb-id: 26820
 cover: cob0xj
-status: bought
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -15,7 +14,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Side view
-platform: PS5
 engine: 
 developer:
   - "[[The-Game-Kitchen]]"
@@ -31,6 +29,4 @@ The Miracle summons you Sinner! This bundle includes both of the indie smash hit
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

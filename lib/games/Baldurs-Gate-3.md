@@ -3,7 +3,6 @@ class: game
 title: Baldur's Gate III
 cover: co670h
 igdb-id: 119171
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -66,7 +65,6 @@ game-genre-tags:
   - isometric
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Divinity Engine
 developer:
   - "[[Larian-Studios]]"
@@ -90,6 +88,4 @@ By fate or fortune, you survive when the nautiloid crashes in the Sword Coast ou
 As for old foes... the shadows stir.
 And all roads lead to the legendary city of Baldur's Gate.
 
-# Review
-
-## Notes
+# Mechanics

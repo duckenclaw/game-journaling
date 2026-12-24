@@ -3,7 +3,6 @@ class: game
 title: Pseudoregalia
 igdb-id: 242148
 cover: co7tz1
-status: finished
 game-genre:
   - Platform
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - low-poly
 player-perspective:
   - Third person
-platform: PC
 engine:
 developer:
   - "[[rittzler]]"
@@ -32,6 +30,4 @@ When reality feels like it's falling apart, one might retreat to a world in thei
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

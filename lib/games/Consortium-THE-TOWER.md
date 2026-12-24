@@ -3,7 +3,6 @@ class: game
 title: "Consortium: The Tower"
 igdb-id: 18736
 cover: co23mp
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -15,7 +14,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - First person
-platform: VR
 engine: Unreal Engine 4
 developer:
   - "[[Interdimensional-Games-Inc]]"
@@ -30,6 +28,4 @@ The Tower is a single-player, first-person, sci-fi action game. As Consortium of
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

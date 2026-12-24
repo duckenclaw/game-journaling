@@ -3,7 +3,6 @@ class: game
 title: Vampire Survivors
 igdb-id: 186725
 cover: co4bzv
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
 game-modes:
@@ -17,7 +16,6 @@ game-genre-tags:
   - available on - apple arcade
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
 publisher:
@@ -32,6 +30,4 @@ This is the apple arcade version of the game. It includes several DLC, but requi
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

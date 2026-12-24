@@ -3,7 +3,6 @@ class: game
 title: Stranger Than Heaven
 igdb-id: 325599
 cover: cobu6l
-status: not started
 game-genre:
   - Fighting
   - Puzzle
@@ -23,7 +22,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PC
 engine: Dragon Engine
 developer:
   - "[[Ryu-Ga-Gotoku-Studio]]"
@@ -44,6 +42,4 @@ Five eras, five cities—one huge journey across Japan. Each modeled after real 
 Witness the evolution of Japanese culture and entertainment across the decades. In 1915—before modern entertainment reached Japan—players can enjoy the risqué pastimes of drinking, gambling, and pleasure buying in Kokura, Fukuoka, a town bustling with workers. By 1929, they'll experience places like Kure, Hiroshima, where foreign influences are emerging. Each era promises unique forms of entertainment.
 Live out Makoto Daito's rise to fame in the world of showbiz. In the earliest chapters of our story, Makoto's guide and mentor discovers his hidden talent for music, and, before long, Makoto finds himself not only singing a tune or two but stepping into the role of a showman, producing a wide variety of incredible acts throughout all of Japan.
 
-# Review
-
-## Notes
+# Mechanics

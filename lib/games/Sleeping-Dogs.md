@@ -3,7 +3,6 @@ class: game
 title: Sleeping Dogs
 igdb-id: 1267
 cover: co2e3z
-status: bought
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -47,7 +46,6 @@ game-genre-tags:
   - persistent world
 player-perspective:
   - Third person
-platform: PC
 engine: Havok Physics
 developer:
   - "[[United-Front-Games]]"
@@ -65,6 +63,4 @@ Wei Shen, an young officer working for the San Francisco Police Department gets 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

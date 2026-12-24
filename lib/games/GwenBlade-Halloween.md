@@ -3,7 +3,6 @@ class: game
 title: "GwenBlade 2: Halloween"
 cover: co9ona
 igdb-id: 340406
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -12,7 +11,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -25,6 +23,4 @@ MAKE DEMONS LOSE THEIR S#^T in Roguelike Horror Action when you combo them in qu
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

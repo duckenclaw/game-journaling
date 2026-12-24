@@ -3,7 +3,6 @@ class: game
 title: Portal 2
 igdb-id: 72
 cover: co1rs4
-status: finished
 game-genre:
   - Shooter
   - Platform
@@ -15,7 +14,6 @@ game-genre-tags:
   - in-game advertising
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[PlayStal-Games]]"
@@ -30,6 +28,4 @@ approximate-time: 10.5
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

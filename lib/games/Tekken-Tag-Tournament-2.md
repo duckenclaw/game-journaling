@@ -3,7 +3,6 @@ class: game
 title: Tekken Tag Tournament 2
 igdb-id: 394040
 cover: cobq37
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -14,7 +13,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Side view
-platform: Xbox 360
 engine: 
 developer:
   - "[[Namco-Bandai-Games]]"
@@ -29,6 +27,4 @@ A highly competitive fighting game where you can choose from 60 different charac
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

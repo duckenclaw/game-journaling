@@ -3,7 +3,6 @@ class: game
 title: Valley Peaks
 igdb-id: 177031
 cover: co5v8w
-status: not started
 game-genre:
   - Platform
   - Puzzle
@@ -17,7 +16,6 @@ game-genre-tags:
   - free demo
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Tub-Club]]"
@@ -33,6 +31,4 @@ The mountains are calling! Complete routes of varying difficulty to scale summit
 # Synopsis
 The mountains are calling! Complete routes of varying difficulty to scale summits in this wholesome yet ribbiting first-person climbing sim. Overcome obstacles, unlock upgrades, explore a mountain paradise, and get chummy with Valley Peaks’ froggy inhabitants as you climb to your heart’s content.
 
-# Review
-
-## Notes
+# Mechanics

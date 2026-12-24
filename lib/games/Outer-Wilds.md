@@ -3,7 +3,6 @@ class: game
 title: Outer Wilds
 igdb-id: 11737
 cover: co65ac
-status: finished
 game-genre:
   - Puzzle
   - Simulator
@@ -18,7 +17,6 @@ game-genre-tags:
   - astronaut
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Mobius-Digital]]"
@@ -40,6 +38,4 @@ The planets of Outer Wilds are packed with hidden locations that change with the
 
 Strap on your hiking boots, check your oxygen levels, and get ready to venture into space. Use a variety of unique gadgets to probe your surroundings, track down mysterious signals, decipher ancient alien writing, and roast the perfect marshmallow.
 
-# Review
-
-## Notes
+# Mechanics

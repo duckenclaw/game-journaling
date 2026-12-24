@@ -3,7 +3,6 @@ class: game
 title: Super Mario Odyssey
 igdb-id: 26758
 cover: co1mxf
-status: not started
 game-genre:
   - Platform
 game-modes:
@@ -13,7 +12,6 @@ game-genre-tags:
   - character mod
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine: 
 developer:
   - "[[JustKant8]]"
@@ -28,6 +26,4 @@ A mod which adds F.L.U.D.D. from Super Mario Sunshine in Super Mario Odyssey.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

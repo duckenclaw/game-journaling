@@ -3,7 +3,6 @@ class: game
 title: "Metro: Last Light"
 igdb-id: 539
 cover: co2h9d
-status: finished
 game-genre:
   - Shooter
 game-modes:
@@ -115,7 +114,6 @@ game-genre-tags:
   - danger zone
 player-perspective:
   - First person
-platform: PC
 engine: 4A Engine
 developer:
   - "[[4A-Games]]"
@@ -132,6 +130,4 @@ Based on the Russian novel Metro 2033 by Dmitry Glukhovsky, Metro: Last Light is
 # Synopsis
 The game picks up after the bad ending from Metro 2033, in which Artyom delivers a devastating attack on the mysterious supernatural race known as the Dark Ones. The station-cities of the Metro struggle for power using weapons found in D6. The player follows Artyom, the main protagonist from Metro 2033, as he searches for the mysterious "Prisoner", the supposed “key to survival – the last light in our darkest hour…”
 
-# Review
-
-## Notes
+# Mechanics

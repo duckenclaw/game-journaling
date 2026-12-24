@@ -3,7 +3,6 @@ class: game
 title: "Warhammer 40,000: Rogue Trader"
 cover: co9eew
 igdb-id: 203259
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -17,7 +16,6 @@ game-genre-tags:
   - crpg
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Owlcat-Games]]"
@@ -33,6 +31,4 @@ You will take on the role of a Rogue Trader, a scion of an ancient dynasty of da
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Scarlet Nexus
 igdb-id: 133302
 cover: co3b6l
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Bandai-Namco-Studios]]"
@@ -35,6 +33,4 @@ Take on the role of Yuito Sumeragi, a new recruit to the OSF aiming to become an
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

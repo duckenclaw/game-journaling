@@ -3,7 +3,6 @@ class: game
 title: Prey
 igdb-id: 19531
 cover: co9aoh
-status: finished
 game-genre:
   - Shooter
   - Puzzle
@@ -99,7 +98,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - First person
-platform: PS5
 engine: CryEngine
 developer:
   - "[[Arkane-Studios]]"
@@ -115,6 +113,4 @@ In Prey, you awaken aboard Talos I, a space station orbiting the moon in the yea
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

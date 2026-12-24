@@ -3,7 +3,6 @@ class: game
 title: "Warhammer 40,000: Mechanicus"
 cover: co1quf
 igdb-id: 88461
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -13,7 +12,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
   - "[[Bulwark-Studios]]"
@@ -32,6 +30,4 @@ Your every decision will shape the missions ahead and ultimately decide the fate
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

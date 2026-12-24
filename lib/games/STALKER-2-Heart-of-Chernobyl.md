@@ -3,7 +3,6 @@ class: game
 title: "S.T.A.L.K.E.R. 2: Heart of Chornobyl"
 cover: cocqoz
 igdb-id: 101440
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -28,7 +27,6 @@ game-genre-tags:
   - immersive
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[GSC-Game-World]]"
@@ -47,6 +45,4 @@ Yevhen "Skif" Martynenko, a veteran of the Ukrainian Marine Corps, has returned 
 
 Skif awakens and sets out to recover the Scanner and artifact, aided by a friendly loner named Richter. He finds himself on the trail of Solder, who sold him and the scientists the coordinates of where to place the Scanner, collaborating with either the local Stalkers or the Ward in the process. Following the trail, he is led to Scar, the protagonist of S.T.A.L.K.E.R.: Clear Sky, who leads an anarchistic faction called Spark that opposes the Ward and believes the Zone can be transformed into a utopian 'Shining Zone', as well as the Noontide faction, consisting of the formerly-brainwashed soldiers of the Monolith from previous games, who seek to make their own lives, having no memory of their pre-zone life or enslavement to the Monolith. They are divided between Strider, who aims to make the Zone a safer place, and Faust, who still preaches the original mindset of the Monolith.
 
-# Review
-
-## Notes
+# Mechanics

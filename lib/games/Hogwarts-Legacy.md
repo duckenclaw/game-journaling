@@ -3,7 +3,6 @@ class: game
 title: Hogwarts Legacy
 igdb-id: 136625
 cover: coaav6
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -63,7 +62,6 @@ game-genre-tags:
   - available on - luna plus
 player-perspective:
   - Third person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Avalanche-Software]]"
@@ -80,6 +78,4 @@ Hogwarts Legacy is an immersive, open-world action RPG set in the world first in
 # Synopsis
 Experience Hogwarts in the 1800s. Your character is a student who holds the key to an ancient secret that threatens to tear the wizarding world apart. You have received a late acceptance to the Hogwarts School of Witchcraft and Wizardry and soon discover that you are no ordinary student: you possess an unusual ability to perceive and master Ancient Magic. Only you can decide if you will protect this secret for the good of all, or yield to the temptation of more sinister magic.
 
-# Review
-
-## Notes
+# Mechanics

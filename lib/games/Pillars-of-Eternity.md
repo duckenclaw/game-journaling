@@ -3,7 +3,6 @@ class: game
 title: Pillars of Eternity
 igdb-id: 1593
 cover: co8tzg
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -58,7 +57,6 @@ game-genre-tags:
   - lgbtq+
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Obsidian-Entertainment]]"
@@ -77,6 +75,4 @@ So gather your party, venture forth, and embrace adventure as you delve into a r
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Anger Foot
 igdb-id: 147184
 cover: co5ylv
-status: not started
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Free-Lives-Games]]"
@@ -28,6 +26,4 @@ Anger Foot is a lightning-fast action FPS where the only things harder than your
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "A Plague Tale: Innocence"
 igdb-id: 27316
 cover: co1lat
-status: played
 game-genre:
   - Adventure
 game-modes:
@@ -16,7 +15,6 @@ game-genre-tags:
   - previously on - prime gaming
 player-perspective:
   - Third person
-platform: PS5
 engine: Zouna
 developer:
   - "[[Asobo-Studio]]"
@@ -32,6 +30,4 @@ A Plague Tale: Innocence, on PlayStation 4, Xbox One and PC, tells the grim stor
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

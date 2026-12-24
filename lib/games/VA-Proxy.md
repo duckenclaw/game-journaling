@@ -3,7 +3,6 @@ class: game
 title: V.A Proxy
 igdb-id: 207718
 cover: co8xy3
-status: not started
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -19,7 +18,6 @@ game-genre-tags:
   - hack'n'slash
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Pyro-Lith]]"
@@ -37,6 +35,4 @@ As time passed, the once enduring megastructure began to rot from the inside out
 
 S-units, weapons of mass destruction said to be the harbingers of war began to awake, breaking a hard earned stalemate many machines fought for, and with their awakening, things began to stir once more...
 
-# Review
-
-## Notes
+# Mechanics

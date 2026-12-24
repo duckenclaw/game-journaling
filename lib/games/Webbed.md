@@ -3,7 +3,6 @@ class: game
 title: Webbed
 igdb-id: 139458
 cover: co2i5f
-status: played
 game-genre:
   - Platform
   - Puzzle
@@ -19,7 +18,6 @@ game-genre-tags:
   - spider
 player-perspective:
   - Side view
-platform: PC
 engine: GameMaker Studio 2
 developer:
   - "[[Sbug-Games]]"
@@ -36,6 +34,4 @@ Swing through the trees, spin sticky webs, and make friends with bugs! Be the ad
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Bayonetta Origins: Cereza and the Lost Demon"
 cover: co5vch
 igdb-id: 228528
-status: not started
 game-genre:
   - Puzzle
   - Adventure
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine: 
 developer:
   - "[[PlatinumGames]]"
@@ -27,6 +25,4 @@ Long before this trainee of the dark arts would come to be called Bayonetta, she
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: BioShock Infinite
 igdb-id: 538
 cover: co2n12
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -188,7 +187,6 @@ game-genre-tags:
   - clouds
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[Irrational-Games]]"
@@ -205,6 +203,4 @@ BioShock Infinite is the third game in the BioShock series. It is not a direct s
 # Synopsis
 BioShock Infinite takes place in the airborne city of Columbia in 1912, where the player assumes the role of Booker DeWitt, a disgraced ex-Pinkerton agent. Booker has been given the job of finding a mysterious and powerful woman imprisoned in Columbia since birth named Elizabeth in order to wipe his debts away, and the story follows the unlikely duo as they journey to escape the flying city while discovering its twisted secrets.
 
-# Review
-
-## Notes
+# Mechanics

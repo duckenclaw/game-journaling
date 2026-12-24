@@ -3,7 +3,6 @@ class: game
 title: Everhood
 igdb-id: 132083
 cover: co47m2
-status: not started
 game-genre:
   - Music
   - Role-playing (RPG)
@@ -20,7 +19,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Chris-Nordgren]]"
@@ -39,6 +37,4 @@ An unconventional arpg where you battle enemies through musical encounters while
 Enter the world of Everhood
 Discover the color of your soul and what lies beyond the river of death in a strange land. Accompany a mysterious celestial Raven who deemed you worthy of slaying the mind dragon.
 
-# Review
-
-## Notes
+# Mechanics

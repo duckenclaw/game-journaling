@@ -3,7 +3,6 @@ class: game
 title: "Deus Ex: The Fall"
 igdb-id: 5591
 cover: co2ojo
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -82,7 +81,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[nFusion-Interactive-LLC]]"
@@ -99,6 +97,4 @@ This is a port of the original DEUS EX: THE FALL experience, first released on i
 # Synopsis
 Deus Ex: The Fall is set in 2027– a golden era for science, technology and human augmentation, but also a time of great social divide and global conspiracy. Powerful corporations have seized control from governments and command the drug supply needed by augmented humans to survive. In this chaos Ben Saxon, a former British SAS Mercenary who underwent physical augmentation, is desperate for the truth behind the drug conspiracy. Betrayed by his private military employers, the Tyrants, not only is his own life at risk but for all augmented humans, time is running out…
 
-# Review
-
-## Notes
+# Mechanics

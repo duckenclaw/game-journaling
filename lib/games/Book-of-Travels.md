@@ -3,7 +3,6 @@ class: game
 title: Book of Travels
 igdb-id: 122406
 cover: co2xde
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -23,7 +22,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Might-and-Delight]]"
@@ -41,6 +39,4 @@ Braided Shore is a vast and intricate world, but meetings with other players are
 
 But take note: This is a game for wayfinders and wanderers and it won’t plan out your route. Instead it will trust you to to play in your own style and to shape your own journey. Whichever way you choose to travel, you’ll soon be adding your own chapters to the Book of Travels.
 
-# Review
-
-## Notes
+# Mechanics

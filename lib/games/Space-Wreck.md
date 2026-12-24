@@ -3,7 +3,6 @@ class: game
 title: Space Wreck
 igdb-id: 122417
 cover: co41wm
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Indie
@@ -18,7 +17,6 @@ game-genre-tags:
   - pixel graphics
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Pahris-Entertainment]]"
@@ -33,6 +31,4 @@ A Fallout-inspired post-apocalyptic RPG in space with an extreme focus on role-p
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

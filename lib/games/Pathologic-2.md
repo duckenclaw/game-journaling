@@ -3,7 +3,6 @@ class: game
 title: Pathologic 2
 igdb-id: 55322
 cover: co1ndy
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -14,7 +13,6 @@ game-genre-tags:
   - narrative-driven
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Ice-Pick-Lodge]]"
@@ -29,6 +27,4 @@ Pathologic 2 is a narrative-driven dramatic thriller about fighting a deadly out
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

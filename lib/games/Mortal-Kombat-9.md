@@ -3,7 +3,6 @@ class: game
 title: "Mortal Kombat: Komplete Edition"
 cover: co1xzx
 igdb-id: 2977
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -14,7 +13,6 @@ game-genre-tags:
   - martial arts
 player-perspective:
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[NetherRealm-Studios]]"
@@ -33,6 +31,4 @@ For the PS Vita and Windows this is the first release of the game. It has the sa
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Armored Core VI: Fires of Rubicon"
 igdb-id: 228542
 cover: coc408
-status: not started
 game-genre:
   - Shooter
 game-modes:
@@ -28,7 +27,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - Third person
-platform: PS5
 engine: 
 developer:
   - "[[FromSoftware]]"
@@ -50,6 +48,4 @@ Almost half a century later, the same substance resurfaced on Rubicon 3, a plane
 
 Extra-terrestrial corporations and resistance groups fight over control of the substance. The player infiltrates Rubicon as an independent mercenary and finds themself in a struggle over the substance with the corporations and other factions.
 
-# Review
-
-## Notes
+# Mechanics

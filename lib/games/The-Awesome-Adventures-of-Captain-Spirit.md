@@ -3,7 +3,6 @@ class: game
 title: The Awesome Adventures of Captain Spirit
 igdb-id: 103283
 cover: cobugo
-status: finished
 game-genre:
   - Adventure
 game-modes:
@@ -12,7 +11,6 @@ game-genre-tags:
   - free-to-play
   - story rich
 player-perspective:
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[DON'T-NOD]]"
@@ -28,6 +26,4 @@ Have you ever dreamt of being a superhero? Meet Chris, a creative and imaginativ
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

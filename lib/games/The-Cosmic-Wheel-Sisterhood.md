@@ -3,7 +3,6 @@ class: game
 title: The Cosmic Wheel Sisterhood
 igdb-id: 247578
 cover: co6llx
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -16,7 +15,6 @@ game-genre-tags:
 player-perspective:
   - Side view
   - Text
-platform: PC
 engine: GameMaker
 developer:
   - "[[Deconstructeam]]"
@@ -33,6 +31,4 @@ Immerse yourself in an enchanting narrative experience as Fortuna, a fortune-tel
 # Synopsis
 You play as Fortuna, a Witch living exiled on an asteroid who forms a pact with a forbidden creature in the hopes of regaining her freedom. Reconnect with your Witch friends after a 200-year-long exile, meet new Witches, and use the cards you created to pierce through their pasts and futures. As you delve into this universe, you will see yourself immersed in the complex web of interests that surround your coven, leading to a political plot that will define the fate of the Cosmic Witch society.
 
-# Review
-
-## Notes
+# Mechanics

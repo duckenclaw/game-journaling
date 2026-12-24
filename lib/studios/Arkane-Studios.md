@@ -7,6 +7,7 @@ games:
   - "[[Prey]]"
   - "[[Deathloop]]"
   - "[[Arx-Fatalis]]"
+  - "[[Dishonored]]"
 studios:
 ---
 # Overview

@@ -3,7 +3,6 @@ class: game
 title: Psychonauts
 igdb-id: 1339
 cover: cob7ms
-status: finished
 game-genre:
   - Platform
   - Puzzle
@@ -128,7 +127,6 @@ game-genre-tags:
   - collection log
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Double-Fine-Productions]]"
@@ -147,6 +145,4 @@ Psychonauts is a platform-adventure game developed by Double Fine Productions an
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Teardown
 igdb-id: 122666
 cover: co7avn
-status: finished
 game-genre:
   - Puzzle
   - Simulator
@@ -22,7 +21,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Tuxedo-Labs]]"
@@ -38,6 +36,4 @@ Prepare the perfect heist in this simulated and fully destructible voxel world. 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

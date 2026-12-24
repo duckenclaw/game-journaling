@@ -3,7 +3,6 @@ class: game
 title: "Sang-Froid: Tales of Werewolves"
 igdb-id: 5446
 cover: co2211
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -28,7 +27,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Artifice-Studio]]"
@@ -45,6 +43,4 @@ This time however, sheer brute strength won't be enough to save the day as your 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

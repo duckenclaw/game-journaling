@@ -3,7 +3,6 @@ class: game
 title: Assassin's Creed II
 igdb-id: 127
 cover: co1rcf
-status: finished
 game-genre:
   - Platform
   - Adventure
@@ -173,7 +172,6 @@ game-genre-tags:
   - auto runner
 player-perspective:
   - Third person
-platform: PC
 engine: Anvil
 developer:
   - "[[Ubisoft-Montreal]]"
@@ -191,6 +189,4 @@ Experience the freedom and immersion of an all new open world and mission struct
 # Synopsis
 The lineage continues as this new chapter introduces Ezio, inheritor of the talents and creed of the Assassins. His family murdered by rival families, Ezio resolves to learn the ancient art of the Assassin in order to seek revenge. He will not do so alone though, allying with historical figures such as philosopher and writer Niccolò Machiavelli. You will also be able to master the art of the assassin with all new weapons and instruments created by the renowned inventor and genius of the Renaissance, Leonardo Da Vinci himself.
 
-# Review
-
-## Notes
+# Mechanics

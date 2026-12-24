@@ -3,7 +3,6 @@ class: game
 title: The Alters
 igdb-id: 204634
 cover: coaaju
-status: finished
 game-genre:
   - Simulator
   - Adventure
@@ -24,7 +23,6 @@ game-themes:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PS5
 engine: Unreal Engine 5
 developer:
   - "[[11-bit-studios]]"
@@ -42,10 +40,6 @@ Explore an emotional sci-fi game with a unique blend of survival, adventure, and
 
 # Synopsis
 This is the story of Jan Dolski, a simple worker facing circumstances that lead him to a life-changing crossroads. Crash landing on a distant planet, stranded and alone, Jan finds himself in a daunting life and death situation. His only hope for survival is to bring helping hands on board. Not yet understanding the weight of his choice, Jan must create alternate versions of himself if he is to forge ahead: the alters.
-
-# Review
-
-## Notes
 
 # Mechanics
 

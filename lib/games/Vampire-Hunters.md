@@ -3,7 +3,6 @@ class: game
 title: Vampire Hunters
 igdb-id: 244759
 cover: co6wz9
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -15,7 +14,6 @@ game-genre-tags:
   - bullet hell
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Gamecraft-Studios]]"
@@ -30,6 +28,4 @@ Create absurd builds by stacking up weapons and raining down crazy firepower on 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

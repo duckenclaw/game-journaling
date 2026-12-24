@@ -3,7 +3,6 @@ class: game
 title: "Divinity II: Developer's Cut"
 igdb-id: 78459
 cover: co1qqt
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Turn-based strategy (TBS)
@@ -13,7 +12,6 @@ game-modes:
   - Co-operative
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -26,6 +24,4 @@ approximate-time: 41
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

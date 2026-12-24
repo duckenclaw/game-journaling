@@ -3,7 +3,6 @@ class: game
 title: Factorio
 igdb-id: 7046
 cover: co1tfy
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -27,7 +26,6 @@ game-genre-tags:
   - automation
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Proprietary Engine
 developer:
   - "[[Wube-Software]]"
@@ -44,6 +42,4 @@ You will be mining resources, researching technologies, building infrastructure,
 # Synopsis
 You crash land on an alien planet and must research a way to get yourself a rocket out of the planet. Defend yourself from the natives who dislike the pollution your production generates.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Lily's World XD
 igdb-id: 323462
 cover: coc67x
-status: not started
 game-genre:
   - Point-and-click
   - Puzzle
@@ -19,7 +18,6 @@ game-themes:
   - Horror
   - Mystery
 player-perspective:
-platform: PC
 engine: 
 developer:
   - "[[SonderingEmily]]"
@@ -37,6 +35,4 @@ Lily was an ordinary teenager in 2004, and you just found her laptop. Read her d
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

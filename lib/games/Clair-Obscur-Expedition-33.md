@@ -3,7 +3,6 @@ class: game
 title: "Clair Obscur: Expedition 33"
 igdb-id: 305152
 cover: co9gam
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -55,7 +54,6 @@ game-genre-tags:
   - xbox cloud saves
 player-perspective:
   - Third person
-platform: PS5
 engine: Unreal Engine 5
 developer:
   - "[[Sandfall-Interactive]]"
@@ -76,6 +74,4 @@ Once a year, the Paintress wakes and paints upon her monolith. Paints her cursed
 
 We are Expedition 33.
 
-# Review
-
-## Notes
+# Mechanics

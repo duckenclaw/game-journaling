@@ -3,7 +3,6 @@ class: game
 title: Animal Well
 igdb-id: 191435
 cover: co4hdh
-status: not started
 game-genre:
   - Platform
   - Puzzle
@@ -26,7 +25,6 @@ game-genre-tags:
   - controller support
 player-perspective:
   - Side view
-platform: PC
 engine: Proprietary Engine
 developer:
   - "[[Shared-Memory]]"
@@ -43,6 +41,4 @@ What lurks beneath the surface of this deceptively minimalistic adventure? In An
 # Synopsis
 It is dark. It is lonely. You don't belong in this world. It's not that it’s a hostile world... it's just... not yours. As you uncover its secrets, the world grows on you. It takes on a feel of familiarity, yet you know that you've only probed the surface. The more you discover, the more you realize how much more there is to discover. Secrets leading to more secrets. You recall the feeling of zooming closer and closer in on a very high-resolution photo. As you hone your focus, the world betrays its secrets.
 
-# Review
-
-## Notes
+# Mechanics

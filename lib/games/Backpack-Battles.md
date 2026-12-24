@@ -3,7 +3,6 @@ class: game
 title: Backpack Battles
 igdb-id: 253659
 cover: coaaw3
-status: finished
 game-genre:
   - Strategy
   - Turn-based strategy (TBS)
@@ -81,7 +80,6 @@ game-genre-tags:
   - asynchronous multiplayer
 player-perspective:
   - Side view
-platform: PC
 engine: Godot Engine
 developer:
   - "[[PlayWithFurcifer]]"
@@ -98,6 +96,4 @@ The inventory management auto battler! Buy rare and legendary items to build pow
 # Synopsis
 In Backpack Battles, you fight with your backpack full of items. It matters what you buy, and especially how you place it! The smarter you place your items, the stronger you will be!
 
-# Review
-
-## Notes
+# Mechanics

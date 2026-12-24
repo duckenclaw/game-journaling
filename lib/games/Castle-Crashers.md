@@ -3,7 +3,6 @@ class: game
 title: Castle Crashers
 igdb-id: 3153
 cover: coaskv
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -139,7 +138,6 @@ game-genre-tags:
   - summer of arcade 2008
 player-perspective:
   - Side view
-platform: PC
 engine:
 developer:
   - "[[The-Behemoth]]"
@@ -155,6 +153,4 @@ This four player RPG adventure will let you hack, slash, and smash your way to v
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

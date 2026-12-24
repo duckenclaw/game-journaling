@@ -3,7 +3,6 @@ class: game
 title: "Citizen Sleeper 2: Starward Vector"
 igdb-id: 252853
 cover: co9hpi
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Text
-platform: PC
 engine: 
 developer:
   - "[[Jump-Over-the-Age]]"
@@ -29,6 +27,4 @@ Roleplaying on the edge of a system in crisis. You are an escaped android, with 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

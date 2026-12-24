@@ -3,7 +3,6 @@ class: game
 title: Hollow Knight
 igdb-id: 14593
 cover: cobfzp
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -14,7 +13,6 @@ game-genre-tags:
   - unofficial port
   - porting mod
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -28,6 +26,4 @@ Unofficial port of the hit game Hollow Knight for PlayStation Vita.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

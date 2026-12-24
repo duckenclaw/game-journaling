@@ -3,7 +3,6 @@ class: game
 title: Blasphemous II
 cover: co6ej3
 igdb-id: 165390
-status: not started
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -23,7 +22,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - Side view
-platform: PS5
 engine: Unity
 developer:
   - "[[The-Game-Kitchen]]"
@@ -42,6 +40,4 @@ Awakened in a strange new land, and displaced from his final resting place, The 
 
 Hordes of grotesque enemies stand in your way, awaiting final judgement by the brutal hand of the Penitent One, with titanic twisted bosses also lurking in the darkness, waiting for their chance to return you to the grave from whence you came.
 
-# Review
-
-## Notes
+# Mechanics

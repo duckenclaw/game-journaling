@@ -3,7 +3,6 @@ class: game
 title: Atomic Heart
 igdb-id: 76747
 cover: co68ag
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -20,7 +19,6 @@ game-themes:
   - Mystery
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Mundfish]]"
@@ -37,6 +35,4 @@ Atomic Heart is an adventure first-person shooter, events of which unfolds in an
 # Synopsis
 Set in an alternate version of the 1950s, Atomic Heart takes place in the Soviet Union in which robotics and other technologies have gone rogue. These bioengineering experiments have taken over a manufacturing facility and are running rampant. You play as KGB special age P-3 who is sent to this facility to investigate it after it had fallen silent.
 
-# Review
-
-## Notes
+# Mechanics

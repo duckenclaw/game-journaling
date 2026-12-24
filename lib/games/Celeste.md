@@ -3,7 +3,6 @@ class: game
 title: Celeste
 igdb-id: 26226
 cover: cob9dh
-status: finished
 game-genre:
   - Platform
   - Adventure
@@ -42,7 +41,6 @@ game-genre-tags:
   - previously on - stadia pro
 player-perspective:
   - Side view
-platform: PC
 engine: FNA
 developer:
   - "[[Extremely-OK-Games]]"
@@ -59,6 +57,4 @@ Help Madeline survive her inner demons on her journey to the top of Celeste Moun
 # Synopsis
 Set on a fictional version of Mount Celeste, it follows a young woman named Madeline who attempts to climb the mountain, and must face her inner demons in her quest to reach the summit.
 
-# Review
-
-## Notes
+# Mechanics

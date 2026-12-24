@@ -3,7 +3,6 @@ class: game
 title: Lil Gator Game
 igdb-id: 145796
 cover: co4uz2
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -101,7 +100,6 @@ game-genre-tags:
   - stamina
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[MegaWobble]]"
@@ -120,6 +118,4 @@ There’s a buddy atop every hill in this open-world, movement-focused adventure
 # Synopsis
 Explore a lovingly crafted island full to the brim with areas to discover, friends to make and joy to be had. Each area of the island brings unique quests and characters to meet. Glide through the mountain tops and drop in on the Theatre Troupe kids, swing your stick sword through the forest with the Prep schoolers or find the ‘Cool Kids’ down in the Creaklands. With plenty more areas to discover, there's no knowing who you might run into!
 
-# Review
-
-## Notes
+# Mechanics

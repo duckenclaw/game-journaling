@@ -3,7 +3,6 @@ class: game
 title: Elden Ring
 igdb-id: 119133
 cover: co4jni
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -99,7 +98,6 @@ game-genre-tags:
   - the game awards - most anticipated game - winner
 player-perspective:
   - Third person
-platform: PS5
 engine: Dantelion
 developer:
   - "[[FromSoftware]]"
@@ -119,6 +117,4 @@ The game builds on the challenging gameplay mechanics familiar from the Dark Sou
 # Synopsis
 Elden Ring takes place in the Lands Between, a fictional realm over which several demigods rule. It was previously ruled over by the immortal Queen Marika, who acted as keeper of the Elden Ring, a powerful force that manifested itself as the physical concept of order. When Marika shattered the Elden Ring and disappeared, her demigod children began fighting over pieces of the Ring in an event called The Shattering. Each demigod has a shard of the Ring called a Great Rune, which corrupts them with power. In the game, the player character is a Tarnished, one of a group of exiles from the Lands Between who are summoned back after the Shattering. The player must traverse the realm to repair the Elden Ring and become the Elden Lord.
 
-# Review
-
-## Notes
+# Mechanics

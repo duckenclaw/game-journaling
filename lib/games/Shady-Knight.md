@@ -3,7 +3,6 @@ class: game
 title: Shady Knight
 igdb-id: 125289
 cover: co8zm1
-status: not started
 game-genre:
   - Fighting
   - Hack and slash/Beat 'em up
@@ -27,7 +26,6 @@ game-genre-tags:
   - style
 player-perspective:
   - First person
-platform: PC
 engine: Unity 2020
 developer:
   - "[[Alexey-'cptnsigh']]"
@@ -42,6 +40,4 @@ Shady Knight is a first-person skill-driven melee action game centered around sw
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

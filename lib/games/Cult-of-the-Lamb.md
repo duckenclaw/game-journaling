@@ -3,7 +3,6 @@ class: game
 title: Cult of the Lamb
 igdb-id: 165351
 cover: cobbwj
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -30,7 +29,6 @@ game-genre-tags:
   - poop
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: Unity
 developer:
   - "[[Massive-Monster]]"
@@ -47,6 +45,4 @@ Cult of the Lamb casts players in the role of a possessed lamb saved from annihi
 # Synopsis
 Collect and use resources to build new structures, perform dark rituals to appease the gods, and give sermons to reinforce the faith of your flock. Explore a sprawling, randomly generated world, fight off hordes of enemies and defeat rival cult leaders in order to absorb their power and assert your cult's dominance. Train your flock and embark on a quest to explore and discover the secrets of five mysterious regions. Cleanse the non-believers, spread enlightenment, and perform mystical rituals on the journey to become the mighty lamb god.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: A Hat in Time
 igdb-id: 6705
 cover: cob1uc
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -34,7 +33,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[Gears-for-Breakfast]]"
@@ -51,6 +49,4 @@ A Hat in Time is a cute-as-heck 3D platformer featuring a little girl who stitch
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

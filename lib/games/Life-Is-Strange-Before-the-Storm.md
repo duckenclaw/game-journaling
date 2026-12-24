@@ -3,7 +3,6 @@ class: game
 title: "Life is Strange: Before the Storm"
 igdb-id: 29004
 cover: co1twj
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -28,7 +27,6 @@ game-genre-tags:
   - previously on - xbox gamepass
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Deck-Nine]]"
@@ -45,6 +43,4 @@ Life is Strange: Before the Storm is a new three part standalone story adventure
 # Synopsis
 Alex Chen hides her 'curse': the supernatural ability to absorb and manipulate the strong emotions of others. When her brother dies in a so-called accident, she must embrace her volatile power to find the truth — and reveal dark secrets buried by the town.
 
-# Review
-
-## Notes
+# Mechanics

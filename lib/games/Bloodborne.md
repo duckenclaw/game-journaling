@@ -3,7 +3,6 @@ class: game
 title: Bloodborne
 igdb-id: 7334
 cover: cob99l
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -49,7 +48,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - Third person
-platform: PS5
 engine: 
 developer:
   - "[[FromSoftware]]"
@@ -65,6 +63,4 @@ An action RPG in which the player embodies a Hunter who, after being transfused 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Red Dead Redemption 2
 igdb-id: 25076
 cover: co1q1f
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -63,7 +62,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PS5
 engine: RAGE
 developer:
   - "[[Rockstar-Games]]"
@@ -83,6 +81,4 @@ America, 1899. The end of the wild west era has begun as lawmen hunt down the la
 
 After a robbery goes badly wrong in the western town of Blackwater, Arthur Morgan and the Van der Linde gang are forced to flee. With federal agents and the best bounty hunters in the nation massing on their heels, the gang must rob, steal and fight their way across the rugged heartland of America in order to survive. As deepening internal divisions threaten to tear the gang apart, Arthur must make a choice between his own ideals and loyalty to the gang who raised him.
 
-# Review
-
-## Notes
+# Mechanics

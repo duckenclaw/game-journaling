@@ -3,7 +3,6 @@ class: game
 title: Electrokinetic
 igdb-id: 228286
 cover: co5utp
-status: not started
 game-genre:
   - Platform
   - Hack and slash/Beat 'em up
@@ -22,7 +21,6 @@ game-genre-tags:
   - multiple playable characters
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[rittzler]]"
@@ -37,6 +35,4 @@ Electrokinetic is a roguelike 3D platformer where you build your own moveset as 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

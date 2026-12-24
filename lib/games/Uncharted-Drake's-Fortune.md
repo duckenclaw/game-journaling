@@ -3,7 +3,6 @@ class: game
 title: "Uncharted: Drake's Fortune"
 igdb-id: 431
 cover: co1tp7
-status: finished
 game-genre:
   - Shooter
   - Platform
@@ -28,7 +27,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -51,6 +49,4 @@ Following the diary to the indicated spot, Nate and Sully discover an alcove tha
 
 On the way, anti-aircraft fire forces Elena and Nate to bail out and they are separated. After retrieving supplies from the wrecked seaplane, Nate heads toward an old fort to find Elena. Briefly captured by pirates led by old associate Eddy Raja (James Sie), Elena breaks Nate free and they flee to the island's old customs house. After finding records showing the statue was moved further inland, they find that Sully is alive and accompanying Roman and Raja. Nate and Elena find and rescue Sully who, having survived due to Drake's diary blocking the bullet, explains he was buying time for Nate by giving Roman misinformation.
 
-# Review
-
-## Notes
+# Mechanics

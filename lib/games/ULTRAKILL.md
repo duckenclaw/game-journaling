@@ -3,7 +3,6 @@ class: game
 title: Ultrakill
 igdb-id: 124333
 cover: co46s3
-status: played
 game-genre:
   - Shooter
   - Platform
@@ -40,7 +39,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Arsi-Hakita-Patala]]"
@@ -60,6 +58,4 @@ But now that blood is starting to run out on the surface...
 
 Machines are racing to the depths of Hell in search of more.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Keep Driving
 igdb-id: 310904
 cover: co8yiy
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -103,7 +102,6 @@ game-themes:
   - Open world
 player-perspective:
   - Side view
-platform: PC
 engine: GameMaker Studio 2
 developer:
   - "[[YCJY-Games]]"
@@ -122,6 +120,4 @@ An atmospheric management RPG about life on the open road. Pick up hitchhikers, 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

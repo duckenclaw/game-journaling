@@ -3,7 +3,6 @@ class: game
 title: Thronefall
 igdb-id: 236547
 cover: co8ydi
-status: not started
 game-genre:
   - Fighting
   - Strategy
@@ -15,7 +14,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[GrizzlyGames]]"
@@ -32,6 +30,4 @@ A minimalist game about building and defending a little kingdom. Thronefall is a
 # Synopsis
 Will you be able to strike the right balance between economy and defence? Do you need more archers, thicker walls or an additional mill? Will you keep the enemies at bay with your longbow or charge your horse right into them? It's going to be a tough night, but nothing beats seeing the sun rise above your little kingdom to live another day.
 
-# Review
-
-## Notes
+# Mechanics

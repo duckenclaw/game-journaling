@@ -3,7 +3,6 @@ class: game
 title: Hades
 igdb-id: 113112
 cover: cob9kr
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -34,7 +33,6 @@ game-genre-tags:
   - weapons
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Proprietary Engine
 developer:
   - "[[Supergiant-Games]]"
@@ -52,6 +50,4 @@ A rogue-lite hack and slash dungeon crawler in which Zagreus, son of Hades the G
 # Synopsis
 Zagreus, the son of Hades, has discovered that his mother, which he was led to believe was Nyx, Night Incarnate, is actually someone else, and is outside Hell. He is now attempting to escape his father's domain, with the help of the other gods of Olympus, in an attempt to find his real mother.
 
-# Review
-
-## Notes
+# Mechanics

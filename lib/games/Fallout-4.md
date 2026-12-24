@@ -3,7 +3,6 @@ class: game
 title: Fallout 4
 igdb-id: 9630
 cover: co1yc6
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -134,7 +133,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Creation Engine
 developer:
   - "[[Bethesda-Game-Studios]]"
@@ -151,6 +149,4 @@ Bethesda Game Studios welcome you to the world of Fallout 4, their most ambitiou
 # Synopsis
 In Fallout 4, the player takes on the role of the Sole Survivor, emerging from Vault 111 after being cryogenically frozen for 210 years following a nuclear attack in 2077. The main story revolves around the Sole Survivor's search for their kidnapped son, Shaun, in the post-apocalyptic Boston area known as the Commonwealth. Along the way, the player encounters various factions, faces moral dilemmas, and must decide which path to take in rebuilding the Commonwealth.
 
-# Review
-
-## Notes
+# Mechanics

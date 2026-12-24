@@ -3,7 +3,6 @@ class: game
 title: "Warhammer 40,000: Space Marine"
 cover: co1tx9
 igdb-id: 578
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -62,7 +61,6 @@ game-genre-tags:
   - tokyo game show 2010
 player-perspective:
   - Third person
-platform: PS5
 engine: Phoenix Engine (Relic)
 developer:
   - "[[Relic-Entertainment]]"
@@ -79,6 +77,4 @@ In Warhammer 40,000 Space Marine you are Captain Titus, a Space Marine of the Ul
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

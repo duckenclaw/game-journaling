@@ -3,7 +3,6 @@ class: game
 title: Neon White
 igdb-id: 143612
 cover: co2tgh
-status: finished
 game-genre:
   - Shooter
   - Platform
@@ -18,7 +17,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[Ben-Esposito]]"
@@ -34,6 +32,4 @@ Neon White is a single-player speedrunning FPS where you can sacrifice your guns
 # Synopsis
 You are Neon White, an assassin handpicked from Hell to compete with other demon slayers for a chance to live permanently in Heaven - Only the fastest slayer can stay.
 
-# Review
-
-## Notes
+# Mechanics

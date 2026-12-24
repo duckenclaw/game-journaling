@@ -3,7 +3,6 @@ class: game
 title: Rogue Voltage
 igdb-id: 211857
 cover: co81k3
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -24,7 +23,6 @@ game-genre-tags:
   - engineering
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Horizont-Computergrafik]]"
@@ -42,6 +40,4 @@ The engineering roguelike. Construct your combos by wiring circuits. Build crazy
 The year is 3000 and something.
 The world ... well let's say it's gotten pretty much destroyed.
 
-# Review
-
-## Notes
+# Mechanics

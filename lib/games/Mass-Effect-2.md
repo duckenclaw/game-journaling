@@ -3,7 +3,6 @@ class: game
 title: Mass Effect 2
 igdb-id: 74
 cover: co20ac
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -14,7 +13,6 @@ game-genre-tags:
   - dlc content
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[BioWare]]"
@@ -30,6 +28,4 @@ Firewalker Pack is a DLC pack for Mass Effect 2.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

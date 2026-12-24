@@ -3,7 +3,6 @@ class: game
 title: Bayonetta 2
 igdb-id: 2135
 cover: cob9e9
-status: finished
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -15,7 +14,6 @@ game-genre-tags:
   - amiibo
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine: Platinum Engine
 developer:
   - "[[PlatinumGames]]"
@@ -33,6 +31,4 @@ Bayonetta’s back and more powerful than ever. Wield wild weapons and execute d
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

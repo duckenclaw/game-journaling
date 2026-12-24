@@ -3,7 +3,6 @@ class: game
 title: "Middle-earth: Shadow of War"
 cover: co20pq
 igdb-id: 27421
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -46,7 +45,6 @@ game-genre-tags:
   - available on - luna plus
 player-perspective:
   - Third person
-platform: PC
 engine: Firebird Engine
 developer:
   - "[[Monolith-Productions]]"
@@ -71,6 +69,4 @@ The corruption will be contained no longer.
 
 The war for Mordor begins.
 
-# Review
-
-## Notes
+# Mechanics

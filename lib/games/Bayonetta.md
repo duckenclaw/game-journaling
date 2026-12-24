@@ -3,7 +3,6 @@ class: game
 title: Bayonetta
 igdb-id: 2136
 cover: co8nf4
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine: 
 developer:
   - "[[PlatinumGames]]"
@@ -29,6 +27,4 @@ This is a European bundle that includes Bayonetta 1 and Bayonetta 2 both in each
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

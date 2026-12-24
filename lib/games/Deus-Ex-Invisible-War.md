@@ -3,7 +3,6 @@ class: game
 title: "Deus Ex: Invisible War"
 igdb-id: 42
 cover: coboyb
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -70,7 +69,6 @@ game-genre-tags:
   - immersive
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 2
 developer:
   - "[[Ion-Storm]]"
@@ -90,6 +88,4 @@ This dynamic and innovative 1st person-action/adventure brings a level of realit
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

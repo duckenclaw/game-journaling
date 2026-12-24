@@ -3,7 +3,6 @@ class: game
 title: The Last of Us Part II
 igdb-id: 26192
 cover: co5ziw
-status: not started
 game-genre:
   - Shooter
   - Adventure
@@ -28,7 +27,6 @@ game-genre-tags:
   - the game awards - game of the year - winner
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -45,6 +43,4 @@ The Last of Us Part II is an action-adventure game set five years after the even
 # Synopsis
 Five years after their dangerous journey across the post-pandemic United States, Ellie and Joel have settled down in Jackson, Wyoming. Living amongst a thriving community of survivors has allowed them peace and stability, despite the constant threat of the infected and other, more desperate survivors. When a violent event disrupts that peace, Ellie embarks on a relentless journey to carry out justice and find closure. As she hunts those responsible one by one, she is confronted with the devastating physical and emotional repercussions of her actions.
 
-# Review
-
-## Notes
+# Mechanics

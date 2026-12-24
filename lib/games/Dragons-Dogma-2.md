@@ -3,7 +3,6 @@ class: game
 title: Dragon's Dogma II
 cover: co833w
 igdb-id: 115060
-status: finished
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -12,7 +11,6 @@ game-genre-tags:
   - party customization
 player-perspective:
   - Third person
-platform: PS5
 engine: RE Engine
 developer:
   - "[[Capcom]]"
@@ -40,9 +38,4 @@ Betwixt the domains of human and beastren, A hero must fulfill their forgotten d
 What dogma does your heart see through your eyes?
 ‘Tis a tale of one who shall slay the Dragon and claim the throne.
 
-# Review
-
-## Notes
-- Abilities for each vocation feel lacking; the weapons don't have many combos.
-- The True Ending is really cool. It puts you to the test of managing rests, while opening new locations and making enemies stronger. It also serves as the perfect endgame, with quests having you visit all the cities for a last "goodbye"
-- Travel is much more interesting than simple fast travel. You can use *Ferrystone* item to move to an activated *Portcrystal*. You also get a limited amount of *Portcrystals* throughout the game, and you can manage them to minimise the amount of back tracking in the game.
+# Mechanics

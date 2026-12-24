@@ -3,7 +3,6 @@ class: game
 title: "Uncharted 3: Drake's Deception"
 igdb-id: 512
 cover: co1tp8
-status: finished
 game-genre:
   - Shooter
   - Platform
@@ -36,7 +35,6 @@ game-genre-tags:
   - .45 defender
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -55,6 +53,4 @@ The story begins with Nathan "Nate" Drake (Nolan North) and Victor "Sully" Sulli
 
 The story flashes back to 20 years earlier, where a teenage Nathan Drake (Billy Unger) explores a museum in Cartagena, Colombia, in search of Sir Francis Drake's ring, but is thrown out after guards suspect him of being a thief. Intrigued by the actions of Victor Sullivan, who he does not know at this point, Nate follows Sully to a keymaker and pickpockets him, before returning to the museum. He steals the ring, but before he can leave he is caught by Marlowe, her henchmen, and Sully, who was working for her. Nate flees with the ring, with Marlowe's agents in pursuit, but Sully rescues Nate from the agents and decides to act as a mentor to him.
 
-# Review
-
-## Notes
+# Mechanics

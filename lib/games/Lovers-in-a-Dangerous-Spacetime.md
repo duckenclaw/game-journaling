@@ -3,7 +3,6 @@ class: game
 title: Lovers in a Dangerous Spacetime
 igdb-id: 12520
 cover: co2543
-status: not started
 game-genre:
   - Shooter
   - Puzzle
@@ -30,7 +29,6 @@ game-genre-tags:
   - available on - luna plus
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Asteroid-Base]]"
@@ -46,6 +44,4 @@ Lovers in a Dangerous Spacetime is a frantic 1- or 4-player couch co-op action s
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

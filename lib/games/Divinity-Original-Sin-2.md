@@ -3,7 +3,6 @@ class: game
 title: "Divinity: Original Sin II"
 igdb-id: 11800
 cover: co1y5v
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Turn-based strategy (TBS)
@@ -13,7 +12,6 @@ game-modes:
   - Co-operative
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -26,6 +24,4 @@ approximate-time: 126.5
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

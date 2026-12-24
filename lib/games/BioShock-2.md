@@ -3,7 +3,6 @@ class: game
 title: BioShock 2
 igdb-id: 21
 cover: co2mlj
-status: not started
 game-genre:
   - Shooter
   - Puzzle
@@ -193,7 +192,6 @@ game-genre-tags:
   - bees
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 2.5
 developer:
   - "[[2K-Marin]]"
@@ -213,6 +211,4 @@ BioShock 2 is the second game of the BioShock series and the sequel to BioShock.
 # Synopsis
 Set eight years after the events of the first game, BioShock 2 follows Subject Delta, a prototype Big Daddy sent on a quest to reunite with the Little Sister he was previously bonded to, Eleanor, across a changed and even more dangerous Rapture.
 
-# Review
-
-## Notes
+# Mechanics

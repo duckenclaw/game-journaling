@@ -3,7 +3,6 @@ class: game
 title: Spelunky 2
 igdb-id: 75239
 cover: co2f66
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -24,7 +23,6 @@ game-genre-tags:
   - roguelite
 player-perspective:
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[BlitWorks]]"
@@ -41,6 +39,4 @@ Spelunky 2 builds upon the unique, randomized challenges that made the original 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Ninja Gaiden Sigma 2
 igdb-id: 7385
 cover: co2ymx
-status: finished
 game-genre:
   - Hack and slash/Beat em up
   - Adventure
@@ -97,7 +96,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine:
 developer:
   - "[[Team-NINJA]]"
@@ -116,6 +114,4 @@ Ninja Gaiden Sigma 2 is an action-adventure hack and slash game, an enhanced ver
 # Synopsis
 The game follows the ninja Ryu Hayabusa and shares its story with Ninja Gaiden II. Alongside Ryu's campaign, this version adds chapters starring three other playable characters. Ayane is a kunoichi from the friendly Mugen Tenshin ninja clan who aids Ryu. Momiji is a member of the Hayabusa clan who fights with a naginata. Rachel is a Fiend hunter from the Holy Vigoor Empire who carries the curse known as the Fiend's Blood.
 
-# Review
-
-## Notes
+# Mechanics

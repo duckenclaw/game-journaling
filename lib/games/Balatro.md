@@ -3,7 +3,6 @@ class: game
 title: Balatro
 igdb-id: 251833
 cover: co9f4g
-status: finished
 game-genre:
   - Strategy
   - Turn-based strategy (TBS)
@@ -25,7 +24,6 @@ game-genre-tags:
   - available on - apple arcade
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: LÖVE
 developer:
   - "[[LocalThunk]]"
@@ -41,6 +39,4 @@ Balatro is a deck-building roguelite in which players construct poker hands to e
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

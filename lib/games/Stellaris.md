@@ -3,7 +3,6 @@ class: game
 title: Stellaris
 igdb-id: 11582
 cover: coaaru
-status: not started
 game-genre:
   - Real Time Strategy (RTS)
   - Simulator
@@ -17,7 +16,6 @@ game-genre-tags:
   - one-handed gameplay
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Clausewitz Engine
 developer:
   - "[[Paradox-Development-Studio]]"
@@ -34,6 +32,4 @@ Explore a galaxy full of wonders in this sci-fi grand strategy game from Paradox
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

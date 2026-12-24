@@ -3,7 +3,6 @@ class: game
 title: Heartbound
 igdb-id: 26974
 cover: co27pt
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -11,7 +10,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -24,6 +22,4 @@ Being given extraordinary power could be a blessing. Unfortunately for you, it h
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

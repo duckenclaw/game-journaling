@@ -3,7 +3,6 @@ class: game
 title: The Life and Suffering of Sir Brante
 igdb-id: 138871
 cover: co2i7r
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -21,7 +20,6 @@ game-genre-tags:
   - interactive
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Sever]]"
@@ -38,6 +36,4 @@ A narrative-driven RPG set in a gritty world where a person's Lot is determined 
 # Synopsis
 The game’s narrative is a kind of philosophical parable on the misadventures of a seemingly insignificant little man set up against the background of the collapse of a worldwide empire brought down by the deepening social crisis.
 
-# Review
-
-## Notes
+# Mechanics

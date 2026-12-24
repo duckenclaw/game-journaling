@@ -3,7 +3,6 @@ class: game
 title: "Batman: Arkham Knight"
 igdb-id: 5503
 cover: coagib
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - character skin
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[Rocksteady-Studios]]"
@@ -32,6 +30,4 @@ This addon inlcudes a Batman costume inspired by the 2008 movie ‘The Dark Knig
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

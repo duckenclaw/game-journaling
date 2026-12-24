@@ -3,7 +3,6 @@ class: game
 title: "Pathfinder: Kingmaker"
 igdb-id: 36929
 cover: co29gf
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Tactical
@@ -25,7 +24,6 @@ game-genre-tags:
   - partially voiced
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Owlcat-Games]]"
@@ -54,6 +52,4 @@ As you’ll discover, building a kingdom goes beyond simply building a stronghol
 
 Explore – Conquer – Rule
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Far Cry 3
 igdb-id: 529
 cover: co1vpd
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -103,7 +102,6 @@ game-genre-tags:
   - cloud gaming
 player-perspective:
   - First person
-platform: Xbox 360
 engine: Dunia Engine
 developer:
   - "[[Ubisoft-Montreal]]"
@@ -122,6 +120,4 @@ Encounter a diverse and realistic cast of characters, including one of Far Cryâ€
 # Synopsis
 Far beyond the limits of civilization lies an island, a lawless place ruled by violence and human suffering, where your only escape is through drugs or the muzzle of a gun. This is where you find yourself, stranded in a place that has forgotten right from wrong, a place where you must live by the principles of violence to survive.
 
-# Review
-
-## Notes
+# Mechanics

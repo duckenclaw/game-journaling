@@ -3,7 +3,6 @@ class: game
 title: Project Silverfish
 igdb-id: 298641
 cover: coa0t4
-status: not started
 game-genre:
   - Shooter
   - Adventure
@@ -20,7 +19,6 @@ game-genre-tags:
   - immersive sim
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[SIRIS-PENDRAKE]]"
@@ -42,6 +40,4 @@ Work to uncover the dark secrets of your people's origins, and humanity's extinc
 # Synopsis
 Navigate around dangerous anomalies to uncover powerful artifacts. Sneak past, fight or manipulate enemies with a diverse set of tools and weapons. Overcome daunting environmental hazards to press deeper into a hostile and mysterious exclusion zone...
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Compound
 igdb-id: 28927
 cover: co5bc7
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: 
 developer:
   - "[[Bevan-McKechnie]]"
@@ -28,6 +26,4 @@ COMPOUND is a randomized, rogue-lite, free-roaming shooter for Virtual Reality v
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

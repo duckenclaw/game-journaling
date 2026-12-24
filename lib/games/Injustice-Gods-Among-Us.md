@@ -3,7 +3,6 @@ class: game
 title: "Injustice: Gods Among Us"
 igdb-id: 1918
 cover: co8616
-status: finished
 game-genre:
   - Fighting
   - Adventure
@@ -133,7 +132,6 @@ game-genre-tags:
   - tragic villain
 player-perspective:
   - Side view
-platform: Xbox 360
 engine: Unreal Engine 3
 developer:
   - "[[NetherRealm-Studios]]"
@@ -151,6 +149,4 @@ Injustice: Gods Among Us is set in an alternate reality. The Joker has hoaxed Su
 
 Development
 
-# Review
-
-## Notes
+# Mechanics

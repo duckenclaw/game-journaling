@@ -3,7 +3,6 @@ class: game
 title: Astral Ascent
 igdb-id: 180876
 cover: cod20z
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -19,7 +18,6 @@ game-genre-tags:
   - roguelite
 player-perspective:
   - Side view
-platform: PC
 engine: Construct 3
 developer:
   - "[[Hibernian-Workshop]]"
@@ -37,6 +35,4 @@ Choose one of four heroes and explore the Garden, an astral prison guarded by 12
 # Synopsis
 The Zodiacs are 12 experienced guardians dispatched over 4 gorgeous worlds. They’ll bring to the battlefield unique attacks, abilities, and patterns, backstories to uncover, and reasons to be fighting you. Get yourself warned!
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Aliens: Colonial Marines"
 igdb-id: 1021
 cover: co2sj6
-status: finished
 game-genre:
   - Shooter
 game-modes:
@@ -58,7 +57,6 @@ game-genre-tags:
   - alien protagonist
 player-perspective:
   - First person
-platform: PC
 engine: Red Ring
 developer:
   - "[[Gearbox-Software]]"
@@ -85,6 +83,4 @@ From Hicks, the Marines on LV-426 learn that an FTL-capable ship is docked at th
 
 Winter, O'Neal, Reid, Bishop and Hicks find and confront Michael Weyland, but Hicks deduces he is merely an android double left behind as a decoy and summarily executes him. In search of useful intelligence, Bishop connects to the destroyed android's CPU and states that he has "everything", setting the stage for further confrontation between the Colonial Marines and the Weyland-Yutani Corporation.
 
-# Review
-
-## Notes
+# Mechanics

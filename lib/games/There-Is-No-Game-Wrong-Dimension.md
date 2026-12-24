@@ -3,7 +3,6 @@ class: game
 title: "There Is No Game: Wrong Dimension"
 igdb-id: 132907
 cover: co2etp
-status: not started
 game-genre:
   - Point-and-click
   - Puzzle
@@ -22,7 +21,6 @@ game-genre-tags:
   - meta
   - interactive
 player-perspective:
-platform: PC
 engine: Unity
 developer:
   - "[[Draw-Me-A-Pixel]]"
@@ -41,6 +39,4 @@ We sincerely think NOT.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

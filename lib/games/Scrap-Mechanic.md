@@ -3,7 +3,6 @@ class: game
 title: Scrap Mechanic
 igdb-id: 16611
 cover: cocxak
-status: played
 game-genre:
   - Simulator
   - Adventure
@@ -28,7 +27,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Bullet
 developer:
   - "[[Axolot-Games]]"
@@ -47,6 +45,4 @@ Tool up and enter the creative paradise of Scrap Mechanic! Build fantastic machi
 
 ‘Be a robot mechanic’, they said. ‘Easy money’, they said. We’re pretty sure the job description didn’t mention crash landing on a far away planet, with thousands of crazed worker robots out for blood! You’re stranded on a faraway agriculture planet where the Farmbots working the fields have gone haywire. With your tool belt tightly fastened, there’s only one way to survive: using your quick thinking, creativity and a wily knack of turning your surroundings to your advantage!
 
-# Review
-
-## Notes
+# Mechanics

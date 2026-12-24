@@ -3,7 +3,6 @@ class: game
 title: Dragon Age II
 cover: co2mw1
 igdb-id: 78
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -33,7 +32,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: Eclipse Engine (BioWare)
 developer:
   - "[[BioWare-Edmonton]]"
@@ -50,6 +48,4 @@ Dragon Age II is the sequel to Dragon Age: Origins and the second major game in 
 # Synopsis
 Set in the world of Thedas, players assume the role of Hawke, a human mage, rogue or warrior who arrives in the city of Kirkwall as a lowly refugee and becomes its legendary champion over a turbulent decade of political and social conflict.
 
-# Review
-
-## Notes
+# Mechanics

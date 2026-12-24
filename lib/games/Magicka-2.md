@@ -3,7 +3,6 @@ class: game
 title: Magicka 2
 igdb-id: 9807
 cover: co1qrv
-status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -21,7 +20,6 @@ game-genre-tags:
   - gamescom 2014
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Pieces-Interactive]]"
@@ -37,6 +35,4 @@ The world’s most irreverent co-op action adventure returns! To rid the world o
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

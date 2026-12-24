@@ -3,7 +3,6 @@ class: game
 title: "Life is Strange: Double Exposure"
 igdb-id: 305158
 cover: co8bp9
-status: not started
 game-genre:
   - Adventure
 game-modes:
@@ -11,7 +10,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Deck-Nine]]"
@@ -28,6 +26,4 @@ Max Caulfield, photographer-in-residence at the prestigious Caledon University, 
 # Synopsis
 When Max Caulfield finds her friend Safi dead in the snow, she tears open the way to a parallel timeline. Here, Safi is still alive - and still in danger! With her new power to Shift between two timelines – can Max solve and prevent the same murder?
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Mecha Simultactics
 igdb-id: 293671
 cover: co9woe
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -14,7 +13,6 @@ game-modes:
 game-genre-tags:
 game-themes:
 player-perspective:
-platform: PC
 engine: Unity
 developer:
 publisher:
@@ -29,6 +27,4 @@ Mecha Simultactics is a simultaneous-turn-based competitive tactics game with cu
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

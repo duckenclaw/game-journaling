@@ -3,14 +3,12 @@ class: game
 title: Grounded
 igdb-id: 125624
 cover: co5d1l
-status: not started
 game-genre:
   - Simulator
 game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -25,6 +23,4 @@ Join ‘Detachment B’ of US Marine Corps Harrier squadron VMA-311 as they emba
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

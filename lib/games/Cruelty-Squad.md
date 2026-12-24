@@ -3,7 +3,6 @@ class: game
 title: Cruelty Squad
 igdb-id: 142076
 cover: co9hn0
-status: bought
 game-genre:
   - Shooter
   - Simulator
@@ -19,7 +18,6 @@ game-genre-tags:
   - retro graphics
 player-perspective:
   - First person
-platform: PC
 engine: Godot
 developer:
   - "[[Consumer-Softproducts]]"
@@ -34,6 +32,4 @@ Cruelty Squad is a tactical first person shooter set in the hardcore gig economy
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

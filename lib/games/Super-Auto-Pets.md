@@ -3,7 +3,6 @@ class: game
 title: Super Auto Pets
 igdb-id: 146641
 cover: co67qm
-status: finished
 game-genre:
   - Fighting
   - Strategy
@@ -16,7 +15,6 @@ game-genre-tags:
   - auto battler
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Team-Wood-Games]]"
@@ -30,6 +28,4 @@ In Super Auto Pets you build a team from a lovable cast of animals who will figh
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

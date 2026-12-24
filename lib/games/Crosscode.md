@@ -3,7 +3,6 @@ class: game
 title: CrossCode
 igdb-id: 35282
 cover: co28wy
-status: played
 game-genre:
   - Shooter
   - Puzzle
@@ -26,7 +25,6 @@ game-genre-tags:
   - twin stick control
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Impact Engine
 developer:
   - "[[Radical-Fish-Games]]"
@@ -45,6 +43,4 @@ A retro-inspired 2D Action RPG set in the distant future. CrossCode combines 16-
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

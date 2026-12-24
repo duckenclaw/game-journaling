@@ -3,7 +3,6 @@ class: game
 title: The Stanley Parable
 cover: co1rc9
 igdb-id: 3035
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -36,7 +35,6 @@ game-genre-tags:
   - dynamic narrative
 player-perspective:
   - First person
-platform: PC
 engine: Source
 developer:
   - "[[Galactic-Cafe]]"
@@ -52,6 +50,4 @@ The Stanley Parable is a first-person exploration game which ponders questions r
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Ghost of Yotei
 igdb-id: 317627
 cover: co9coo
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -61,7 +60,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PS5
 engine: Proprietary Engine
 developer:
   - "[[Sucker-Punch-Productions]]"
@@ -80,10 +78,4 @@ The area is outside the rule of Japan, and filled with sprawling grasslands, sno
 # Synopsis
 In 1603, Atsu sets out on a journey in the lands surrounding Mount Yōtei, an area filled with sprawling grasslands, snowy tundras, and unexpected dangers.
 
-# Review
-
-## Notes
-- All progression is tied to exploration and different kinds of places in the world. Even to receive skill points you need to find altars
-- White flower strips cover the open world terrain giving a boost to the speed of your horses. It makes the traversal of the open world more varied, and gives level designers a way to guide the player towards interesting places without holding them by hand
-- Personally, I don't like that the weapons Atsu has are only effective against one specific kind of weapon the opponent has. The Kusarigama is only used against shield, and it breaks them forcing you to finish the foe with a katana. Meanwhile the Odachi is effective against all weapons if it's fully upgraded, which means that the player has no real incentive to use any other weapon. I think that the weaknesses of the opponents should all change, or maybe even depend on the moves the player makes (e.g. kusarigama heavy attack, forces the opponent to be more suceptible to odachi attack, while odachi light attacks make the opponent suceptible to yumi attacks).
-- Outfits as equipment managers is super cool, as it allows the player for more roleplay. For example in calm moments the player is incentivised to wear the  explorer's garbs to increase chance of finding new items, and the player can also equip amulets specifically for this outfit to better prepare for exploration parts of the game.
+# Mechanics

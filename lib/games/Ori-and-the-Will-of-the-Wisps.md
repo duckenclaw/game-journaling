@@ -3,7 +3,6 @@ class: game
 title: Ori and the Will of the Wisps
 igdb-id: 37001
 cover: cocjl7
-status: bought
 game-genre:
   - Platform
   - Adventure
@@ -14,7 +13,6 @@ game-genre-tags:
   - xbox one x enhanced
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Moon-Studios]]"
@@ -31,6 +29,4 @@ The little spirit Ori is no stranger to peril, but when a fateful flight puts th
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

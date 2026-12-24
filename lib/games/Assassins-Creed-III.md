@@ -3,7 +3,6 @@ class: game
 title: Assassin's Creed III
 igdb-id: 1266
 cover: co1xii
-status: finished
 game-genre:
   - Adventure
 game-modes:
@@ -44,7 +43,6 @@ game-genre-tags:
   - online multiplayer achievements
 player-perspective:
   - Third person
-platform: PC
 engine: AnvilNext
 developer:
   - "[[Ubisoft-Montreal]]"
@@ -63,6 +61,4 @@ Welcome to an entirely new chapter in the Assassin’s Creed saga.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Wasteland 3
 igdb-id: 24863
 cover: co2620
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -24,7 +23,6 @@ game-genre-tags:
   - crowdfunding
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: Unity
 developer:
   - "[[inXile-Entertainment]]"
@@ -45,6 +43,4 @@ Every inch of your body hurts, but you are alive. Your squadmates are not. They 
 
 A light flickers in the howling dark, over a distant hill. Wincing, you set off towards it.
 
-# Review
-
-## Notes
+# Mechanics

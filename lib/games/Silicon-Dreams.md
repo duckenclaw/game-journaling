@@ -3,7 +3,6 @@ class: game
 title: Silicon Dreams
 igdb-id: 132497
 cover: co2i8c
-status: not started
 game-genre:
   - Point-and-click
   - Simulator
@@ -19,7 +18,6 @@ game-genre-tags:
   - choices matter
   - political
 player-perspective:
-platform: VR
 engine: Unity
 developer:
   - "[[Clockwork-Bird]]"
@@ -43,6 +41,4 @@ It’s your job to interview those malfunctioning androids and decide what to do
 
 But you’re at risk too: your employer does not tolerate mistakes. Will you sell out these free-thinking androids, or feed your bosses false information to try and save them?
 
-# Review
-
-## Notes
+# Mechanics

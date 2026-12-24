@@ -3,14 +3,12 @@ class: game
 title: The Break-In
 igdb-id: 199298
 cover: co5myu
-status: not started
 game-genre:
   - Music
 game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -24,6 +22,4 @@ Additional playable track 'BREAK IN TO BREAK OUT (OP ver.)'. This item is compat
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Buckshot Roulette
 igdb-id: 281275
 cover: co85h5
-status: finished
 game-genre:
   - Simulator
   - Strategy
@@ -15,7 +14,6 @@ game-genre-tags:
   - russian roulette
 player-perspective:
   - First person
-platform: PC
 engine: Godot Engine
 developer:
   - "[[Mike-Klubnika]]"
@@ -33,6 +31,4 @@ The game takes place at the top of an underground nightclub, where the metal rai
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

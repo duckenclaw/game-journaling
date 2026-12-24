@@ -3,7 +3,6 @@ class: game
 title: Vanquish
 igdb-id: 220716
 cover: coaq3u
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
 publisher:
@@ -25,6 +23,4 @@ This is Vanquish! A top-down pixel art shooter where you play as either an Orc W
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

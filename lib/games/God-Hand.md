@@ -3,7 +3,6 @@ class: game
 title: God Hand
 igdb-id: 114865
 cover: co2kru
-status: not started
 game-genre:
   - Simulator
 game-modes:
@@ -11,7 +10,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Virtual Reality
-platform: PC
 engine: 
 developer:
   - "[[3D-Factory]]"
@@ -26,6 +24,4 @@ You are the guardian of the town. To protect the village from endless monsters, 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

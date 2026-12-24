@@ -3,7 +3,6 @@ class: game
 title: The Occupation
 igdb-id: 27931
 cover: co1k59
-status: bought
 game-genre:
   - Puzzle
   - Adventure
@@ -17,7 +16,6 @@ game-genre-tags:
   - terrorism
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[White-Paper-Games]]"
@@ -43,6 +41,4 @@ Is the cost of an extreme action outweighed by the cause of the greater good?
 
 You are the reporter. You decide the narrative.
 
-# Review
-
-## Notes
+# Mechanics

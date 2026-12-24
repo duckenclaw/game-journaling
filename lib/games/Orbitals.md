@@ -3,7 +3,6 @@ class: game
 title: Orbitals
 igdb-id: 381237
 cover: coc9r6
-status: not started
 game-genre:
   - Platform
   - Puzzle
@@ -20,7 +19,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Shapefarm]]"
@@ -42,6 +40,4 @@ Built from the ground up for asymmetric 2-player co-op, either in local split-sc
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Signalis
 igdb-id: 103244
 cover: co62ig
-status: bought
 game-genre:
   - Adventure
   - Indie
@@ -24,7 +23,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Bird view / Isometric
-platform: PS5
 engine: Unity
 developer:
   - "[[rose-engine]]"
@@ -42,6 +40,4 @@ Signalis is a classic survival horror experience with a unique aesthetic, full o
 # Synopsis
 After her ship crash-landed on a remote, snow-covered planet, the Replika Elster is looking for her missing crew member. In her search she wanders through the ruins of a seemingly abandoned underground labor camp, surreal visions of cosmic horror, and flashbacks to a past that isn't hers. As the lines between reality and dream blur, Elster has to venture into the depths below the planet's surface to learn what has happened to her and why - but mysterious encoded radio signals and a Replika with dark intentions are not the only obstacles she has to overcome along the way.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Mass Effect: Andromeda"
 igdb-id: 7349
 cover: co39vk
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -35,7 +34,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - Third person
-platform: PS5
 engine: Frostbite 3
 developer:
   - "[[BioWare-Montréal]]"
@@ -70,6 +68,4 @@ Explore a new galaxy. Chart your own course in a dangerous new region. Unravel t
 # Synopsis
 Mass Effect: Andromeda starts around 2185, as the Andromeda Initiative embarked on an ambitious goal to settle the Andromeda galaxy by traveling in large vessels known as arks. A coalition of Milky Way races — which includes humans, asari, turians, salarians and the krogan — participates in this 600-year expedition and placed in cryostasis to ensure that they do not age during the trip. Prior to the journey, the Initiative had identified 'golden worlds' in Andromeda's Heleus cluster, locations that are deemed highly viable for habitation. Each ark consists of a team that are led by a Pathfinder who is tasked to explore and ensure these worlds or any other potential locations are hospitable before settlement can begin.
 
-# Review
-
-## Notes
+# Mechanics

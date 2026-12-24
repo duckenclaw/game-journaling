@@ -3,7 +3,6 @@ class: game
 title: Indika
 igdb-id: 166824
 cover: co85mc
-status: not started
 game-genre:
   - Puzzle
   - Adventure
@@ -15,7 +14,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Odd-Meter]]"
@@ -32,6 +30,4 @@ Play a third-person, story-driven game set in alternative Russia of the late XIX
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

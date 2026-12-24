@@ -3,7 +3,6 @@ class: game
 title: Pyre
 igdb-id: 18822
 cover: co9ttv
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -38,7 +37,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Supergiant-Games]]"
@@ -54,6 +52,4 @@ A party-based RPG/visual novel/sports game hybrid wherein the player, dubbed the
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

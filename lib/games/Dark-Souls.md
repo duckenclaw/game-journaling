@@ -3,7 +3,6 @@ class: game
 title: Dark Souls
 igdb-id: 2155
 cover: co1x78
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -93,7 +92,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[FromSoftware]]"
@@ -130,6 +128,4 @@ As the Undead, the player collects the Lord Souls, defeats these Lords, and reac
 
 The narrative is deliberately ambiguous and cryptic, conveyed mostly through environmental storytelling, item descriptions, and subtle NPC dialogue. Themes of despair, perseverance, and the cyclical nature of history permeate the journey, creating a haunting and immersive experience that rewards careful observation and exploration.
 
-# Review
-
-## Notes
+# Mechanics

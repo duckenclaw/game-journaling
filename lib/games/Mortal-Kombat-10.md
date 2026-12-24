@@ -3,7 +3,6 @@ class: game
 title: Mortal Kombat X
 igdb-id: 7292
 cover: co1y08
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -14,7 +13,6 @@ game-genre-tags:
   - cancelled xbox 360 games
 player-perspective:
   - Side view
-platform: PS5
 engine: 
 developer:
   - "[[NetherRealm-Studios]]"
@@ -30,6 +28,4 @@ A cancelled port of Mortal Kombat X for PlayStation 3 and Xbox 360.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

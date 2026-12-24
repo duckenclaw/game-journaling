@@ -3,7 +3,6 @@ class: game
 title: Skate Story
 igdb-id: 129964
 cover: co4xg0
-status: finished
 game-genre:
   - Simulator
   - Sport
@@ -19,7 +18,6 @@ game-genre-tags:
   - nextfest october 2025
 player-perspective:
   - Third person
-platform: PS5
 engine: Unity 6
 developer:
   - "[[Sam-Eng]]"
@@ -42,6 +40,4 @@ Skate fast to destroy vicious demons, help a forgetful frog, and save other tort
 
 All you need is your skateboard.
 
-# Review
-
-## Notes
+# Mechanics

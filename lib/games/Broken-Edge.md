@@ -3,7 +3,6 @@ class: game
 title: Broken Edge
 igdb-id: 204335
 cover: co4unj
-status: not started
 game-genre:
   - Fighting
 game-modes:
@@ -19,7 +18,6 @@ game-genre-tags:
   - previously on - horizon catalog
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: 
 developer:
   - "[[TREBUCHET]]"
@@ -36,6 +34,4 @@ All characters are equipped with unique weapons, coupled with their own distinct
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

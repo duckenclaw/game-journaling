@@ -3,7 +3,6 @@ class: game
 title: Mina the Hollower
 igdb-id: 189781
 cover: co4g15
-status: not started
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -24,7 +23,6 @@ game-themes:
   - Horror
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Yacht-Club-Games]]"
@@ -47,6 +45,4 @@ You play as Mina, a whip-wielding Hollower and visionary inventor. She receives 
 
 You will use a myriad of weapons and oddball trinkets to vanquish the monsters thwarting Mina’s objective. Along the way, you’ll unearth the deep, dark secrets concealed beneath the island's newfound prosperity.
 
-# Review
-
-## Notes
+# Mechanics

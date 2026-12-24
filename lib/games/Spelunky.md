@@ -3,7 +3,6 @@ class: game
 title: Spelunky
 igdb-id: 3029
 cover: co47m4
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -19,7 +18,6 @@ game-genre-tags:
   - previously on - xbox gamepass
 player-perspective:
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[BlitWorks]]"
@@ -37,6 +35,4 @@ Spelunky (also known as Spelunky HD) is a remake of Spelunky (now known as Spelu
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

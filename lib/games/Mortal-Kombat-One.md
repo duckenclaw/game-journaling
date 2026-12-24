@@ -1,6 +1,6 @@
 ---
 class: game
-status: not started
+title: Mortal Kombat One
 game-genre:
   - Fighting
 game-modes:
@@ -9,7 +9,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Side view
-platform: PS5
 engine: 
 developer:
   - "[[Netherware-Entertainment]]"
@@ -24,6 +23,4 @@ This pack grants a one-time purchase of 850 Dragon Krystals plus an exclusive Sc
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

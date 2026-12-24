@@ -3,7 +3,6 @@ class: game
 title: "Kingdoms of Amalur: Reckoning"
 igdb-id: 1059
 cover: co25rk
-status: playing
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -17,7 +16,6 @@ game-genre-tags:
   - canonical death
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[38-Studios]]"
@@ -35,6 +33,4 @@ Kingdoms of Amalur: Reckoning is an epic, open-world role-playing game set in Am
 # Synopsis
 Forge your own destiny. You have been reborn, your future is unwritten. Now the fate of Amalur lies in your hands.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Unsighted
 igdb-id: 111815
 cover: co3bt4
-status: bought
 game-genre:
   - Shooter
   - Platform
@@ -25,7 +24,6 @@ game-genre-tags:
   - you can pet the dog
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Studio-Pixel-Punk]]"
@@ -48,6 +46,4 @@ After a long war with the humans, the few androids that remain in Arcadia are ru
 
 It's up to you, Alma, to find a way to recover your memories and save your friends from becoming UNSIGHTED. Explore the vast ruins of Arcadia, using every tool you can find. Time is ticking. They need you, Alma.
 
-# Review
-
-## Notes
+# Mechanics

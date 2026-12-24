@@ -3,7 +3,6 @@ class: game
 title: Underdogs
 igdb-id: 251563
 cover: co7v2y
-status: not started
 game-genre:
   - Fighting
   - Indie
@@ -13,7 +12,6 @@ game-genre-tags:
   - vr only
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: Unity
 developer:
   - "[[One-Hamsa]]"
@@ -33,6 +31,4 @@ Gear up with 100+ items including power tools like chainsaws and wrecking balls,
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

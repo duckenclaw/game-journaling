@@ -3,7 +3,6 @@ class: game
 title: "Dream Daddy: Dadrector's Cut"
 cover: co3ga0
 igdb-id: 111064
-status: not started
 game-genre:
   - Simulator
   - Indie
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Text
-platform: Mobile
 engine: 
 developer:
   - "[[Game-Grumps]]"
@@ -28,6 +26,4 @@ Welcome back to Maple Bay! Dream Daddy: Dadrector's cut features cut content, ne
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

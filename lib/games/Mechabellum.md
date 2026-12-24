@@ -3,7 +3,6 @@ class: game
 title: Mechabellum
 igdb-id: 240897
 cover: cob65p
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -39,7 +38,6 @@ game-genre-tags:
   - mechs
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Game-River]]"
@@ -55,6 +53,4 @@ Command massive armies in this epic mech auto-battler. Draft your troops, custom
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

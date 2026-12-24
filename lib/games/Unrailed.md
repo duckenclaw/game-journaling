@@ -3,7 +3,6 @@ class: game
 title: Unrailed!
 igdb-id: 115201
 cover: co2jx0
-status: not started
 game-genre:
   - Indie
   - Arcade
@@ -15,7 +14,6 @@ game-genre-tags:
   - low-poly
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: MonoGame
 developer:
   - "[[Indoor-Astronaut]]"
@@ -31,6 +29,4 @@ Unrailed! is all about getting an unstoppable train safely to the station throug
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

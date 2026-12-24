@@ -3,7 +3,6 @@ class: game
 title: "Uncharted 4: A Thief's End"
 igdb-id: 7331
 cover: co1r7h
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -65,7 +64,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -81,6 +79,4 @@ Several years after his last adventure, retired fortune hunter, Nathan Drake, is
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

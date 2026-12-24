@@ -3,7 +3,6 @@ class: game
 title: Consortium VR
 igdb-id: 235940
 cover: co646c
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -11,7 +10,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: VR
 engine: 
 developer:
   - "[[Interdimensional-Games-Inc]]"
@@ -26,6 +24,4 @@ Become Consortium Bishop Six, a global peacekeeper in the year 2042. Introducing
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

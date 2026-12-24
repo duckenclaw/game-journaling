@@ -3,7 +3,6 @@ class: game
 title: "No More Heroes 2: Desperate Struggle"
 igdb-id: 2273
 cover: cobp4c
-status: played
 game-genre:
   - Visual Novel
 game-modes:
@@ -15,7 +14,6 @@ game-genre-tags:
 player-perspective:
   - Side view
   - Text
-platform: Nintendo Switch
 engine: 
 developer:
   - "[[Pixelberry-Studios]]"
@@ -29,6 +27,4 @@ Hero, Vol. 2 was to be the second book of the Hero series. It succeeds its first
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

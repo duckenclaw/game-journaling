@@ -3,7 +3,6 @@ class: game
 title: Caves of Qud
 igdb-id: 24054
 cover: co7eda
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -21,7 +20,6 @@ game-genre-tags:
   - destructible environment
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Freehold-Games]]"
@@ -44,6 +42,4 @@ Follow the plot to Barathrum the Old, a sentient cave bear who leads a sect of t
 
 There’s a story in every nook, from legendary items with fabled pasts to in-game history books written by plant historians. A novel’s worth of handwritten lore is knit into a procedurally-generated history that’s unique each game.
 
-# Review
-
-## Notes
+# Mechanics

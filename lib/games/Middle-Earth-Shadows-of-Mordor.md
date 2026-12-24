@@ -3,7 +3,6 @@ class: game
 title: "Middle-earth: Shadow of Mordor"
 cover: co20pd
 igdb-id: 3025
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -101,7 +100,6 @@ game-genre-tags:
   - cloud gaming
 player-perspective:
   - Third person
-platform: PC
 engine: LithTech 6
 developer:
   - "[[Monolith-Productions]]"
@@ -126,6 +124,4 @@ A unique feature of Middle-earth: Shadow of Mordor is the Nemesis system. Every 
 # Synopsis
 You are Talion, a Ranger of the Black Gate, keeping watch over Mordor which has remained undisturbed for ages. In the blink of an eye, everything is taken from you – your friends, your family, and even your own life. Resurrected by a mysterious vengeful spirit, you must now embark on a relentless vendetta against those who have wronged you.
 
-# Review
-
-## Notes
+# Mechanics
