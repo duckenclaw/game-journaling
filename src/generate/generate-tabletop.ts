@@ -1,21 +1,21 @@
 import "dotenv/config";
-import fs from "node:fs";
+import { globSync } from "glob";
 import { readFrontmatter } from "../content/frontmatter.js";
 import { fetchBggThings, type BggThing } from "../bgg/client.js";
 import { syncIfConfigured } from "../sync/run.js";
-import { parseCsvFile } from "../sync/csv-parser.js";
-import { ensureInCsv, findBggCandidates, writeTabletopFiles } from "./game-files.js";
+import { slugFromPath, toSlug } from "../sync/wiki-link.js";
+import { findBggCandidates, writeTabletopFiles } from "./game-files.js";
 import { selectFromList } from "./select-prompt.js";
 
 // Board games and tabletop RPGs aren't on IGDB, so their files come from BoardGameGeek.
 //
-//   npm run generate:tabletop                     every Tabletop row in games.csv without a bgg-id
+//   npm run generate:tabletop                     every game file with an empty bgg-id
 //   npm run generate:tabletop -- --auto           only clear matches; ambiguous ones are listed
-//   npm run generate:tabletop -- "Munchkin"       one game (added to the CSV if missing)
+//   npm run generate:tabletop -- "Munchkin"       one game
 //   npm run generate:tabletop -- "Munchkin" --bgg-id 1927   skip the search
-//   npm run generate:tabletop -- --refresh        also redo games that already have a bgg-id
+//   npm run generate:tabletop -- --refresh        redo games that already have a bgg-id too
 //
-// Needs BGG_TOKEN (see src/bgg/client.ts). Review and Notes in existing files are kept.
+// Needs BGG_TOKEN (see src/bgg/client.ts). Written sections of existing files are kept.
 
 const MAX_CANDIDATES = 20;
 
@@ -44,12 +44,18 @@ if (bggId != null && !name) {
   process.exit(1);
 }
 
-if (name) ensureInCsv(name, "Tabletop");
-
-const csv = parseCsvFile("lib/games.csv");
-const rows = name
-  ? csv.filter((g) => g.row.name.toLowerCase() === name.toLowerCase())
-  : csv.filter((g) => g.row.platform === "Tabletop" && (refresh || !hasBggId(g.slug)));
+const files = globSync("lib/games/*.md")
+  .sort()
+  .map((file) => ({ slug: slugFromPath(file), fm: readFrontmatter(file).data }));
+const rows: { slug: string; name: string; knownId?: number }[] = name
+  ? [{ slug: toSlug(name), name }]
+  : files
+      .filter(({ fm }) => "bgg-id" in fm && (refresh || !fm["bgg-id"]))
+      .map(({ slug, fm }) => ({
+        slug,
+        name: String(fm.title ?? slug.replace(/-/g, " ")),
+        knownId: Number(fm["bgg-id"]) || undefined,
+      }));
 
 console.log(`=== BGG: ${rows.length} tabletop game${rows.length === 1 ? "" : "s"} ${auto ? "(auto)" : ""}===\n`);
 
@@ -57,40 +63,41 @@ const written: string[] = [];
 const skipped: string[] = [];
 const notFound: string[] = [];
 
-for (const { slug, row } of rows) {
+for (const { slug, name: title, knownId } of rows) {
   let thing: BggThing | null = null;
+  const id = bggId ?? knownId;
 
-  if (bggId != null) {
-    [thing] = await fetchBggThings([bggId]);
+  if (id != null) {
+    [thing] = await fetchBggThings([id]);
     if (!thing) {
-      console.error(`  No BGG thing with id ${bggId}.`);
+      console.error(`  No BGG thing with id ${id}.`);
       process.exit(1);
     }
   } else {
-    const { ranked, confident } = await findBggCandidates(row.name, MAX_CANDIDATES);
+    const { ranked, confident } = await findBggCandidates(title, MAX_CANDIDATES);
 
     if (confident) thing = confident;
     else if (!ranked.length) {
-      notFound.push(row.name);
+      notFound.push(title);
       continue;
     } else if (auto) {
-      skipped.push(`${row.name} (best guess: ${ranked[0].name}, ${ranked[0].type})`);
+      skipped.push(`${title} (best guess: ${ranked[0].name}, ${ranked[0].type})`);
       continue;
     } else {
-      console.log(`\n  ${row.name}`);
+      console.log(`\n  ${title}`);
       thing = await selectFromList(ranked.slice(0, 15), formatThing, {
         message: "  ↑/↓ choose, Enter confirm, Esc skip:",
       });
       if (!thing) {
-        skipped.push(`${row.name} (skipped by you)`);
+        skipped.push(`${title} (skipped by you)`);
         continue;
       }
     }
   }
 
-  writeTabletopFiles(slug, thing, { status: row.status, platform: row.platform ?? "Tabletop" });
+  writeTabletopFiles(slug, thing);
   written.push(slug);
-  console.log(`  ✓ ${row.name} → ${thing.name} (${thing.type} #${thing.id})${thing.image ? "" : " [no image]"}`);
+  console.log(`  ✓ ${title} → ${thing.name} (${thing.type} #${thing.id})${thing.image ? "" : " [no image]"}`);
 }
 
 console.log(`\n=== Done: ${written.length} written ===`);
@@ -109,11 +116,6 @@ if (written.length) {
 }
 
 // ──────────────────────────────────────────────
-
-function hasBggId(slug: string): boolean {
-  const file = `lib/games/${slug}.md`;
-  return fs.existsSync(file) && !!readFrontmatter(file).data["bgg-id"];
-}
 
 function formatThing(t: BggThing): string {
   const kind = t.type === "rpgitem" ? "RPG book" : "Board game";

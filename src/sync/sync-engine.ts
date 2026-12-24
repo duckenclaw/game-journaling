@@ -6,7 +6,6 @@ import type { Database } from "../db/index.js";
 import * as schema from "../db/schema.js";
 import { contentRoot } from "../content/io.js";
 import { parseMarkdownFile, splitAtDepth } from "./parser.js";
-import { parseCsvFile } from "./csv-parser.js";
 import { parseWikiLink, slugFromPath, toSlug } from "./wiki-link.js";
 import {
   gameFrontmatterSchema,
@@ -16,20 +15,20 @@ import {
   entityFrontmatterSchema,
 } from "./validators.js";
 
-// Markdown in lib/ is the source of truth for now: every sync makes the database match it,
+// Markdown in lib/ is the source of truth for pages: every sync makes the database match it,
 // writing only rows whose content changed so updated_at stays meaningful.
 //
 // People's data hangs off these rows, so sync is careful about removing them:
 // - a renamed page keeps its row (`former-names`, or the same IGDB/BGG id);
 // - a file that can't be read keeps its last good version;
-// - a game on anyone's list is never deleted, and sync never changes a list;
+// - a game on anyone's list is never deleted, and sync never touches a list (src/library/entries.ts);
 // - a sync that would remove many pages at once is refused.
 
 // ──────────────────────────────────────────────
 // Types
 // ──────────────────────────────────────────────
 
-type EntityType = "game" | "studio" | "publisher" | "designer" | "mechanic" | "entity" | "library" | "usage";
+type EntityType = "game" | "studio" | "publisher" | "designer" | "mechanic" | "entity" | "usage";
 
 export interface EntityCounts {
   created: number;
@@ -77,12 +76,6 @@ interface GameRecord {
   directorSlug: string | null;
   developerSlugs: string[];
   publisherSlugs: string[];
-  entry: {
-    status: schema.GameStatus | null;
-    platform: string | null;
-    reviewMd: string | null;
-    notesMd: string | null;
-  };
 }
 
 interface MechanicRecord {
@@ -146,7 +139,7 @@ export async function syncAll(
 ): Promise<SyncReport> {
   const report: SyncReport = {
     counts: Object.fromEntries(
-      ["game", "studio", "publisher", "designer", "mechanic", "entity", "library", "usage"].map((t) => [
+      ["game", "studio", "publisher", "designer", "mechanic", "entity", "usage"].map((t) => [
         t,
         { created: 0, updated: 0, unchanged: 0, deleted: 0 },
       ]),
@@ -159,7 +152,6 @@ export async function syncAll(
   await db.transaction(async (tx) => {
     const knownGames = await tx
       .select({
-        id: schema.games.id,
         slug: schema.games.slug,
         igdbId: schema.games.igdbId,
         bggId: schema.games.bggId,
@@ -206,21 +198,6 @@ export async function syncAll(
       report,
       { broken, heldIds: heldGames, beforeDelete: (doomed) => releaseGames(tx, doomed, content.games, report) },
     );
-
-    // ── Library ──
-    // Lists belong to the site (src/library/entries.ts). A file's status, platform, review and
-    // notes only fill in the owner's entry the first time a game appears; after that they're ignored.
-
-    const knownIds = new Set(knownGames.map((g) => g.id));
-    const added = content.games.filter((g) => !knownIds.has(gameIds.get(g.row.slug)!));
-    for (let i = 0; i < added.length; i += 200) {
-      const seeded = await tx
-        .insert(schema.libraryEntries)
-        .values(added.slice(i, i + 200).map((g) => ({ userId: owner.id, gameId: gameIds.get(g.row.slug)!, ...g.entry })))
-        .onConflictDoNothing()
-        .returning({ gameId: schema.libraryEntries.gameId });
-      report.counts.library.created += seeded.length;
-    }
 
     // ── Derived junctions: rebuilt from scratch, they carry no content of their own ──
 
@@ -302,7 +279,7 @@ export async function syncAll(
       for (const usage of m.usages) {
         const gameId = gameIds.get(usage.gameSlug);
         if (gameId == null) {
-          report.warnings.push(`Mechanic ${m.row.slug}: game [[${usage.gameSlug}]] has no file or CSV row`);
+          report.warnings.push(`Mechanic ${m.row.slug}: game [[${usage.gameSlug}]] has no file`);
           continue;
         }
         const key = usageKey(gameId, mechanicId);
@@ -343,7 +320,7 @@ export async function syncAll(
 
     const entityRows = content.entities.filter((e) => {
       if (gameIds.has(e.gameSlug)) return true;
-      report.warnings.push(`Entity ${e.row.slug}: game [[${e.gameSlug}]] has no file or CSV row; not updated`);
+      report.warnings.push(`Entity ${e.row.slug}: game [[${e.gameSlug}]] has no file; not updated`);
       broken.add(e.row.sourceFile);
       return false;
     });
@@ -403,7 +380,6 @@ export async function syncAll(
 // ──────────────────────────────────────────────
 
 interface KnownGame {
-  id: number;
   slug: string;
   igdbId: number | null;
   bggId: number | null;
@@ -423,17 +399,6 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
   // Paths stay relative to the content root, so source_file reads "lib/games/Neva.md" everywhere.
   const files = (pattern: string) => globSync(pattern, { cwd: root }).sort();
   const parse = (rel: string) => parseMarkdownFile(path.join(root, rel));
-
-  const csvTitles = new Map<string, string>();
-  const csvGames: ReturnType<typeof parseCsvFile> = [];
-  try {
-    for (const g of parseCsvFile(path.join(root, "lib/games.csv"))) {
-      csvGames.push(g);
-      csvTitles.set(g.slug, g.row.name);
-    }
-  } catch (err) {
-    report.errors.push(`CSV parse error: ${err}`);
-  }
 
   const referencedDesigners = new Set<string>();
   const referencedStudios = new Set<string>();
@@ -463,7 +428,7 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
       games.set(slug, {
         row: {
           slug,
-          title: fm.title ?? csvTitles.get(toSlug(slug)) ?? slug.replace(/-/g, " "),
+          title: fm.title ?? slug.replace(/-/g, " "),
           igdbId: fm["igdb-id"] ?? null,
           coverImageId: fm.cover ?? null,
           bggId: fm["bgg-id"] ?? null,
@@ -486,12 +451,6 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
         directorSlug: fm.director ?? null,
         developerSlugs: fm.developer ?? [],
         publisherSlugs: fm.publisher ?? [],
-        entry: {
-          status: fm.status ?? null,
-          platform: fm.platform ?? null,
-          reviewMd: parsed.sections.review ?? null,
-          notesMd: parsed.sections.notes ?? null,
-        },
       });
     } catch (err) {
       skip("Game", filePath, err);
@@ -521,41 +480,6 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
     report.warnings.push(`Game ${game.row.slug}: was called ${missing.join(", ")}; add it under former-names in the file`);
   }
   const formerGames = claimFormerNames("Game", [...games.values()].map((g) => g.row), (n) => games.has(n) || brokenGames.has(n), report);
-
-  // CSV rows without a markdown file still belong in the list. Older files keep punctuation
-  // the CSV slug drops ("Another-Crab's-Treasure"), so compare normalized slugs.
-  const fileSlugs = new Set([...games.keys(), ...brokenGames, ...formerGames.keys()].map(toSlug));
-  for (const { slug, row } of csvGames) {
-    if (fileSlugs.has(slug)) continue;
-    games.set(slug, {
-      row: {
-        slug,
-        title: row.name,
-        igdbId: null,
-        coverImageId: null,
-        bggId: null,
-        imageUrl: null,
-        engine: null,
-        release: null,
-        releasePrecision: null,
-        releaseHuman: null,
-        approximateHours: null,
-        genres: [],
-        modes: [],
-        tags: [],
-        perspectives: [],
-        designers: [],
-        gameplayMd: null,
-        synopsisMd: null,
-        formerNames: [],
-        sourceFile: "lib/games.csv",
-      },
-      directorSlug: null,
-      developerSlugs: [],
-      publisherSlugs: [],
-      entry: { status: row.status, platform: row.platform, reviewMd: null, notesMd: row.notes },
-    });
-  }
 
   // Two files claiming one IGDB/BGG game would break the unique indexes; keep the first.
   for (const key of ["igdbId", "bggId"] as const) {
@@ -672,7 +596,7 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
   const brokenMechanics = new Set<string>();
 
   for (const filePath of files("lib/mechanics/*.md")) {
-    // Obsidian names new files after the link text ("Perfect Dodge.md"), so normalize.
+    // Files may be named after the link text ("Perfect Dodge.md"), so normalize.
     const slug = toSlug(slugFromPath(filePath));
     try {
       const parsed = parse(filePath);

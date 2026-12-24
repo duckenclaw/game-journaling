@@ -15,7 +15,7 @@ import {
 import { readLedger, writeLedger, type Ledger } from "./ledger.js";
 
 const DEFAULT_CALENDAR = "Game Releases";
-const VAULT_NAME = path.basename(path.resolve("."));
+const SITE = "https://wiki.duckenclaw.eu";
 
 export interface CalendarOptions {
   /** Print what would happen without touching Calendar.app. */
@@ -59,16 +59,12 @@ function buildSummary(fm: GameFrontmatter, slug: string): string {
 
 function buildDescription(fm: GameFrontmatter, slug: string): string {
   const lines: string[] = [];
-  if (fm.platform) lines.push(`Platform: ${fm.platform}`);
   if (fm.developer.length) lines.push(`Developer: ${fm.developer.join(", ").replace(/-/g, " ")}`);
   if (fm.publisher.length) lines.push(`Publisher: ${fm.publisher.join(", ").replace(/-/g, " ")}`);
-  if (fm.status) lines.push(`Status: ${fm.status}`);
   const human = fm["release-human"];
   if (human) lines.push(`Announced for: ${human}`);
   lines.push("");
-  lines.push(
-    `obsidian://open?vault=${encodeURIComponent(VAULT_NAME)}&file=${encodeURIComponent(`lib/games/${slug}`)}`,
-  );
+  lines.push(`${SITE}/games/${encodeURIComponent(slug)}`);
   return lines.join("\n");
 }
 

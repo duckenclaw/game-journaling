@@ -1,5 +1,4 @@
 import "dotenv/config";
-import { generateAll } from "./generate-all.js";
 import { generateSingle } from "./generate-single.js";
 
 // Detect "single" subcommand from argv.
@@ -27,5 +26,6 @@ if (singleIdx !== -1) {
 
   await generateSingle(rest.join(" "), igdbId);
 } else {
-  await generateAll();
+  console.error('Usage: npm run generate:single "Game Name" [-- --igdb-id 123]');
+  process.exit(1);
 }

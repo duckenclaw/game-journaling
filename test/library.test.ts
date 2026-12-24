@@ -21,8 +21,7 @@ const write = (rel: string, content: string) => {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, content);
 };
-const neva = (status: string, body = "# Review\nLovely.\n\n## Notes\n- a note") =>
-  `---\nclass: game\ntitle: Neva\nigdb-id: 1\n${status}platform: PS5\n---\n${body}\n`;
+const neva = (extra = "") => `---\nclass: game\ntitle: Neva\nigdb-id: 1\n${extra}---\n# Synopsis\nA story.\n`;
 const sync = () => syncAll(db, "sen", root);
 const entry = async (slug = "Neva") => (await getEntry(db, me, slug))!;
 
@@ -31,26 +30,21 @@ beforeEach(async () => {
   const pg = drizzle({ client: new PGlite(), schema });
   await migrate(pg, { migrationsFolder: "drizzle" });
   db = pg as unknown as Database;
-  write("games.csv", "name,status,platform,notes\nMagicka,bought,PC,co-op\n");
-  write("games/Neva.md", neva("status: played\n"));
+  write("games/Neva.md", neva());
+  write("games/Magicka.md", "---\nclass: game\n---\n");
   await sync();
   me = (await db.select().from(schema.users))[0].id;
+  await saveEntry(db, me, (await entry()).game.id, { status: "played", platform: "PS5", reviewMd: "Lovely.", notesMd: "- a note" }, "");
+  await saveEntry(db, me, (await entry("Magicka")).game.id, { status: "bought", platform: "PC", reviewMd: null, notesMd: null }, "");
 });
 
-test("a game's first sync fills in the entry from its file or CSV row", async () => {
-  const { entry: e } = await entry();
-  assert.deepEqual([e!.status, e!.platform, e!.reviewMd, e!.notesMd], ["played", "PS5", "Lovely.", "- a note"]);
-  assert.equal((await entry("Magicka")).entry!.status, "bought");
-});
-
-test("later syncs never touch the list, even when the fields leave the files", async () => {
+test("sync never touches the list, whatever the files say", async () => {
   const before = await db.select().from(schema.libraryEntries);
-  write("games/Neva.md", neva("status: finished\n", "# Review\nChanged."));
-  await sync();
+  write("games/Neva.md", neva("status: finished\nplatform: PC\n") + "\n# Review\nNot mine.\n");
+  write("games/Hades.md", "---\nclass: game\nstatus: finished\n---\n# Review\nNot mine either.\n");
+  assert.deepEqual((await sync()).errors, []);
   assert.deepEqual(await db.select().from(schema.libraryEntries), before);
-  write("games/Neva.md", "---\nclass: game\ntitle: Neva\nigdb-id: 1\n---\n");
-  await sync();
-  assert.deepEqual(await db.select().from(schema.libraryEntries), before);
+  assert.equal((await entry("Hades")).entry, null);
 });
 
 test("a game taken off the list stays off", async () => {

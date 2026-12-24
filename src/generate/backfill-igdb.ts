@@ -4,8 +4,7 @@ import { globSync } from "glob";
 import { parseFrontmatter, readFrontmatter } from "../content/frontmatter.js";
 import { fetchGameById, findGameCandidates, normalizeTitle } from "../igdb/client.js";
 import type { IgdbGame } from "../igdb/types.js";
-import { parseCsvFile } from "../sync/csv-parser.js";
-import { slugFromPath, toSlug } from "../sync/wiki-link.js";
+import { slugFromPath } from "../sync/wiki-link.js";
 import { formatChoice } from "./game-files.js";
 import { yamlString } from "./markdown-writer.js";
 import { selectFromList } from "./select-prompt.js";
@@ -15,20 +14,11 @@ import { selectFromList } from "./select-prompt.js";
 //   npm run backfill:igdb            clear matches are accepted, the rest are prompted
 //   npm run backfill:igdb -- --auto  clear matches only; ambiguous games are listed, not touched
 //
-// Tabletop games are skipped; they come from BoardGameGeek (`npm run generate:tabletop`).
+// Tabletop games (files with a `bgg-id` line) are skipped; they come from BoardGameGeek (`npm run generate:tabletop`).
 //
 // Only those three frontmatter lines are written; the rest of each file is left byte-for-byte.
 
 const auto = process.argv.includes("--auto") || !process.stdin.isTTY;
-
-const csvTitles = new Map(parseCsvFile("lib/games.csv").map((g) => [g.slug, g.row.name]));
-
-/** Tabletop games are not on IGDB; `npm run generate:tabletop` handles them through BGG. */
-const tabletop = new Set(
-  parseCsvFile("lib/games.csv")
-    .filter((g) => g.row.platform === "Tabletop")
-    .map((g) => g.slug),
-);
 
 const sameDay = (g: IgdbGame, release: unknown) => {
   const day = release instanceof Date ? release.toISOString().slice(0, 10) : String(release ?? "");
@@ -43,7 +33,7 @@ const notFound: string[] = [];
 const files = globSync("lib/games/*.md").sort();
 const todo = files.filter((f) => {
   const fm = readFrontmatter(f).data;
-  return (!fm["igdb-id"] || !fm.cover) && fm.platform !== "Tabletop" && !fm["bgg-id"] && !tabletop.has(toSlug(slugFromPath(f)));
+  return (!fm["igdb-id"] || !fm.cover) && !("bgg-id" in fm);
 });
 
 console.log(`=== IGDB backfill: ${todo.length} of ${files.length} game files need it ${auto ? "(auto)" : ""}===\n`);
@@ -52,7 +42,7 @@ for (const filePath of todo) {
   const slug = slugFromPath(filePath);
   const raw = fs.readFileSync(filePath, "utf-8");
   const fm = parseFrontmatter(raw).data as Record<string, any>;
-  const title: string = fm.title ?? csvTitles.get(slug) ?? slug.replace(/-/g, " ");
+  const title: string = fm.title ?? slug.replace(/-/g, " ");
 
   let game: IgdbGame | null = null;
 
@@ -129,7 +119,7 @@ if (skipped.length) {
   for (const s of skipped) console.log(`    ${s}`);
 }
 if (regenerate.length) {
-  console.log(`\n  Metadata came from a different game (${regenerate.length}); regenerate (keeps Review and Notes):`);
+  console.log(`\n  Metadata came from a different game (${regenerate.length}); regenerate (keeps written sections):`);
   for (const s of regenerate) console.log(`    ${s}`);
 }
 if (notFound.length) {

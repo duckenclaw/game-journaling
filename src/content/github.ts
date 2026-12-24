@@ -6,7 +6,7 @@ import { pipeline } from "node:stream/promises";
 import * as tar from "tar";
 import { EditConflictError, type StagedFile } from "./io.js";
 
-// GitHub is the vault: Obsidian pushes to it, the server pulls lib/ from it, and the admin
+// The pages live on GitHub: people push to it, the server pulls lib/ from it, and the admin
 // page commits to it. Needs a fine-grained token with Contents read/write on the repo.
 
 export interface GitHubConfig {
@@ -74,7 +74,7 @@ async function assertUnchanged(cfg: GitHubConfig, treeSha: string, files: Staged
 
 /**
  * Commit files to the branch in one commit (Git Data API). If someone pushed in between
- * (Obsidian), the ref update is rejected as non-fast-forward; rebuild on the new head once.
+ * (a push), the ref update is rejected as non-fast-forward; rebuild on the new head once.
  * Every attempt first checks that the files still are what the edit started from, so a save
  * never overwrites someone else's change to the same file.
  */

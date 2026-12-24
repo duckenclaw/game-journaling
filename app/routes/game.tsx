@@ -148,7 +148,14 @@ export default function Game({ loaderData }: Route.ComponentProps) {
         <Html className="lead" html={game.gameplayHtml} />
       ) : (
         <p className="lead">
-          <b>{game.title}</b> is a game in <Link to={library}>{owner}'s library</Link>.
+          <b>{game.title}</b>{" "}
+          {entry ? (
+            <>
+              is a game in <Link to={library}>{owner}'s library</Link>.
+            </>
+          ) : (
+            "has no description yet."
+          )}
         </p>
       )}
 

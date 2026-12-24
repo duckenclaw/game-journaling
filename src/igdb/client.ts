@@ -160,16 +160,6 @@ export async function fetchGameById(id: number): Promise<IgdbGame | null> {
   return results[0] ?? null;
 }
 
-/**
- * Search for a game by name. Returns the match only when it is unambiguous, so bulk
- * generation never writes a file from the wrong game.
- */
-export async function searchGame(
-  name: string,
-): Promise<IgdbGame | null> {
-  return (await findGameCandidates(name)).confident;
-}
-
 // ──────────────────────────────────────────────
 // Batch entity fetchers
 // ──────────────────────────────────────────────

@@ -8,11 +8,6 @@ import { fsIO, type ContentIO } from "../content/io.js";
 // Game markdown
 // ──────────────────────────────────────────────
 
-export interface GameWriteOptions {
-  status: string | null;
-  platform: string | null;
-}
-
 /**
  * Write a game markdown file matching the Atomic-Heart.md format.
  * Uses manual YAML construction to ensure exact formatting with wiki-links.
@@ -20,7 +15,6 @@ export interface GameWriteOptions {
 export function writeGameMarkdown(
   slug: string,
   data: ResolvedGameData,
-  options: GameWriteOptions,
   io: ContentIO = fsIO(),
 ): void {
   const filePath = `lib/games/${slug}.md`;
@@ -33,7 +27,6 @@ export function writeGameMarkdown(
   lines.push(`title: ${yamlString(data.name)}`);
   lines.push(`igdb-id: ${data.igdbId || ""}`);
   lines.push(`cover: ${data.coverImageId ?? ""}`);
-  lines.push(`status: ${options.status ?? "not started"}`);
 
   // Array fields — use YAML list syntax
   lines.push(...yamlArray("game-genre", data.genres));
@@ -41,8 +34,6 @@ export function writeGameMarkdown(
   lines.push(...yamlArray("game-genre-tags", data.keywords));
   lines.push(...yamlArray("game-themes", data.themes));
   lines.push(...yamlArray("player-perspective", data.playerPerspectives));
-
-  lines.push(`platform: ${options.platform ?? ""}`);
 
   lines.push(`engine: ${yamlString(data.engine ?? "")}`);
 
@@ -88,12 +79,11 @@ export function writeGameMarkdown(
 /**
  * Write a tabletop game file from BGG data, in the same shape as video game files so the
  * wiki treats them alike: categories become genres, BGG mechanics become tags, publishers
- * are wiki-links. Review and Notes in an existing file are kept.
+ * are wiki-links. Written sections of an existing file are kept.
  */
 export function writeTabletopMarkdown(
   slug: string,
   thing: BggThing,
-  options: GameWriteOptions,
   io: ContentIO = fsIO(),
 ): void {
   const filePath = `lib/games/${slug}.md`;
@@ -111,12 +101,10 @@ export function writeTabletopMarkdown(
   lines.push(`title: ${yamlString(thing.name)}`);
   lines.push(`bgg-id: ${thing.id}`);
   lines.push(`image: ${thing.image ?? ""}`);
-  lines.push(`status: ${options.status ?? "not started"}`);
   lines.push(...yamlArray("game-genre", thing.categories));
   lines.push(...yamlArray("game-modes", [players, thing.playingTime ? `${thing.playingTime} min` : null].filter((v): v is string => !!v)));
   lines.push(...yamlArray("game-genre-tags", thing.mechanics));
   lines.push(...yamlArray("designers", thing.designers));
-  lines.push(`platform: ${options.platform ?? "Tabletop"}`);
   lines.push(...yamlWikiLinkArray("publisher", thing.publishers.slice(0, 3).map(toSlug)));
   lines.push(`release: ${thing.year ? yamlString(String(thing.year)) : ""}`);
   lines.push(`release-precision: ${thing.year ? "year" : ""}`);
@@ -241,7 +229,7 @@ export function writePublisherMarkdown(
 // ──────────────────────────────────────────────
 
 /**
- * The hand-written part of a game file: "# Mechanics", then "# Review" and "## Notes".
+ * The hand-written part of a game file: "# Mechanics", then anything else people added.
  * Regenerating must never lose writing, so every section of an existing file is kept except the
  * imported "# Gameplay" and "# Synopsis".
  */
@@ -256,7 +244,6 @@ function writtenSections(io: ContentIO, filePath: string): string {
   const mechanics = kept.filter(isMechanics);
   const rest = kept.filter((s) => !isMechanics(s));
   if (!mechanics.length) mechanics.push("# Mechanics");
-  if (!rest.some((s) => /^# Review\s*$/i.test(s.split("\n")[0]))) rest.push("# Review\n\n## Notes");
   return [...mechanics, ...rest].join("\n\n");
 }
 
