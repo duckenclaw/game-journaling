@@ -16,6 +16,8 @@ export default [
   route("admin", "routes/admin/dashboard.tsx"),
   route("admin/login", "routes/admin/login.tsx"),
   route("admin/logout", "routes/admin/logout.ts"),
+  route("admin/list/export", "routes/admin/list-export.ts"),
+  route("admin/list/:slug", "routes/admin/list-entry.tsx"),
   route("admin/games/new", "routes/admin/new-game.tsx"),
   route("admin/mechanics/new", "routes/admin/new-mechanic.tsx"),
   route("admin/entities/new", "routes/admin/new-entity.tsx"),

@@ -10,13 +10,15 @@ import {
   emptyGameData,
   findBggCandidates,
   gameTypeLabel,
-  readCsvEntry,
   resolveIgdbGame,
   upsertCsvRow,
   writeIgdbGameFiles,
   writeTabletopFiles,
 } from "../../../src/generate/game-files.js";
-import { fsIO } from "../../../src/content/io.js";
+import { db } from "../../../src/db/index.js";
+import type { GameStatus } from "../../../src/db/schema.js";
+import { getEntry, setEntryFields } from "../../../src/library/entries.js";
+import { getUser, OWNER } from "../../lib/db.server";
 import { toSlug } from "../../../src/sync/wiki-link.js";
 
 export const links = adminLinks;
@@ -38,8 +40,10 @@ export async function loader({ request }: Route.LoaderArgs) {
   const source: Source = params.get("source") === "bgg" ? "bgg" : "igdb";
   if (!q) return { q, source, candidates: [] as Candidate[], existing: null, error: null };
 
-  // An existing row keeps its status and platform unless changed here.
-  const existing = readCsvEntry(toSlug(q), fsIO());
+  // A game already on the list keeps its status and platform unless changed here.
+  const owner = await getUser(OWNER);
+  const entry = owner && (await getEntry(db, owner.id, toSlug(q)))?.entry;
+  const existing = entry ? { status: entry.status, platform: entry.platform } : null;
   try {
     const candidates: Candidate[] =
       source === "igdb"
@@ -102,6 +106,9 @@ export async function action({ request }: Route.ActionArgs) {
     upsertCsvRow(listName, status, platform, io);
 
     await commit(io, `Add ${listName} (${source === "igdb" ? "IGDB" : "BGG"})`);
+    const owner = await getUser(OWNER);
+    const saved = owner && (await getEntry(db, owner.id, slug));
+    if (saved) await setEntryFields(db, owner.id, saved.game.id, { status: status as GameStatus, platform });
     return redirect(`/games/${encodeURIComponent(slug)}`);
   } catch (err) {
     return { error: `Couldn't write the game: ${err instanceof Error ? err.message : err}` };

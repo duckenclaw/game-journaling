@@ -8,7 +8,7 @@ whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**
 - `/games/:slug`: a game's details, review and the mechanics written up for it
 - `/games/:slug/:name`: an enemy, boss or obstacle of that game, and the mechanics it uses
 - `/mechanics` and `/mechanics/:slug`: a mechanic's definition and how each game uses it
-- `/admin`: owner-only page to add games and create mechanic and entity pages
+- `/admin`: owner-only page to add games, edit the game list and create mechanic and entity pages
 
 ## How it fits together
 
@@ -19,7 +19,8 @@ Obsidian (laptop) ⇄ Obsidian Git ⇄ GitHub (lib/) ──push webhook──▶
 lib/games.csv ──generate──▶ lib/games/*.md          IGDB / BoardGameGeek ──▶ generators
 ```
 
-Markdown in `lib/` is the source of truth: every sync makes the database match it. Content
+Markdown in `lib/` is the source of truth for pages: every sync makes the database match it. The
+game list (status, platform, review, notes) belongs to the site and exists only in Postgres. Content
 changes don't redeploy the app: a push to GitHub triggers a webhook, the server downloads
 `lib/` and syncs in a few seconds. The schema is already multi-user (statuses live in per-user
 `library_entries`, write-ups have an `author_id`), so accounts and in-browser editing can come
@@ -108,8 +109,10 @@ All sections are optional. The mechanic pages list every entity that uses them.
 
 ### Games
 
-Personal parts of a game file (`status`, `platform`, `# Review` and `## Notes`) are your
-library entry. `# Gameplay` and `# Synopsis` are the IGDB summary.
+`# Gameplay` and `# Synopsis` are the IGDB summary.
+
+`status`, `platform`, `# Review` and `## Notes` only fill in your list entry the first time a game
+is synced. After that the site ignores them: edit the entry on the site (see [Game list](#game-list)).
 
 | Field | Description |
 |---|---|
@@ -135,7 +138,8 @@ This works for games, mechanics and entities.
 
 - A file it can't read (a typo in the header, or a header that isn't YAML) keeps its last good
   version on the site; the problem shows up under Errors in `/admin`.
-- A game on someone else's list is never removed.
+- A game on anyone's list is never removed, and sync never changes a list. To delete a game, take it
+  off the list first.
 - Removing more than 20 pages in one go is refused until you allow it, with the checkbox in `/admin`
   or `npm run sync -- --allow-deletions`.
 
@@ -152,13 +156,24 @@ This works for games, mechanics and entities.
 Each push reaches the site through the webhook, usually within seconds. Pull before editing
 on another machine; Obsidian Git does it on startup.
 
+### Game list
+
+Logged in, every game page has a status menu and an **Edit review and notes** link.
+
+The list can't be rebuilt from Git, so keep backups:
+
+- Turn on scheduled backups for the Postgres service on Railway (its *Backups* tab).
+- Download the list from `/admin` now and then: markdown to read, JSON to restore with
+  `npm run list:restore -- game-list.json`. Entries in the file replace the ones in the database;
+  others stay.
+
 ### Admin page
 
 `/admin` (needs `ADMIN_PASSWORD` and `SESSION_SECRET`; without them it doesn't exist):
 
 - **Add game**: search IGDB or BoardGameGeek, pick a result, set status and platform. It
   writes the game, studio and publisher files and the `games.csv` row. Using an existing list
-  name refreshes that game and keeps its Review and Notes.
+  name refreshes that game, sets its status and platform, and keeps its review and notes.
 - **New mechanic** and **New enemy / obstacle**: create files from the templates.
 - **Pull & sync now**, plus the last sync's warnings.
 
@@ -195,7 +210,8 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run generate:tabletop` | Board games and TTRPGs (CSV platform `Tabletop`) from BoardGameGeek; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |
-| `npm test` | Tests for sync, page headers and saving; needs no database |
+| `npm test` | Tests for sync, page headers, saving and the game list; needs no database |
+| `npm run list:restore -- file.json` | Put back a game list exported from `/admin` |
 | `npm run typecheck` | Route typegen + `tsc` |
 
 ## Deployment (Railway)

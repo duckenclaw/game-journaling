@@ -106,7 +106,7 @@ test("a renamed mechanic keeps its links", async () => {
   assert.equal(await usages(), 1);
 });
 
-test("a game on someone's list survives losing its file; one only on mine doesn't", async () => {
+test("a game on anyone's list survives losing its file, until it leaves the list", async () => {
   write("games/Hades.md", "---\nclass: game\n---\n");
   await sync();
   remove("games/Hades.md");
@@ -114,6 +114,10 @@ test("a game on someone's list survives losing its file; one only on mine doesn'
   const report = await sync();
   assert.match(report.errors.join(), /Neva: its file is gone but it is on someone's list/);
   assert.equal((await friendEntry()).notes, "mine");
+  const hades = await game("Hades");
+  assert.ok(hades, "mine counts too");
+  await db.delete(schema.libraryEntries).where(eq(schema.libraryEntries.gameId, hades.id));
+  await sync();
   assert.equal(await game("Hades"), undefined);
 });
 
@@ -153,6 +157,7 @@ test("one broken page doesn't blank the pages that link to it", async () => {
 test("removing many pages at once needs permission", async () => {
   for (let i = 0; i <= MAX_DELETIONS; i++) write(`games/Game-${i}.md`, "---\nclass: game\n---\n");
   await sync();
+  await db.delete(schema.libraryEntries); // listed games would stay anyway
   for (let i = 0; i <= MAX_DELETIONS; i++) remove(`games/Game-${i}.md`);
   await assert.rejects(sync(), /would remove 21 pages/);
   assert.ok(await game("Game-0"), "nothing changed");
