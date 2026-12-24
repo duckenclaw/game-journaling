@@ -3,7 +3,6 @@ class: game
 title: Half-Life 2
 igdb-id: 233
 cover: co1nmw
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - unofficial port
 player-perspective:
   - First person
-platform: PC
 engine: Source
 developer:
   - "[[HL2:-Survivor-PC-Port-Team]]"
@@ -36,6 +34,4 @@ The game requires the screen resolution to be at least 1360x768, as the position
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

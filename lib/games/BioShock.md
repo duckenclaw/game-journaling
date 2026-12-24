@@ -3,7 +3,6 @@ class: game
 title: BioShock
 igdb-id: 20
 cover: co2mli
-status: not started
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -16,7 +15,6 @@ game-genre-tags:
   - demake
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[IG-Fun]]"
@@ -33,6 +31,4 @@ The year is 1960 and the player character, Jack, is on board a plane crossing th
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

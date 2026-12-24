@@ -3,7 +3,6 @@ class: game
 title: Return of the Obra Dinn
 igdb-id: 9643
 cover: co27j9
-status: finished
 game-genre:
   - Puzzle
   - Adventure
@@ -25,7 +24,6 @@ game-genre-tags:
   - ditherpunk
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Lucas-Pope]]"
@@ -44,6 +42,4 @@ In this 1-bit first-person mystery game, a merchant ship called the Obra Dinn ha
 
 Early this morning of October 14th, 1807, the Obra Dinn drifted into port with sails damaged and no visible crew. As insurance adjustor for the East India Company's London Office, find means to board the ship and recover the Crew Muster Roll book for assessment."
 
-# Review
-
-## Notes
+# Mechanics

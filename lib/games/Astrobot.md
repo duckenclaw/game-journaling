@@ -3,7 +3,6 @@ class: game
 title: Astro Bot
 igdb-id: 303811
 cover: coba3k
-status: played
 game-genre:
   - Platform
   - Adventure
@@ -27,7 +26,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - Third person
-platform: PC
 engine: Havok
 developer:
   - "[[Team-Asobi]]"
@@ -46,6 +44,4 @@ Astro Bot is a 3D platform game for PlayStation 5. The game follows Astro, a sma
 # Synopsis
 When the PS5 mothership is attacked by Astro’s long-standing galactic nemesis, scrambling its wires and scattering the crew throughout space, only Astro can make things right! Setting off on his biggest mission yet, he needs your help to rescue the stranded crew and rebuild the mothership.
 
-# Review
-
-## Notes
+# Mechanics

@@ -1,6 +1,6 @@
 ---
 class: game
-status: finished
+title: Cyberpunk RED
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -11,7 +11,6 @@ game-genre-tags:
   - nsfw
   - sexual content
 player-perspective:
-platform: Tabletop
 engine: 
 developer:
 publisher:
@@ -24,6 +23,4 @@ Cyberpunk Red-Light District is a game for adults set in the world of Cyberpunk.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

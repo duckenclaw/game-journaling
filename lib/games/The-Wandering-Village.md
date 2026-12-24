@@ -3,7 +3,6 @@ class: game
 title: The Wandering Village
 igdb-id: 140669
 cover: coa54d
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -26,7 +25,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Stray-Fawn-Studio]]"
@@ -42,6 +40,4 @@ The Wandering Village is a city-building simulation game with survival and rogue
 # Synopsis
 In a world where mysterious plants are spreading all over the earth, emitting toxic spores as they grow, a group of people seeks shelter on the back of a giant, wandering creature. Becoming their leader, players build both their settlement and a symbiotic relationship with the gentle beast to survive together in this hostile, yet beautiful post-apocalyptic world that now surrounds them.
 
-# Review
-
-## Notes
+# Mechanics

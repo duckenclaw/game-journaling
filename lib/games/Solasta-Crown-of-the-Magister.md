@@ -3,7 +3,6 @@ class: game
 title: "Solasta: Crown of the Magister"
 igdb-id: 120170
 cover: co1qu4
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -17,7 +16,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Tactical-Adventures]]"
@@ -39,6 +37,4 @@ Fight monsters in squad-level, turn-based, tactical combat. Solasta's dynamic en
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

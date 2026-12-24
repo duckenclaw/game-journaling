@@ -3,7 +3,6 @@ class: game
 title: "Wolfenstein II: The New Colossus"
 cover: co21c5
 igdb-id: 36952
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -30,7 +29,6 @@ game-genre-tags:
   - the game awards - best performance - nominee
 player-perspective:
   - First person
-platform: PS5
 engine: id Tech 6
 developer:
   - "[[MachineGames]]"
@@ -53,6 +51,4 @@ Suddenly, the U-boat is attacked by Frau Engel, a sadistic Nazi commander and ca
 
 Now armed with Caroline's armor, B.J is ready to return stateside, avenge his friends, kill every Nazi in sight and spark the second American Revolution.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: The Last Flame
 igdb-id: 226601
 cover: co6vfy
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -16,7 +15,6 @@ game-genre-tags:
   - roguelike
   - auto chess
 player-perspective:
-platform: PC
 engine: Unity
 developer:
   - "[[Hotloop]]"
@@ -32,6 +30,4 @@ Recruit special heroes, fight deadly encounters, loot and craft powerful gear, d
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Dungeons of Hinterberg
 igdb-id: 146917
 cover: co8oq4
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -15,7 +14,6 @@ game-genre-tags:
   - zelda-like
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Microbird]]"
@@ -31,10 +29,6 @@ From developer Microbird, Dungeons of Hinterberg takes place in the Austrian Alp
 
 # Synopsis
 Welcome to Hinterberg, a new tourist hotspot in the idyllic Austrian Alps! You play as Luisa, a burnt-out law trainee taking a break from her fast-paced corporate life to conquer the Dungeons of Hinterberg. There are plenty of dungeons to find and adventures to be had in Hinterberg – will Luisa be sent packing on her first day, or remain to become a Master Slayer? Only one way to find out…
-
-# Review
-
-## Notes
 
 # Mechanics
 

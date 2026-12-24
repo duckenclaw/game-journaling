@@ -3,7 +3,6 @@ class: game
 title: Ancient Dungeon
 igdb-id: 121993
 cover: cobz8r
-status: not started
 game-genre:
   - Fighting
   - Role-playing (RPG)
@@ -13,7 +12,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: VR
 engine: 
 developer:
 publisher:
@@ -27,6 +25,4 @@ Ancient Dungeon VR is a rogue-lite dungeon crawler with randomly generated dunge
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: SuperHot VR
 igdb-id: 25632
 cover: co7ybq
-status: not started
 game-genre:
   - Shooter
   - Puzzle
@@ -23,7 +22,6 @@ game-genre-tags:
   - the game awards - best vr game - nominee
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: 
 developer:
   - "[[SUPERHOT-Team]]"
@@ -39,6 +37,4 @@ SuperHot VR is a title reimagined and redesigned from the ground up for Oculus R
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

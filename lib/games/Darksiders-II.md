@@ -3,7 +3,6 @@ class: game
 title: Darksiders II
 igdb-id: 1269
 cover: co1wi5
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -36,7 +35,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PC
 engine: Phoenix Engine (Relic)
 developer:
   - "[[Vigil-Games]]"
@@ -60,6 +58,4 @@ Death is a nimble and agile character capable of incredible acrobatic feats allo
 # Synopsis
 Awakened by the End of Days, Death, the most feared of the legendary Four Horsemen, embarks upon a quest to restore mankind, and redeem his brother’s name. Along the way, the Horseman discovers that there are far worse things than an earthly Apocalypse, and that an ancient grudge may threaten all of Creation.
 
-# Review
-
-## Notes
+# Mechanics

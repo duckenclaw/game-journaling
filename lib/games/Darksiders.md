@@ -3,7 +3,6 @@ class: game
 title: Darksiders
 igdb-id: 1270
 cover: co29t0
-status: finished
 game-genre:
   - Point-and-click
   - Puzzle
@@ -15,7 +14,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[Spooky-Doorway]]"
@@ -31,6 +29,4 @@ In The Darkside Detective: A Fumble in the Dark - Tales of the Darkside you'll j
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

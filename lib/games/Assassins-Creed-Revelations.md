@@ -3,7 +3,6 @@ class: game
 title: Assassin's Creed Revelations
 igdb-id: 537
 cover: co1xih
-status: finished
 game-genre:
   - Adventure
 game-modes:
@@ -11,7 +10,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Virtuos]]"
@@ -30,6 +28,4 @@ All the single-player add-on content (The Lost Archive) is included and multipla
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Divine Divinity
 igdb-id: 671
 cover: co26ey
-status: bought
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -23,7 +22,6 @@ game-genre-tags:
   - potion
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Larian-Studios]]"
@@ -52,6 +50,4 @@ Dulcet melodies composed by Kirill Pokrovsky, the two-time winner of IGN’s "Ou
 # Synopsis
 The game chronicles the never-ending battle between valiant heroes and the destructive powers of Chaos harnessed by the Black Ring, a cult of enduring evil. You play the role of the prophesised Chosen One who under the guidance of the wizard Zandalor must unite the seven races of Rivellon so that you may become the Divine One and stop the birth of the Lord of Chaos.
 
-# Review
-
-## Notes
+# Mechanics

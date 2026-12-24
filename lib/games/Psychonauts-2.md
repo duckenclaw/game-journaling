@@ -3,7 +3,6 @@ class: game
 title: Psychonauts 2
 igdb-id: 14741
 cover: cob7mx
-status: finished
 game-genre:
   - Platform
   - Adventure
@@ -45,7 +44,6 @@ game-genre-tags:
   - bees
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Double-Fine-Productions]]"
@@ -64,6 +62,4 @@ Gameplay combines platforming, exploration, and combat with psychic abilities su
 # Synopsis
 Razputin Aquato, trained acrobat and powerful young psychic, has realized his life long dream of joining the international psychic espionage organization known as the Psychonauts! But these psychic super spies are in trouble. Their leader hasn't been the same since he was kidnapped, and what's worse, there's a mole hiding in headquarters. Raz must use his powers to stop the mole before they execute their secret plan--to bring the murderous psychic villain, Maligula, back from the dead!
 
-# Review
-
-## Notes
+# Mechanics

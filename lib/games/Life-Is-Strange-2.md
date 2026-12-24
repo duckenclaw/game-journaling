@@ -3,7 +3,6 @@ class: game
 title: Life Is Strange 2
 igdb-id: 62151
 cover: co1r7p
-status: not started
 game-genre:
   - Adventure
 game-modes:
@@ -13,7 +12,6 @@ game-genre-tags:
   - graphic adventure
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Feral-Interactive]]"
@@ -31,6 +29,4 @@ The long awaited sequel to the award winning Life is Strange returns with a new 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

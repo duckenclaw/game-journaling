@@ -3,7 +3,6 @@ class: game
 title: SpookWare
 igdb-id: 140637
 cover: co3o3e
-status: not started
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -14,7 +13,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Beeswax-Games]]"
@@ -30,6 +28,4 @@ Microgames done spooky! Equal parts cute, creepy, and exciting, over 200 microga
 # Synopsis
 Join the three skelebros -Lefti, Midi, and Righti- on a grand road trip through the cutesy world of the dead. After realizing they wasted their lives watching horror movies, they decide to embark on a big adventure.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Dragon Age: Inquisition"
 igdb-id: 1887
 cover: co2mvy
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -48,7 +47,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: Frostbite 3
 developer:
   - "[[BioWare-Edmonton]]"
@@ -69,6 +67,4 @@ A custom party can be defined and each member benefits from experience as it ope
 # Synopsis
 A cataclysmic event has plunged the land of Thedas into turmoil. Dragons now darken the sky, casting a shadow of terror over a once-peaceful kingdom. Mages have broken into an all-out war against the oppressive Templars. Nations rise against one another. It falls to you to restore order as you lead the Inquisition and hunt down the agents of chaos - your choices will forever change the Dragon Age.
 
-# Review
-
-## Notes
+# Mechanics

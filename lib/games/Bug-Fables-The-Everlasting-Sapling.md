@@ -3,7 +3,6 @@ class: game
 title: "Bug Fables: The Everlasting Sapling"
 igdb-id: 119190
 cover: co6r8x
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Turn-based strategy (TBS)
@@ -21,7 +20,6 @@ game-genre-tags:
   - bees
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Moonsprout-Games]]"
@@ -37,6 +35,4 @@ Bug Fables: The Everlasting Sapling is an adventure RPG following three heroes, 
 # Synopsis
 Hidden within the foliage of nature lies a small but prosperous continent - Bugaria. Insects from all over the world travel to it in search of the treasure scattered across it. The most sought after of these relics is The Everlasting Sapling! Eating just one of its leaves can grant even immortality! In search of this ancient artifact, a brave team of explorers - Vi, Kabbu, and Leif - will travel across many different environments. In order to do so, they must work together to clear puzzles, defeat strong enemies and help the general bug populace!
 
-# Review
-
-## Notes
+# Mechanics

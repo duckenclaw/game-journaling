@@ -3,7 +3,6 @@ class: game
 title: Wandersong
 igdb-id: 23851
 cover: co1oey
-status: bought
 game-genre:
   - Music
   - Platform
@@ -34,7 +33,6 @@ game-themes:
   - Drama
 player-perspective:
   - Side view
-platform: PC
 engine: GameMaker Studio 2
 developer:
   - "[[Wishes-Ultd]]"
@@ -50,6 +48,4 @@ Wandersong takes you on a whimsical, musical journey across the globe. Eons ago,
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

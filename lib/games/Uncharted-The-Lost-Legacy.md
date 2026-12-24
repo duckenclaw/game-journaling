@@ -3,7 +3,6 @@ class: game
 title: "Uncharted: The Lost Legacy"
 igdb-id: 26193
 cover: co1tp9
-status: finished
 game-genre:
   - Shooter
   - Puzzle
@@ -28,7 +27,6 @@ game-genre-tags:
   - the game awards - best performance - nominee
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -44,6 +42,4 @@ From the critically acclaimed developer, Naughty Dog, comes the first standalone
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

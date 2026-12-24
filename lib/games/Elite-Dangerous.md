@@ -3,7 +3,6 @@ class: game
 title: "Elite: Dangerous"
 igdb-id: 2955
 cover: co8jkn
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -41,7 +40,6 @@ player-perspective:
   - First person
   - Third person
   - Virtual Reality
-platform: VR
 engine: Cobra
 developer:
   - "[[Frontier-Developments]]"
@@ -57,6 +55,4 @@ The next game in the Elite series - an amazing space epic with stunning visuals,
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

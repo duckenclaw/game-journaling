@@ -3,7 +3,6 @@ class: game
 title: No More Heroes
 igdb-id: 2272
 cover: cobloo
-status: played
 game-genre:
   - Simulator
 game-modes:
@@ -12,7 +11,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: Nintendo Switch
 engine: 
 developer:
 publisher:
@@ -27,6 +25,4 @@ The Memory of the Hero campaign follows the story of helicopter pilot Sergey Pav
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

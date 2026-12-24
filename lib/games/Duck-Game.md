@@ -3,7 +3,6 @@ class: game
 title: Duck Game
 igdb-id: 328300
 cover: co9t4w
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -23,7 +22,6 @@ game-genre-tags:
 player-perspective:
   - Bird view / Isometric
   - Text
-platform: PC
 engine: 
 developer:
   - "[[osuika]]"
@@ -38,6 +36,4 @@ Join the ducks on their cute journey for world domination.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

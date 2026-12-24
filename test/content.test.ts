@@ -38,11 +38,12 @@ function vault(files: Record<string, string>) {
   return root;
 }
 
-test("a new game file has a Mechanics section before Review", () => {
+test("a new game file ends with a Mechanics section, and holds nothing personal", () => {
   const io = new StagedIO(vault({}));
-  writeIgdbGameFiles("Neva", emptyGameData("Neva"), { status: null, platform: "PC" }, io);
+  writeIgdbGameFiles("Neva", emptyGameData("Neva"), io);
   const headings = io.read("lib/games/Neva.md")!.match(/^#+ .+$/gm);
-  assert.deepEqual(headings, ["# Gameplay", "# Synopsis", "# Mechanics", "# Review", "## Notes"]);
+  assert.deepEqual(headings, ["# Gameplay", "# Synopsis", "# Mechanics"]);
+  assert.doesNotMatch(io.read("lib/games/Neva.md")!, /^(status|platform):/m);
 });
 
 test("regenerating keeps everything written, wherever Mechanics was", () => {
@@ -52,7 +53,7 @@ test("regenerating keeps everything written, wherever Mechanics was", () => {
     const io = new StagedIO(
       vault({ "lib/games/Neva.md": `---\nclass: game\nformer-names: [Old-Neva]\n---\n\n# Gameplay\nold import\n\n${body}\n` }),
     );
-    writeIgdbGameFiles("Neva", { ...emptyGameData("Neva"), summary: "new import" }, { status: null, platform: "PC" }, io);
+    writeIgdbGameFiles("Neva", { ...emptyGameData("Neva"), summary: "new import" }, io);
     const out = io.read("lib/games/Neva.md")!;
     assert.ok(out.includes(`${mechanics}\n\n${review}`), out);
     assert.ok(out.includes("new import") && !out.includes("old import"));

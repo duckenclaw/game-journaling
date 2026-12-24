@@ -15,6 +15,7 @@ games:
   - "[[Fallout-4]]"
   - "[[Wolfenstein-The-Old-Blood]]"
   - "[[Wolfenstein-The-New-Colossus]]"
+  - "[[Dishonored]]"
 studios:
   - "[[Arkane-Studios]]"
   - "[[Tango-Gameworks]]"

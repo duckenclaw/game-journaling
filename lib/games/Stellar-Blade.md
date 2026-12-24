@@ -3,7 +3,6 @@ class: game
 title: Stellar Blade
 igdb-id: 117170
 cover: co9s0t
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat em up
@@ -25,7 +24,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[SHIFT-UP]]"
@@ -45,20 +43,4 @@ The game originally was announced as "Project Eve" in 2019. It was set to releas
 
 # Synopsis
 
-# Review
-
-## Notes
-- You can choose background music for rest points
-- Combos are basic strings of button presses, except for one. They could have added many more combos with inputs already present in the game.
-- Aerial combat is pretty much non-existent, except for one aerial attack that moves you to the ground anyway.
-- Includes Perfect Parries and Dodges. As well as Blink for "fatal" attacks, which just moves you behind the enemy. The Blink is much easier to execute and I don't see any reason to remove it, since Perfect Dodge fills the same functionality, but has 3 different attacks that can be executed, while the Blink has none.
-- The interaction system is unlike anything I've ever seen. The game doesn't show any button prompt when you're near an item (like in most 3rd person games), instead it wants you to hold R2 to pickup items near you. The player isn't presented with any reason to not pickup loot (i.e. weight/space management systems), which just makes them lose out on loot if they don't remember to hold the button after defeating enemies.
-- It's really strange how you already know all EIGHT combo strings right from the start. Usually, progression systems that involve learning new moves remove more complex ones from the starting arsenal of the player, to incentivise them to learn their current, albeit "restricted" moveset, before moving on to more complex moves and weaving them into your playstyle one by one. 
-- Both exploration and combat BGM changes location to location, which really helps diversify gameplay
-- Contains God of War-like stat upgrades. You need to collect X of an item to increase Health/Beta Energy/etc. meters
-- Lockpicking minigame 1 features a 4x4 grid of directions you need to press in a sequence to unlock the chest. The directions get randomly filled when you start lockpicking. The player can make an error 3 times and he has about 60 seconds to input all directions. Sometimes the order of the directions is random instead of left to right, top to bottom.
-- Lockpicking minigame 2 features a 4x4 grid filled with hidden numbers, the cursor starts going around the grid following a random path and it lights up with blue while it's on a number that is part of the unlocking combination. Your goal is to press Activate while the cursor is on the correct number.
-- Shield stat regenerates from Parrying and holding down Block, which adds functionality to holding down block instead of only pressing it before an enemy attack.
-- Last attack in any combo string can be held down to increase damage, this adds rhythm to your attacks and forces you to memorize the combos instead of just mashing buttons.
-- Sliding and Hoverboarding sections are present
-- There are some minigames for unlocking main story paths that don't repeat
+# Mechanics

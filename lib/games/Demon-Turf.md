@@ -3,7 +3,6 @@ class: game
 title: Demon Turf
 igdb-id: 134564
 cover: cob8xn
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - devil
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Fabraz]]"
@@ -32,6 +30,4 @@ Demon Turf is back and better than ever! Join Beebz in this neon lit adventure w
 # Synopsis
 Beebz and her friends were sucked into the neon splattered world of a painting and need to get the heck outta there! Can you escape these dangerous & surrealist environments, using your platforming skills, to get back home?
 
-# Review
-
-## Notes
+# Mechanics

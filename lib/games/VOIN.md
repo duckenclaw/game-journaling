@@ -3,7 +3,6 @@ class: game
 title: Voin
 igdb-id: 266585
 cover: co7uj1
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -17,7 +16,6 @@ game-genre-tags:
   - boomer shooter
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Nikita-Sozidar]]"
@@ -32,6 +30,4 @@ Fight hordes of enemies in fast-paced first-person hack-and-slash battles. Explo
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

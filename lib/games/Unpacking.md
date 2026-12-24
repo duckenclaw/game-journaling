@@ -3,7 +3,6 @@ class: game
 title: Unpacking
 igdb-id: 134276
 cover: co2879
-status: not started
 game-genre:
   - Simulator
   - Indie
@@ -13,7 +12,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Bird view / Isometric
-platform: PC
 engine: LÖVE
 developer:
   - "[[Rodel]]"
@@ -28,6 +26,4 @@ Unpacking is a job-simulator game about inspecting packages, deciding if they ar
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

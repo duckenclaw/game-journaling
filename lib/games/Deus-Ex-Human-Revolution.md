@@ -3,7 +3,6 @@ class: game
 title: "Deus Ex: Human Revolution"
 igdb-id: 43
 cover: co1rd2
-status: finished
 game-genre:
   - Shooter
   - Puzzle
@@ -142,7 +141,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - First person
-platform: PC
 engine: Crystal Engine
 developer:
   - "[[Eidos-Montréal]]"
@@ -160,6 +158,4 @@ In Deus Ex: Human Revolution you play Adam Jensen, a security specialist, handpi
 # Synopsis
 When a black ops team breaks in and kills the scientists Adam Jensen was hired to protect, everything he thought he knew about his job changes...
 
-# Review
-
-## Notes
+# Mechanics

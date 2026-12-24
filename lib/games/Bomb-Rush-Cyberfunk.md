@@ -3,7 +3,6 @@ class: game
 title: Bomb Rush Cyberfunk
 igdb-id: 135940
 cover: co6ya8
-status: finished
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -19,7 +18,6 @@ game-genre-tags:
   - skating
 player-perspective:
   - Third person
-platform: PS5
 engine: Unity
 developer:
   - "[[Team-Reptile]]"
@@ -36,6 +34,4 @@ Bomb Rush Cyberfunk, an indie action-adventure platformer, features 1 second per
 # Synopsis
 Start your own cypher and dance, paint, trick, face off with the cops and stake your claim to the extrusions and cavities of a sprawling metropolis in an alternate future set to the musical brainwaves of Hideki Naganuma.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Stray
 igdb-id: 110248
 cover: co4tt2
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -14,7 +13,6 @@ game-genre-tags:
 player-perspective:
   - Bird view / Isometric
   - Side view
-platform: PS5
 engine: 
 developer:
 publisher:
@@ -29,6 +27,4 @@ A fantasy tactical RPG where you command over 70 characters across grid-based ba
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

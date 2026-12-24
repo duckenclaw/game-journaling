@@ -3,7 +3,6 @@ class: game
 title: "Mount & Blade II: Bannerlord"
 cover: coaar4
 igdb-id: 9608
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -24,7 +23,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: In-house engine
 developer:
   - "[[Taleworlds]]"
@@ -41,6 +39,4 @@ Mount & Blade II: Bannerlord is the eagerly awaited sequel to the acclaimed medi
 # Synopsis
 The horns sound, the ravens gather. An empire is torn by civil war. Beyond its borders, new kingdoms rise. Gird on your sword, don your armour, summon your followers and ride forth to win glory on the battlefields of Calradia. Establish your hegemony and create a new world out of the ashes of the old.
 
-# Review
-
-## Notes
+# Mechanics

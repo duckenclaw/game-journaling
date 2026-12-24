@@ -3,7 +3,6 @@ class: game
 title: Rumble
 igdb-id: 132991
 cover: co9g7v
-status: not started
 game-genre:
   - Fighting
   - Sport
@@ -15,7 +14,6 @@ game-genre-tags:
   - vr only
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: Unity
 developer:
   - "[[Buckethead-Entertainment]]"
@@ -30,6 +28,4 @@ You're a beginning martial artist with the power to control stone. By striking p
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

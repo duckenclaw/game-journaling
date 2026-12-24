@@ -3,7 +3,6 @@ class: game
 title: Path of Exile 2
 igdb-id: 125642
 cover: codxst
-status: playing
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat em up
@@ -45,7 +44,6 @@ game-themes:
   - Fantasy
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Proprietary Engine
 developer:
   - "[[Grinding-Gear-Games]]"
@@ -67,6 +65,4 @@ Path of Exile 2 is a next generation Action RPG created by Grinding Gear Games. 
 
 Since the death of Kitava, society has been slowly rebuilding. Ambitious men rise to fill the void and their thirst for power is once again corrupting Wraeclast.
 
-# Review
-
-## Notes
+# Mechanics

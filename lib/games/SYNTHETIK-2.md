@@ -3,7 +3,6 @@ class: game
 title: Synthetik 2
 igdb-id: 158796
 cover: co42tu
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -15,7 +14,6 @@ game-genre-tags:
   - roguelite
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: 
 developer:
   - "[[Flow-Fire-Games]]"
@@ -31,6 +29,4 @@ SYNTHETIK 2 is a bold continuation of SYNTHETIK: Legion Rising. Fight a world ov
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

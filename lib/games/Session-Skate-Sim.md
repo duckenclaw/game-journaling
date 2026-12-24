@@ -3,7 +3,6 @@ class: game
 title: "Session: Skate Sim"
 igdb-id: 75694
 cover: co8851
-status: finished
 game-genre:
   - Simulator
   - Sport
@@ -16,7 +15,6 @@ game-genre-tags:
   - skateboarding
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Crea-ture-Studios]]"
@@ -31,6 +29,4 @@ Inspired by the golden era of skateboarding, the early 90s and early 2000, Sessi
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

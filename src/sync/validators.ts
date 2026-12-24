@@ -30,35 +30,6 @@ const optionalStringArray = z
     return Array.isArray(val) ? val : [val];
   });
 
-/** Normalize status values, handling known typos from games.csv */
-const statusSchema = z
-  .string()
-  .optional()
-  .nullable()
-  .transform((val) => {
-    if (!val) return null;
-    const n = val.trim().toLowerCase();
-    if (n === "finished") return "finished";
-    if (n === "playing") return "playing";
-    if (n === "played" || n === "started") return "played";
-    if (n === "bought") return "bought";
-    if (n.startsWith("not start")) return "not started"; // "not startedv", "not start"
-    if (n === "not finished") return "played"; // reasonable mapping
-    return null;
-  });
-
-/** Normalize platform values, handling known typos */
-const platformSchema = z
-  .string()
-  .optional()
-  .nullable()
-  .transform((val) => {
-    if (!val) return null;
-    const trimmed = val.trim();
-    if (trimmed === "Xbok 360") return "Xbox 360";
-    return trimmed || null;
-  });
-
 // ──────────────────────────────────────────────
 // Entity schemas
 // ──────────────────────────────────────────────
@@ -85,13 +56,11 @@ export const gameFrontmatterSchema = z.object({
   cover: optionalText,
   "bgg-id": z.coerce.number().int().positive().optional().nullable().catch(null),
   image: optionalText,
-  status: statusSchema,
   "game-genre": optionalStringArray,
   "game-modes": optionalStringArray,
   "game-genre-tags": optionalStringArray,
   "player-perspective": optionalStringArray,
   designers: optionalStringArray, // people, for tabletop games (video games use director)
-  platform: platformSchema,
   engine: z.string().optional().nullable().transform((v) => v?.trim() || null),
   developer: optionalWikiLinkArray,
   publisher: optionalWikiLinkArray,
@@ -178,17 +147,6 @@ export const entityFrontmatterSchema = z.object({
     .transform((v) => (v ? parseWikiLink(v) : null)),
 });
 
-export const csvRowSchema = z.object({
-  name: z.string().transform((v) => v.trim()),
-  status: statusSchema,
-  platform: platformSchema,
-  notes: z
-    .string()
-    .optional()
-    .nullable()
-    .transform((v) => v?.trim() || null),
-});
-
 // ──────────────────────────────────────────────
 // Inferred types
 // ──────────────────────────────────────────────
@@ -199,4 +157,3 @@ export type PublisherFrontmatter = z.output<typeof publisherFrontmatterSchema>;
 export type DesignerFrontmatter = z.output<typeof designerFrontmatterSchema>;
 export type MechanicFrontmatter = z.output<typeof mechanicFrontmatterSchema>;
 export type EntityFrontmatter = z.output<typeof entityFrontmatterSchema>;
-export type CsvRow = z.output<typeof csvRowSchema>;

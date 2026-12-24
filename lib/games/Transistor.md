@@ -3,7 +3,6 @@ class: game
 title: Transistor
 igdb-id: 3022
 cover: cob23o
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -47,7 +46,6 @@ game-genre-tags:
 player-perspective:
   - Bird view / Isometric
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[Supergiant-Games]]"
@@ -63,6 +61,4 @@ An unconventional tactical action RPG in which after a powerful group called the
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

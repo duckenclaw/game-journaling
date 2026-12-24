@@ -3,7 +3,6 @@ class: game
 title: "The Walking Dead: Saints & Sinners"
 igdb-id: 105416
 cover: co1tgc
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -17,7 +16,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Virtual Reality
-platform: VR
 engine: Unreal Engine 4
 developer:
   - "[[Skydance-Interactive]]"
@@ -32,6 +30,4 @@ Saints & Sinners is a game unlike any other in The Walking Dead universe. Every 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

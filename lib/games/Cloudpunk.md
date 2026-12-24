@@ -3,7 +3,6 @@ class: game
 title: Cloudpunk
 igdb-id: 111837
 cover: co2jbz
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -15,7 +14,6 @@ game-genre-tags:
   - cyberpunk
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[ION-LANDS]]"
@@ -35,6 +33,4 @@ Your name is Rania. This is your first night working for Cloudpunk, the semi-leg
 
 In this story-based exploration game, you will meet a diverse range of characters including androids, AI and unscrupulous humans at every level of society. Everyone has a story, and in the course of one night in Nivalis, everything will change.
 
-# Review
-
-## Notes
+# Mechanics

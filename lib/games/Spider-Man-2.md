@@ -1,6 +1,6 @@
 ---
 class: game
-status: not started
+title: Spider-Man 2
 game-genre:
   - Hack and slash/Beat em up
   - Adventure
@@ -42,7 +42,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PC
 engine: Insomniac Engine v40
 developer:
   - "[[Insomniac-Games]]"
@@ -61,10 +60,4 @@ In Marvel's Spider-Man 2, players can switch between Peter and Miles, each with 
 # Synopsis
 The incredible power of the symbiote forces Peter and Miles to face the ultimate test of strength, both inside and outside the mask, as they balance their lives, friendships and their duty to protect those in need.
 
-# Review
-
-## Notes
-- 3 skill trees, 2 for each spider-man and 1 common skill tree which progresses abilities for both.
-- Shooting spider-webs serves as a "free" finisher for weaker enemies, provided they are standing near a wall, or they are prone on the ground.
-- [[Freeflow Combat System]]
-- 
+# Mechanics

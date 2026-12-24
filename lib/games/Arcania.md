@@ -3,7 +3,6 @@ class: game
 title: "Arcania: Gothic 4"
 cover: co20kx
 igdb-id: 3234
-status: finished
 game-genre:
   - Role-playing (RPG)
 game-modes:
@@ -48,7 +47,6 @@ game-genre-tags:
   - flower picking
 player-perspective:
   - Third person
-platform: PC
 engine: Vision
 developer:
   - "[[Spellbound-Entertainment]]"
@@ -67,6 +65,4 @@ Arcania is a Fantasy Action game set in a rich world where an entire kingdom’s
 War covers over the Southern Islands like a blood-drenched shroud and finally, War reaches the idyllic isle of Feshyr in the Southern Seas. The protagonist of Arcania: Gothic 4 returns from an adventure to find his home and village torched and looted. The aggressors’ ships - with an Eagle displayed on their billowing sails - escape over the horizon.
 Seeking revenge, the hero leaves the destroyed village behind and soon realizes that this cowardly attack did not just happen on a corrupt king's whim. An evil power lies waiting at the threshold of this world, and our hero will need to face this nameless evil. Yet the hero is not alone - his fate is linked to that of a beautiful, mysterious lady as well as a powerful artifact from the long-forgotten distant past.
 
-# Review
-
-## Notes
+# Mechanics

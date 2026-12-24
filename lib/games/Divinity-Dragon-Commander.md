@@ -3,7 +3,6 @@ class: game
 title: "Divinity: Dragon Commander"
 igdb-id: 2905
 cover: co25os
-status: finished
 game-genre:
   - Real Time Strategy (RTS)
   - Role-playing (RPG)
@@ -20,7 +19,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Larian-Studios]]"
@@ -37,6 +35,4 @@ More than 'just another' strategy game, Dragon Commander seamlessly blends turn-
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

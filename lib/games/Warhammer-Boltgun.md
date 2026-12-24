@@ -3,7 +3,6 @@ class: game
 title: "Warhammer 40,000: Boltgun"
 cover: co6j5y
 igdb-id: 203258
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -31,7 +30,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - First person
-platform: VR
 engine: Unreal Engine 4
 developer:
   - "[[Auroch-Digital]]"
@@ -48,6 +46,4 @@ Load up your Boltgun and unleash the awesome Space Marine arsenal to blast your 
 # Synopsis
 Play as Malum Caedo, a fearless Space Marine, on his perilous mission to locate a shard from a mysterious power source on Graia, a Forge World on the brink of being overrun by Cultists, Traitors and Chaos Daemons. Scour the place, acquire devastating weapons and holy equipment, and PURGE THE HERETICS in this retro shooter!
 
-# Review
-
-## Notes
+# Mechanics

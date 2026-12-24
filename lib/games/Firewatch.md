@@ -3,7 +3,6 @@ class: game
 title: Firewatch
 igdb-id: 9730
 cover: cob1ts
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -65,7 +64,6 @@ game-genre-tags:
   - bees
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Campo-Santo]]"
@@ -90,6 +88,4 @@ An especially hot, dry summer has everyone on edge. Your supervisor, a woman nam
 
 But when something strange draws you out of your lookout tower and into the world below, you'll explore a wild and unknown environment, facing questions and making interpersonal choices that can build or destroy the only meaningful relationship you have.
 
-# Review
-
-## Notes
+# Mechanics

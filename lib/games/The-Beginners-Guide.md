@@ -3,7 +3,6 @@ class: game
 title: The Beginner's Guide
 igdb-id: 13212
 cover: co2rz1
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -17,7 +16,6 @@ game-genre-tags:
   - voice acting
 player-perspective:
   - First person
-platform: PC
 engine: Source
 developer:
   - "[[Everything-Unlimited-Ltd.]]"
@@ -33,6 +31,4 @@ A metafictional account of Davey Wreden, creator of the Stanley Parable (2013), 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

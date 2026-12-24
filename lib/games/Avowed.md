@@ -3,7 +3,6 @@ class: game
 title: Avowed
 igdb-id: 135994
 cover: co7nbb
-status: played
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -20,7 +19,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Obsidian-Entertainment]]"
@@ -45,6 +43,4 @@ Companions from a spread of species will fight alongside you, with their own uni
 # Synopsis
 You are the envoy of Aedyr, a distant land, sent to investigate rumors of a spreading plague throughout the Living Lands - an island full of mysteries and secrets, danger and adventure, and choices and consequences, and untamed wilderness. You discover a personal connection to the Living Lands and an ancient secret that threatens to destroy everything. Can you save this unknown frontier and your soul from the forces threatening to tear them asunder?
 
-# Review
-
-## Notes
+# Mechanics

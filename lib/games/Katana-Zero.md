@@ -3,7 +3,6 @@ class: game
 title: Katana Zero
 igdb-id: 20150
 cover: co1isp
-status: not started
 game-genre:
   - Platform
   - Strategy
@@ -25,7 +24,6 @@ game-genre-tags:
   - previously on - netflix
 player-perspective:
   - Side view
-platform: PC
 engine: Custom built engine
 developer:
   - "[[Askiisoft]]"
@@ -42,6 +40,4 @@ Katana Zero is a fast paced neo-noir action platformer, focusing on tight, insta
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

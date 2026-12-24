@@ -3,7 +3,6 @@ class: game
 title: "The Elder Scrolls III: Morrowind"
 igdb-id: 56
 cover: co2knd
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -143,7 +142,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Gamebryo
 developer:
   - "[[Bethesda-Game-Studios]]"
@@ -160,6 +158,4 @@ First-person WRPG and third mainline entry in the Elder Scrolls franchise in whi
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

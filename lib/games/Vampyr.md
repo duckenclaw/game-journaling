@@ -3,7 +3,6 @@ class: game
 title: Vampyr
 igdb-id: 8729
 cover: co8lrg
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -25,7 +24,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Dontnod-Eleven]]"
@@ -55,6 +53,4 @@ Vampyr also offers a deep crafting system. Find and loot materials and component
 
 As you cling to what remains of your humanity, your decisions will ultimately shape the fate of your hero while searching for answers in the coughing, foggy aftermath of the Spanish Flu.
 
-# Review
-
-## Notes
+# Mechanics

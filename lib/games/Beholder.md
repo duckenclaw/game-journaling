@@ -3,7 +3,6 @@ class: game
 title: Beholder
 igdb-id: 24905
 cover: co1qlk
-status: bought
 game-genre:
   - Indie
 game-modes:
@@ -12,7 +11,6 @@ game-genre-tags:
   - text adventure
 player-perspective:
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[Toster12D3]]"
@@ -29,6 +27,4 @@ You are playing as a monster who is stuck between two armies.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

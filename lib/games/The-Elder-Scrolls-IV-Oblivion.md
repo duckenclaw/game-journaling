@@ -3,7 +3,6 @@ class: game
 title: "The Elder Scrolls IV: Oblivion"
 igdb-id: 59
 cover: co8fpz
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -241,7 +240,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Gamebryo
 developer:
   - "[[Bethesda-Game-Studios]]"
@@ -260,6 +258,4 @@ The Elder Scrolls IV: Oblivion, the fourth game in the Elder Scrolls story, is s
 # Synopsis
 After the mysterious and untimely death of the Emperor, desperate factions vie for control of Tamriel's throne. With the empire ready to crumble, the gates of Oblivion open and demons march upon the land, laying waste to everything in their path. To turn the tide of darkness the player must find the lost heir to the throne and unravel the sinister plot that threatens to destroy all of Tamriel.
 
-# Review
-
-## Notes
+# Mechanics

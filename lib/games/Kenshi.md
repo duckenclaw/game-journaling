@@ -3,7 +3,6 @@ class: game
 title: Kenshi
 igdb-id: 30225
 cover: coclf6
-status: bought
 game-genre:
   - Real Time Strategy (RTS)
   - Role-playing (RPG)
@@ -56,7 +55,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: OGRE
 developer:
   - "[[Lo-Fi-Games]]"
@@ -72,6 +70,4 @@ A free-roaming squad based RPG. Focusing on open-ended sandbox gameplay features
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

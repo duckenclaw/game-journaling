@@ -3,7 +3,6 @@ class: game
 title: The Last of Us Part I
 igdb-id: 204350
 cover: coa1gq
-status: not started
 game-genre:
   - Shooter
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - 4k
 player-perspective:
   - Third person
-platform: PS5
 engine: Naughty Dog Engine
 developer:
   - "[[Naughty-Dog]]"
@@ -37,6 +35,4 @@ It also includes the Left Behind story DLC.
 # Synopsis
 Twenty years after a mutated fungus started turning people all over the world into deadly zombies, humans become an endangered species. Joel, a Texan in his forties with the "emotional range of a teaspoon" (to quote Hermione from Harry Potter), finds himself responsible with the safety of a fourteen year old girl named Ellie whom he must smuggle to a militia group called the Fireflies. And as if the infected aren't enough of a hassle, they also have to deal with the authorities who wouldn't let them leave the quarantine zone, as well as other survivors capable of killing anyone who might have something useful in their backpacks.
 
-# Review
-
-## Notes
+# Mechanics

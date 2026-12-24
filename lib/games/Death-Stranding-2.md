@@ -3,7 +3,6 @@ class: game
 title: "Death Stranding 2: On the Beach"
 cover: co9ipx
 igdb-id: 228530
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -79,7 +78,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PS5
 engine: Decima
 developer:
   - "[[Kojima-Productions]]"
@@ -96,8 +94,4 @@ Embark on an inspiring mission of human connection beyond the UCA. Sam — with 
 
 # Synopsis
 
-# Review
-
-## Notes
-- the game feels a little railroady for an open world, there are many predesigned paths for the player to take
-- the end of the game is fucking bonkers, guitar duels, BT Mech using the DHV Magellan as a head and connecting with Heartman and Deadman, it feels very unserious for this game
+# Mechanics

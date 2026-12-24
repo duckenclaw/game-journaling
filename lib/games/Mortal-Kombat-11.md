@@ -3,7 +3,6 @@ class: game
 title: Mortal Kombat 11
 igdb-id: 112916
 cover: co20mh
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -15,7 +14,6 @@ game-genre-tags:
   - branching paths
 player-perspective:
   - Side view
-platform: PS5
 engine: 
 developer:
   - "[[NetherRealm-Studios]]"
@@ -30,6 +28,4 @@ The epic saga continues with Mortal Kombat 11: Aftermath! This new entry expands
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

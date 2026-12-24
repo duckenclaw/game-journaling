@@ -3,7 +3,6 @@ class: game
 title: Abyss X Zero
 igdb-id: 289706
 cover: co7uop
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -19,7 +18,6 @@ game-themes:
   - Action
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Studio-Pixel-Punk]]"
@@ -36,6 +34,4 @@ Explore an expansive world in this 3D Metroidvania with enormous dungeons and st
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

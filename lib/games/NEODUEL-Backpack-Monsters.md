@@ -3,7 +3,6 @@ class: game
 title: "NeoDuel: Backpack Monsters"
 igdb-id: 280123
 cover: co8swi
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -15,7 +14,6 @@ game-genre-tags:
   - monster tamer
   - autobattler
 player-perspective:
-platform: PC
 engine: Unity 5
 developer:
   - "[[Rogue-Duck-Interactive]]"
@@ -30,6 +28,4 @@ NeoDuel: Backpack Monsters is a PvP inventory auto-battler with a monster-traine
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

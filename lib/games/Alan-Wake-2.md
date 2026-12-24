@@ -3,7 +3,6 @@ class: game
 title: Alan Wake II
 cover: co6jar
 igdb-id: 185246
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -35,7 +34,6 @@ game-genre-tags:
   - the game awards - game of the year - nominee
 player-perspective:
   - Third person
-platform: PS5
 engine: Northlight Engine
 developer:
   - "[[Remedy-Entertainment]]"
@@ -58,6 +56,4 @@ Saga Anderson is an accomplished FBI agent with a reputation for solving impossi
 
 Anderson’s case spirals into a nightmare when she discovers pages of a horror story that start to come true around her and suggest disturbing links to Alan Wake, a writer who went missing in the area over a decade ago.
 
-# Review
-
-## Notes
+# Mechanics

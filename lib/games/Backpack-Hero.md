@@ -3,7 +3,6 @@ class: game
 title: Backpack Hero
 igdb-id: 194504
 cover: co7dfh
-status: not started
 game-genre:
   - Fighting
   - Puzzle
@@ -33,7 +32,6 @@ game-genre-tags:
 player-perspective:
   - Third person
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[TheJaspel]]"
@@ -52,6 +50,4 @@ Backpack Hero is the inventory management roguelike! Collect rare items, organiz
 # Synopsis
 Purse discovers a Magical Backpack and ventures into the Dungeon to find the mythical cheese hidden within!
 
-# Review
-
-## Notes
+# Mechanics

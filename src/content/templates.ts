@@ -4,7 +4,7 @@ import { yamlString } from "../generate/markdown-writer.js";
 import { fsIO, type ContentIO } from "./io.js";
 import type { EntityKindName, MechanicCategory } from "./categories.js";
 
-// New mechanic and entity files start from lib/templates/*, so editing a template in Obsidian
+// New mechanic and entity files start from lib/templates/*, so editing a template
 // changes what the CLI and the admin page create. Frontmatter is rebuilt here (the template's
 // keys are placeholders); the template's body is kept, with the definition filled in.
 

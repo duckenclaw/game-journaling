@@ -3,7 +3,6 @@ class: game
 title: Tactical Breach Wizards
 igdb-id: 86286
 cover: cocc5z
-status: not started
 game-genre:
   - Strategy
   - Turn-based strategy (TBS)
@@ -20,7 +19,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Suspicious-Developments]]"
@@ -37,6 +35,4 @@ Tactical Breach Wizards is a small-scale, turn-based tactics game where you play
 # Synopsis
 In Tactical Breach Wizards, you lead a team of renegade wizards in kevlar through turn-based battles to unravel a modern conspiracy plot. Combine their unique spells in clever ways, or rewind time to try every crazy plan you can think of to punch a Traffic Warlock through a 4th story window.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Persona 4
 igdb-id: 9600
 cover: co1u07
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Visual Novel
@@ -15,7 +14,6 @@ game-genre-tags:
   - unofficial
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: GB Studio
 developer:
   - "[[SeanSS]]"
@@ -33,6 +31,4 @@ Ever wonder what Persona 4 would look like if it was released on the gameboy? We
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

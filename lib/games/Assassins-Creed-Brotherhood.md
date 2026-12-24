@@ -3,7 +3,6 @@ class: game
 title: Assassin's Creed Brotherhood
 igdb-id: 113
 cover: cocdky
-status: finished
 game-genre:
   - Adventure
 game-modes:
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: Anvil
 developer:
   - "[[Ubisoft-Montreal]]"
@@ -28,6 +26,4 @@ The Da Vinci Disappearance is a downloadable content addition for Assassin's Cre
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Darkest Dungeon
 igdb-id: 8965
 cover: coaaw2
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -22,7 +21,6 @@ game-genre-tags:
   - party system
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Red-Hook-Studios]]"
@@ -38,6 +36,4 @@ The eagerly awaited follow-up to Red Hook's smash hit gothic horror RPG! DDII wi
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

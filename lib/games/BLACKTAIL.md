@@ -3,7 +3,6 @@ class: game
 title: Blacktail
 igdb-id: 152129
 cover: co5vul
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -28,7 +27,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[The-Parasight]]"
@@ -47,6 +45,4 @@ You are Yaga, a 16-year-old girl accused of witchcraft and expelled from an earl
 
 Create the myth of Baba Yaga by living out the origins of this classic Slavic folk story in Blacktail, the first-person action-adventure from The Parasite. Experience a one-of-a-kind blend of intense archery combat and dark storytelling. Choose your path to become the guardian of the woods or the terror nightmares are based on.
 
-# Review
-
-## Notes
+# Mechanics

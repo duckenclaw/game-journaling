@@ -3,7 +3,6 @@ class: game
 title: "S.T.A.L.K.E.R.: Shadow of Chernobyl"
 igdb-id: 320
 cover: coa4s4
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -58,7 +57,6 @@ game-genre-tags:
   - chernobyl
 player-perspective:
   - First person
-platform: PC
 engine: X-Ray Engine
 developer:
   - "[[GSC-Game-World]]"
@@ -84,6 +82,4 @@ But for now… get ready, hero. Collect artefacts and trade, grope your path and
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

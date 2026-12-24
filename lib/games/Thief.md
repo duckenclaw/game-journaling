@@ -1,6 +1,6 @@
 ---
 class: game
-status: not started
+title: Thief
 game-genre:
   - Shooter
   - Simulator
@@ -50,7 +50,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Unreal Engine 2
 developer:
   - "[[Ion-Storm]]"
@@ -71,6 +70,4 @@ The stealth system that made Thief: The Dark Project and Thief 2: The Metal Age 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

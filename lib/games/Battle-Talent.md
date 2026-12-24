@@ -3,7 +3,6 @@ class: game
 title: Battle Talent
 igdb-id: 163454
 cover: co6m70
-status: not started
 game-genre:
   - Fighting
   - Simulator
@@ -16,7 +15,6 @@ player-perspective:
   - Third person
   - Auditory
   - Virtual Reality
-platform: VR
 engine: Unity 2019
 developer:
 publisher:
@@ -35,6 +33,4 @@ It comes with multi-Language support, Quest Support, & Mod Support.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

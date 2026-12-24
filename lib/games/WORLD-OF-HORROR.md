@@ -3,7 +3,6 @@ class: game
 title: World of Horror
 igdb-id: 26869
 cover: co1xh7
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - ai-generated voices
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
 publisher:
@@ -30,6 +28,4 @@ World Horror Story is a cooperative survival horror game where you need to banis
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

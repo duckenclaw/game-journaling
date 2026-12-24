@@ -3,7 +3,6 @@ class: game
 title: Mordhau
 igdb-id: 27729
 cover: co1qrx
-status: not started
 game-genre:
   - Fighting
   - Hack and slash/Beat 'em up
@@ -23,7 +22,6 @@ game-genre-tags:
   - pre-release public testing
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Triternion]]"
@@ -38,6 +36,4 @@ Mordhau is a multiplayer medieval slasher. Create your mercenary and fight in br
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

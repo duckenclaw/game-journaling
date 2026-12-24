@@ -3,7 +3,6 @@ class: game
 title: "Refind Self: The Personality Test Game"
 igdb-id: 265960
 cover: co726c
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Lizardry]]"
@@ -35,6 +33,4 @@ You are an android. The story begins with you standing at the grave of the Docto
 
 Travel to places key to your memories of the Doctor, interact with the robots, and unravel the secrets behind the future the Doctor sought and what you were entrusted with.
 
-# Review
-
-## Notes
+# Mechanics

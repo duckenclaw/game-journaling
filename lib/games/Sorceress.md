@@ -1,6 +1,6 @@
 ---
 class: game
-status: not started
+title: Sorceress
 game-genre:
   - Adventure
 game-modes:
@@ -10,7 +10,6 @@ game-genre-tags:
   - artifacts
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[Wabbaboy]]"
@@ -25,6 +24,4 @@ Explore the inside of a sprawling castle where human lives are being sacrificed 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

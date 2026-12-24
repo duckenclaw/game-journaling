@@ -3,7 +3,6 @@ class: game
 title: Bayonetta 3
 igdb-id: 76888
 cover: co4z2i
-status: finished
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -20,7 +19,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine: 
 developer:
   - "[[PlatinumGames]]"
@@ -40,6 +38,4 @@ Mysterious life forms appearing to be neither angel nor demon attack amid the ra
 
 See new gameplay elements like Demon Masquerade, where Bayonetta fuses with an Infernal Demon to wield even more formidable magic power, and Demon Slave, which lets Bayonetta control Infernal Demons at will to obliterate enemies.
 
-# Review
-
-## Notes
+# Mechanics

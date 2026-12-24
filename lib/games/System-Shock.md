@@ -3,7 +3,6 @@ class: game
 title: System Shock
 igdb-id: 23
 cover: co4e44
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -44,7 +43,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[Looking-Glass-Studios]]"
@@ -64,6 +62,4 @@ You are a hacker. You have attempted to hack into the TriOptimum Corporation Net
 
 The game starts when you awake from your coma. But somehow, things are not quite how you remember them. You find an audio log (as well as some other goodies) hidden in a cupboard. The log is from Rebecca Lansing, who is a TriOptimum counter terrorism consultant based on Earth. She tells you that they have detected a disruption on Citadel Station, and that a mining beam is preparing to fire at Earth. Since you are the only contact between Earth and Citadel Station, it is up to you to find out what is going on. You soon discover that when you hacked into SHODAN 6 months ago, you removed all of her ethical restraints. Now she has re-examined her priorities, and drawn her own conclusions about humanity!
 
-# Review
-
-## Notes
+# Mechanics

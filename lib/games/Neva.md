@@ -3,7 +3,6 @@ class: game
 title: Neva
 igdb-id: 250621
 cover: co8x5c
-status: played
 game-genre:
   - Platform
   - Puzzle
@@ -19,7 +18,6 @@ game-genre-tags:
   - wolf
 player-perspective:
   - Side view
-platform: PS5
 engine: Unity
 developer:
   - "[[Nomada-Studio]]"
@@ -58,11 +56,3 @@ Notes on each mechanic live in its own page under `lib/mechanics/`; enemies and 
 - [[Mirrored-Platforms]]
 - [[Hazard-Weak-Point]]
 - [[Bounce-Target]]
-
-# Review
-
-## Notes
-- It's really cool to see Neva grow from season to season
-- PACING: the introduction of Neva's first ability feels a little too late
-- The immediate loss of Neva after defeating your first boss with the new ability, really makes you miss her
-- Call Neva differs in voicing depending on the current context. For example Alba calls for Neva with a long and sad intonation when she's lost, and with a happy and quick intonation when she sees her after she's been lost, making this button really important for expressing the player's emotions as well as the character's emotions

@@ -3,7 +3,6 @@ class: game
 title: Terra Nil
 igdb-id: 152424
 cover: co66nn
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -17,7 +16,6 @@ game-genre-tags:
   - ludum dare 45
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity 2018
 developer:
   - "[[elyaradine]]"
@@ -46,6 +44,4 @@ Picturesque landscapes
 
 Navigate sprawling, verdant, hand-painted environments where everything but the rocks move and breathe. A meditative soundtrack and stunning audio palette will accompany your efforts.
 
-# Review
-
-## Notes
+# Mechanics

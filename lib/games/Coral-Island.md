@@ -3,7 +3,6 @@ class: game
 title: Coral Island
 igdb-id: 143061
 cover: co5ftd
-status: played
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -38,7 +37,6 @@ game-genre-tags:
   - character relationships
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Stairway-Games]]"
@@ -59,7 +57,4 @@ It’s time to leave big-city life in Pokyo behind and start a new chapter of yo
 
 Be who you want and create the idyllic farm of your dreams, where you’ll tend crops, nurture animals, and build a bond with the natural world around you. Help revitalize the nearby town and its surrounding coral reefs, and forge relationships with a vibrant community of more than 70 fellow people who call Coral Island home.
 
-# Review
-
-## Notes
-
+# Mechanics

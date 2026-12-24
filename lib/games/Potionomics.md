@@ -3,7 +3,6 @@ class: game
 title: Potionomics
 igdb-id: 75994
 cover: co2kdr
-status: played
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -18,7 +17,6 @@ game-genre-tags:
 player-perspective:
   - Bird view / Isometric
   - Side view
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Voracious-Games]]"
@@ -34,6 +32,4 @@ Potionomics is a game about the business of brewing and selling magical potions.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

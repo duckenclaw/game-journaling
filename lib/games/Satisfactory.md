@@ -3,7 +3,6 @@ class: game
 title: Satisfactory
 igdb-id: 90558
 cover: co8tfy
-status: not started
 game-genre:
   - Simulator
   - Strategy
@@ -19,7 +18,6 @@ game-genre-tags:
   - factory
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Coffee-Stain-Studios]]"
@@ -35,6 +33,4 @@ Satisfactory is an FPS open-world factory building sim. You play as an engineer 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

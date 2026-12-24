@@ -3,7 +3,6 @@ class: game
 title: My Friend Pedro
 igdb-id: 25901
 cover: coa4j0
-status: not started
 game-genre:
   - Shooter
   - Platform
@@ -17,7 +16,6 @@ game-genre-tags:
   - violent
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[DeadToast-Entertainment]]"
@@ -32,6 +30,4 @@ My Friend Pedro is a violent ballet about friendship, imagination, and one manâ€
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

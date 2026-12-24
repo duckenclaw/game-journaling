@@ -3,7 +3,6 @@ class: game
 title: Pacific Drive
 igdb-id: 217592
 cover: co7t2e
-status: finished
 game-genre:
   - Simulator
   - Adventure
@@ -76,7 +75,6 @@ game-genre-tags:
   - swamp
 player-perspective:
   - First person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Ironwood-Studios]]"
@@ -96,8 +94,4 @@ In 1955, the United States government seized a region of the Pacific Northwest b
 
 Rumors and stories about the Zone run rampant, compelling you to go and explore its perimeter. Your plans go awry and you’re now stuck inside – you don’t know it yet, but the only way out is through. You find a barely running station wagon deep in the woods, miraculously unlocked and able to make the trip down the hill into the valley. Here you come across an abandoned auto shop which becomes your base of operations, where you safely repair and improve your car between runs. Do your best to survive, solve mysteries, and search for a way out — or become part of the ongoing legends of the Zone.
 
-# Review
-
-## Notes
-- Feels a lot like [[Outer-Wilds]] thanks to the exploration loop with vehicle management
-- Very emergent interface
+# Mechanics

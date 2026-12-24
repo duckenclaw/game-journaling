@@ -3,7 +3,6 @@ class: game
 title: Into the Radius
 igdb-id: 115062
 cover: co5q1l
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -15,7 +14,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Virtual Reality
-platform: VR
 engine: Unreal Engine 4
 developer:
   - "[[CM-Games]]"
@@ -51,6 +49,4 @@ Fifteen years after the Pechorsk Event, the Radius has been almost completely ab
 # Synopsis
 Life and death intertwine inside the Radius, lurking somewhere in the middle of everything is the answer to a question you can't quite remember. Through the flickering memories of your tarnished life as a former resident of Pechorsk and now UNSPC specialist, your only means of survival is to stalk the strange and threatening zone and complete the missions assigned to you.
 
-# Review
-
-## Notes
+# Mechanics

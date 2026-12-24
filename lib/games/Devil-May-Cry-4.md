@@ -3,7 +3,6 @@ class: game
 title: Devil May Cry 4
 igdb-id: 112
 cover: co1u6n
-status: finished
 game-genre:
   - Hack and slash/Beat 'em up
   - Adventure
@@ -100,7 +99,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PC
 engine: MT Framework
 developer:
   - "[[Capcom-Production-Studio-1]]"
@@ -117,6 +115,4 @@ Devil May Cry 4 is the second sequel to the original Devil May Cry game. It imme
 # Synopsis
 The story follows Nero, a man possessing demonic powers who is on a mission to stop the series' main character, Dante, after he assassinates the leader of the Order of the Sword. The player assumes the role of both Nero and Dante as they fight enemies using their demonic powers and a variety of weapons.
 
-# Review
-
-## Notes
+# Mechanics

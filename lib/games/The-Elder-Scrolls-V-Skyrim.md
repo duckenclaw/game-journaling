@@ -3,7 +3,6 @@ class: game
 title: "The Elder Scrolls V: Skyrim"
 igdb-id: 472
 cover: cocs1l
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -161,7 +160,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Creation Engine
 developer:
   - "[[Bethesda-Game-Studios]]"
@@ -178,6 +176,4 @@ Skyrim reimagines and revolutionizes the open-world fantasy epic, bringing to li
 # Synopsis
 The Empire of Tamriel is on the edge. The High King of Skyrim has been murdered. Alliances form as claims to the throne are made. In the midst of this conflict, a far more dangerous, ancient evil is awakened. Dragons, long lost to the passages of the Elder Scrolls, have returned to Tamriel. The future of Skyrim, even the Empire itself, hangs in the balance as they wait for the prophesized Dragonborn to come; a hero born with the power of The Voice, and the only one who can stand amongst the dragons.
 
-# Review
-
-## Notes
+# Mechanics

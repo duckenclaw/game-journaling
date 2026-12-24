@@ -3,7 +3,6 @@ class: game
 title: Inscryption
 igdb-id: 139090
 cover: co401c
-status: played
 game-genre:
   - Puzzle
   - Strategy
@@ -19,7 +18,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Bird view / Isometric
-platform: PS5
 engine: Unity
 developer:
   - "[[Daniel-Mullins-Games]]"
@@ -42,6 +40,4 @@ Acquire a deck of woodland creature cards by draft, surgery, and self mutilation
 Unlock the secrets lurking behind the walls of Leshy's cabin
 Embark on an unexpected and deeply disturbing odyssey
 
-# Review
-
-## Notes
+# Mechanics

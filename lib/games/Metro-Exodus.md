@@ -3,7 +3,6 @@ class: game
 title: Metro Exodus
 igdb-id: 37016
 cover: coaroh
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -22,7 +21,6 @@ game-genre-tags:
   - available on - luna gog
 player-perspective:
   - First person
-platform: PC
 engine: 4A Engine
 developer:
   - "[[4A-Games]]"
@@ -39,6 +37,4 @@ Metro Exodus is an epic, story-driven first person shooter from 4A Games that bl
 # Synopsis
 The year is 2036. A quarter-century after nuclear war devastated the earth, a few thousand survivors still cling to existence beneath the ruins of Moscow, in the tunnels of the Metro. They have struggled against the poisoned elements, fought mutated beasts and paranormal horrors, and suffered the flames of civil war. But now, as Artyom, you must flee the Metro and lead a band of Spartan Rangers on an incredible, continent-spanning journey across post-apocalyptic Russia in search of a new life in the East.
 
-# Review
-
-## Notes
+# Mechanics

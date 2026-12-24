@@ -11,7 +11,6 @@ import {
   findBggCandidates,
   gameTypeLabel,
   resolveIgdbGame,
-  upsertCsvRow,
   writeIgdbGameFiles,
   writeTabletopFiles,
 } from "../../../src/generate/game-files.js";
@@ -81,34 +80,32 @@ export async function action({ request }: Route.ActionArgs) {
   const status = field(form, "status");
   const platform = field(form, "platform") || (source === "bgg" ? "Tabletop" : "PC");
 
-  if (!listName) return { error: "The list name is required: it names the file." };
+  if (!listName) return { error: "The name is required: it names the file." };
   if (!(STATUSES as readonly string[]).includes(status)) return { error: "Pick a status." };
   if (!pick) return { error: "Pick a search result (or “No match”)." };
-  if (/[,\n]/.test(listName) || /[,\n]/.test(platform)) return { error: "Names can't contain commas: games.csv is comma-separated." };
 
   try {
     await freshen();
     const io = new StagedIO();
     const slug = toSlug(listName);
-    const options = { status, platform };
 
     if (pick === "none") {
-      writeIgdbGameFiles(slug, emptyGameData(listName), options, io);
+      writeIgdbGameFiles(slug, emptyGameData(listName), io);
     } else if (source === "igdb") {
       const game = await fetchGameById(Number(pick));
       if (!game) return { error: `No IGDB game with id ${pick}.` };
-      writeIgdbGameFiles(slug, await resolveIgdbGame(game), options, io);
+      writeIgdbGameFiles(slug, await resolveIgdbGame(game), io);
     } else {
       const [thing] = await fetchBggThings([Number(pick)]);
       if (!thing) return { error: `No BGG item with id ${pick}.` };
-      writeTabletopFiles(slug, thing, options, io);
+      writeTabletopFiles(slug, thing, io);
     }
-    upsertCsvRow(listName, status, platform, io);
 
     await commit(io, `Add ${listName} (${source === "igdb" ? "IGDB" : "BGG"})`);
     const owner = await getUser(OWNER);
     const saved = owner && (await getEntry(db, owner.id, slug));
-    if (saved) await setEntryFields(db, owner.id, saved.game.id, { status: status as GameStatus, platform });
+    if (!saved) return { error: "The page was written, but the last sync didn't load it, so it isn't on your list yet. See the errors on the dashboard." };
+    await setEntryFields(db, owner.id, saved.game.id, { status: status as GameStatus, platform });
     return redirect(`/games/${encodeURIComponent(slug)}`);
   } catch (err) {
     return { error: `Couldn't write the game: ${err instanceof Error ? err.message : err}` };
@@ -176,9 +173,9 @@ export default function NewGame({ loaderData }: Route.ComponentProps) {
 
           <div className="admin-row">
             <label className="admin-field">
-              List name
+              Name
               <input name="listName" defaultValue={q} required />
-              <span className="admin-hint">The games.csv name; the file is named after it. Use the existing name to refresh a game (Review and Notes are kept).</span>
+              <span className="admin-hint">The file is named after it. Use an existing game's name to refresh it; written sections are kept.</span>
             </label>
           </div>
           <div className="admin-row">

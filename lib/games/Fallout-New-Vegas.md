@@ -3,7 +3,6 @@ class: game
 title: "Fallout: New Vegas"
 igdb-id: 16
 cover: co1u60
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -209,7 +208,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Gamebryo
 developer:
   - "[[Obsidian-Entertainment]]"
@@ -228,6 +226,4 @@ In this first-person Western RPG, the player takes on the role of Courier 6, bar
 # Synopsis
 The player takes control of "the Courier", who is hired by a delivery service to take an unknown package across the Mojave Desert to "The Strip" but intercepted, shot in the head, and left for dead by a mysterious man who steals the package. After being found by a friendly local robot, Victor, and healed by a man named Doc Mitchell, the Courier is thrust back into the desert to seek revenge and recover the stolen package. Through doing this, the player becomes caught up between various factions competing for control over the desert and it's most valuable asset, the Hoover Dam; ultimately coming to shape the future of its inhabitants.
 
-# Review
-
-## Notes
+# Mechanics

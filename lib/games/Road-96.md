@@ -3,7 +3,6 @@ class: game
 title: Road 96
 igdb-id: 141543
 cover: co77x7
-status: not started
 game-genre:
   - Puzzle
   - Adventure
@@ -17,7 +16,6 @@ game-genre-tags:
   - colorful
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[DigixArt]]"
@@ -42,6 +40,4 @@ But every mile opens up a choice to make. Your decisions will change your advent
 There are thousands of roads across the authoritarian nation of Petria.
 Which one will you take?
 
-# Review
-
-## Notes
+# Mechanics

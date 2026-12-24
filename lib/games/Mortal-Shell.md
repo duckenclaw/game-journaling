@@ -3,7 +3,6 @@ class: game
 title: Mortal Shell
 igdb-id: 132050
 cover: co227z
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Indie
@@ -15,7 +14,6 @@ game-genre-tags:
   - soulslike
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Cold-Symmetry]]"
@@ -46,6 +44,4 @@ Developed by AAA Veterans - Mortal Shell has been developed by a coalition of se
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

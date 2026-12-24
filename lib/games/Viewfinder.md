@@ -3,7 +3,6 @@ class: game
 title: Viewfinder
 igdb-id: 142549
 cover: coaev1
-status: not started
 game-genre:
   - Platform
   - Puzzle
@@ -19,7 +18,6 @@ game-genre-tags:
   - environmental puzzles
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Sad-Owl-Studios]]"
@@ -35,6 +33,4 @@ Viewfinder is a puzzle game where you can reshape the world around you by taking
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

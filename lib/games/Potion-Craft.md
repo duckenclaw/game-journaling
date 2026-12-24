@@ -3,7 +3,6 @@ class: game
 title: Potion Craft
 igdb-id: 142941
 cover: co2pow
-status: not started
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -19,7 +18,6 @@ game-genre-tags:
 player-perspective:
   - Side view
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[niceplay-game]]"
@@ -35,6 +33,4 @@ Potion Craft is an alchemist simulator where you physically interact with your t
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

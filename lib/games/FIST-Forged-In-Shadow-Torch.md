@@ -3,7 +3,6 @@ class: game
 title: "F.I.S.T.: Forged In Shadow Torch"
 igdb-id: 115851
 cover: co3ua0
-status: not started
 game-genre:
   - Platform
   - Role-playing (RPG)
@@ -17,7 +16,6 @@ game-genre-tags:
   - playstation china hero project
 player-perspective:
   - Side view
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[TiGames]]"
@@ -33,6 +31,4 @@ It is a metroidvania game that the player will play as a rabbit who can manipula
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

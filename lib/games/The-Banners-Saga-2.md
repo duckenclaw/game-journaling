@@ -3,7 +3,6 @@ class: game
 title: The Banner Saga 2
 cover: co27ai
 igdb-id: 8288
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -76,7 +75,6 @@ game-genre-tags:
   - the game awards - best strategy game - nominee
 player-perspective:
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[Stoic]]"
@@ -92,6 +90,4 @@ The award winning and BAFTA nominated saga continues in The Banner Saga 2. Conti
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

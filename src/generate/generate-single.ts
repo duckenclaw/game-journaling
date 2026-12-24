@@ -7,9 +7,7 @@ import { selectFromList } from "./select-prompt.js";
 import { syncCalendarQuietly } from "../calendar/sync-calendar.js";
 import {
   emptyGameData,
-  ensureInCsv,
   formatChoice,
-  readCsvEntry,
   resolveIgdbGame,
   writeIgdbGameFiles,
 } from "./game-files.js";
@@ -18,7 +16,7 @@ export { formatChoice };
 
 /**
  * Generate markdown for a single game.
- * Adds to CSV if not present. Always overwrites the game .md file (Review and Notes are kept).
+ * Overwrites the imported parts of an existing file; written sections are kept.
  */
 export async function generateSingle(gameName: string, igdbId?: number): Promise<void> {
   if (!gameName || gameName.trim() === "") {
@@ -31,11 +29,6 @@ export async function generateSingle(gameName: string, igdbId?: number): Promise
   console.log(`=== Generate Single: ${gameName} ===\n`);
   console.log(`  Slug: ${slug}`);
 
-  // ── Step 1: Check/update CSV ──────────────────
-  const added = ensureInCsv(gameName.trim());
-  console.log(added ? "  Added to CSV (status: not started, platform: PC)" : "  Already in CSV");
-
-  // ── Step 2: Resolve the IGDB entry ────────────
   let igdbGame: IgdbGame | null;
 
   if (igdbId != null) {
@@ -64,12 +57,9 @@ export async function generateSingle(gameName: string, igdbId?: number): Promise
     }
   }
 
-  const csvData = readCsvEntry(slug);
-  const options = { status: csvData?.status ?? "not started", platform: csvData?.platform ?? "PC" };
-
   if (!igdbGame) {
     console.log(`  [warn] "${gameName}" not found on IGDB. Writing empty template.`);
-    writeIgdbGameFiles(slug, emptyGameData(gameName.trim()), options);
+    writeIgdbGameFiles(slug, emptyGameData(gameName.trim()));
     console.log(`\n  Wrote: lib/games/${slug}.md (empty template)`);
     await syncAndReport(slug);
     return;
@@ -80,7 +70,7 @@ export async function generateSingle(gameName: string, igdbId?: number): Promise
   const resolved = await resolveIgdbGame(igdbGame);
 
   console.log();
-  for (const file of writeIgdbGameFiles(slug, resolved, options)) console.log(`  Wrote: ${file}`);
+  for (const file of writeIgdbGameFiles(slug, resolved)) console.log(`  Wrote: ${file}`);
 
   await syncAndReport(slug);
 }
@@ -92,5 +82,6 @@ async function syncAndReport(slug: string): Promise<void> {
     const { created, updated } = summarize(report);
     console.log(`  DB: ${created} created, ${updated} updated\n`);
   }
+  console.log("  To put it on your list, set its status on the game's page.");
   syncCalendarQuietly([slug]);
 }

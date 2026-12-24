@@ -3,7 +3,6 @@ class: game
 title: Furi
 igdb-id: 17026
 cover: cobkn1
-status: finished
 game-genre:
   - Strategy
   - Card & Board Game
@@ -11,7 +10,6 @@ game-modes:
 game-genre-tags:
   - rock paper scissors
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -30,6 +28,4 @@ Every turn each character rolls a dice that moves them that many spaces around t
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

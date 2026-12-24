@@ -3,7 +3,6 @@ class: game
 title: Fable
 igdb-id: 92550
 cover: cobc6d
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -17,7 +16,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PC
 engine: ForzaTech
 developer:
   - "[[Playground-Games]]"
@@ -37,6 +35,4 @@ Fable begins with the player character as a child in Albion. The character disco
 
 Players can travel freely across the map, including southern villages and northern regions. Key locations include the capital Bowerstone, which contains Fairfax Castle and the Heroes’ Guild. The Heroes’ Guild appears as a point of interest in the early story. The setting is described as a fairy tale world rather than a traditional fantasy game. This version of Fable does not continue the previous games’ storylines, but some elements of the original lore and the concept of Albion are included. Player choices affect relationships with non-player characters, story outcomes, and how the world responds to the hero.
 
-# Review
-
-## Notes
+# Mechanics

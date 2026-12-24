@@ -3,7 +3,6 @@ class: game
 title: "Wolfenstein: The Old Blood"
 igdb-id: 9192
 cover: co21et
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -52,7 +51,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - First person
-platform: PS5
 engine: id Tech 5
 developer:
   - "[[MachineGames]]"
@@ -69,6 +67,4 @@ Wolfenstein: The Old Blood is a prequel to the critically acclaimed first-person
 # Synopsis
 The year is 1946 and the Nazis are on the brink of winning World War II. In an effort to turn the tide in the allies’ favor, B.J. Blazkowicz must embark on an epic, two-part mission deep within Bavaria. Part one of Wolfenstein: The Old Blood - Rudi Jäger and the Den of Wolves - pits BJ Blazkowicz against a maniacal prison warden as he breaks into Castle Wolfenstein in an attempt to steal the coordinates to General Deathshead’s compound. In part two – The Dark Secrets of Helga Von Schabbs – our hero's search for the coordinates leads him to the city of Wulfburg where an obsessed Nazi archaeologist is exhuming mysterious artifacts that threaten to unleash a dark and ancient power.
 
-# Review
-
-## Notes
+# Mechanics

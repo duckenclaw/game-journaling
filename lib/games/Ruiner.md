@@ -3,7 +3,6 @@ class: game
 title: Ruiner
 igdb-id: 18857
 cover: co6knu
-status: finished
 game-genre:
   - Shooter
   - Strategy
@@ -27,7 +26,6 @@ game-genre-tags:
   - speedrun mode
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Reikon-Games]]"
@@ -48,6 +46,4 @@ A city where dreams come true. Where you can be whoever you want to be, flickeri
 
 This is Rengkok, purgatory. Dominion of HEAVEN, the leading Virtuality company.
 
-# Review
-
-## Notes
+# Mechanics

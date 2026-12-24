@@ -3,7 +3,6 @@ class: game
 title: "Metaphor: ReFantazio"
 igdb-id: 26602
 cover: co8d9t
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Turn-based strategy (TBS)
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PS5
 engine: 
 developer:
   - "[[Studio-Zero]]"
@@ -46,6 +44,4 @@ The ATLUS 35th Digital Anniversary Edition includes exclusive DLCs to further en
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

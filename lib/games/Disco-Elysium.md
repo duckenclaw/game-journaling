@@ -3,7 +3,6 @@ class: game
 title: Disco Elysium
 igdb-id: 26472
 cover: co1sfj
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -17,7 +16,6 @@ game-genre-tags:
   - gb-studio
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: GB Studio
 developer:
   - "[[Colin]]"
@@ -33,6 +31,4 @@ An unofficial adaptation of the opening portion of Studio ZA/UM's Disco Elysium 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

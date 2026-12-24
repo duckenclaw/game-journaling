@@ -3,7 +3,6 @@ class: game
 title: Lucius
 igdb-id: 5778
 cover: co2iqn
-status: bought
 game-genre:
   - Puzzle
   - Adventure
@@ -44,7 +43,6 @@ game-genre-tags:
   - previously on - gametap
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Shiver-Games]]"
@@ -64,6 +62,4 @@ Orchestrate deadly accidents, using items, tools, and hell’s powers such as te
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Cultist Simulator
 igdb-id: 26878
 cover: co288g
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -20,7 +19,6 @@ game-genre-tags:
 player-perspective:
   - Bird view / Isometric
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[Weather-Factory]]"
@@ -41,6 +39,4 @@ Become a scholar of the unseen arts. Search your dreams for sanity-twisting ritu
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Diceomancer
 igdb-id: 267805
 cover: co7qf8
-status: not started
 game-genre:
   - Strategy
   - Indie
@@ -14,7 +13,6 @@ game-genre-tags:
   - card based combat
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Ultra-Piggy-Studio]]"
@@ -29,6 +27,4 @@ Diceomancer is a roguelike deck-building game. Despite aspiring to live a peacef
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

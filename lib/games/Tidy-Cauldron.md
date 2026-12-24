@@ -3,7 +3,6 @@ class: game
 title: Tidy Cauldron
 igdb-id: 288613
 cover: co83g5
-status: not started
 game-genre:
   - Puzzle
   - Indie
@@ -27,7 +26,6 @@ game-genre-tags:
   - wholesome
   - box art - pixel art
 player-perspective:
-platform: PC
 engine: Unity
 developer:
   - "[[Purring-Campfire]]"
@@ -42,6 +40,4 @@ Help 3 messy witches tidy up their chaos! Arrange uniquely shaped mystical ingre
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

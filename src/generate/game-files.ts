@@ -16,13 +16,10 @@ import { resolveReleasePrecision } from "../igdb/release-precision.js";
 import { fetchBggThings, searchBgg, type BggThing, type BggThingType } from "../bgg/client.js";
 import { rankByTitle } from "./title-match.js";
 import { fsIO, type ContentIO } from "../content/io.js";
-import { writeGameMarkdown, writePublisherMarkdown, writeStudioMarkdown, writeTabletopMarkdown, type GameWriteOptions } from "./markdown-writer.js";
+import { writeGameMarkdown, writePublisherMarkdown, writeStudioMarkdown, writeTabletopMarkdown } from "./markdown-writer.js";
 
 // The pieces of game generation shared by the CLI (generate:single, generate:tabletop) and the
-// admin page: look a game up, write its files, keep games.csv in step.
-
-export const CSV_PATH = "lib/games.csv";
-const CSV_HEADER = "name,status,platform,notes\n";
+// admin page: look a game up and write its files.
 
 /** Fetch everything an IGDB game's file needs (genres, companies, engine...) by id. */
 export async function resolveIgdbGame(igdbGame: IgdbGame): Promise<ResolvedGameData> {
@@ -56,11 +53,10 @@ export async function resolveIgdbGame(igdbGame: IgdbGame): Promise<ResolvedGameD
 export function writeIgdbGameFiles(
   slug: string,
   resolved: ResolvedGameData,
-  options: GameWriteOptions,
   io: ContentIO = fsIO(),
 ): string[] {
   const written = [`lib/games/${slug}.md`];
-  writeGameMarkdown(slug, resolved, options, io);
+  writeGameMarkdown(slug, resolved, io);
 
   const devSlugs = resolved.developers.map(toSlug);
   for (const devSlug of devSlugs) {
@@ -75,8 +71,8 @@ export function writeIgdbGameFiles(
   return written;
 }
 
-export function writeTabletopFiles(slug: string, thing: BggThing, options: GameWriteOptions, io: ContentIO = fsIO()): string[] {
-  writeTabletopMarkdown(slug, thing, options, io);
+export function writeTabletopFiles(slug: string, thing: BggThing, io: ContentIO = fsIO()): string[] {
+  writeTabletopMarkdown(slug, thing, io);
   return [`lib/games/${slug}.md`];
 }
 
@@ -111,66 +107,6 @@ export function emptyGameData(name: string): ResolvedGameData {
     releasePrecision: null,
     releaseHuman: null,
   };
-}
-
-// ──────────────────────────────────────────────
-// games.csv
-// ──────────────────────────────────────────────
-
-function csvLines(io: ContentIO): { raw: string; lines: string[] } {
-  const raw = io.read(CSV_PATH) ?? CSV_HEADER;
-  return { raw, lines: raw.split("\n").filter((l) => l.trim() !== "") };
-}
-
-function rowIndex(lines: string[], gameName: string): number {
-  const nameLC = gameName.trim().toLowerCase();
-  return lines.findIndex((line, i) => i > 0 && line.split(",")[0]?.trim().toLowerCase() === nameLC);
-}
-
-/** Append a "not started" row unless the game is already listed. Returns whether it added one. */
-export function ensureInCsv(gameName: string, platform = "PC", io: ContentIO = fsIO()): boolean {
-  const { raw, lines } = csvLines(io);
-  if (rowIndex(lines, gameName) >= 0) return false;
-  const newLine = `${gameName.trim()},not started,${platform},`;
-  io.write(CSV_PATH, (raw.endsWith("\n") ? raw : raw + "\n") + newLine + "\n");
-  return true;
-}
-
-/** Add the game, or set status and platform on its existing row (notes are kept). */
-export function upsertCsvRow(gameName: string, status: string, platform: string, io: ContentIO = fsIO()): void {
-  const { lines } = csvLines(io);
-  const i = rowIndex(lines, gameName);
-  if (i < 0) {
-    lines.push(`${gameName.trim()},${status},${platform},`);
-  } else {
-    const parts = lines[i].split(",");
-    lines[i] = [parts[0].trim(), status, platform, parts.slice(3).join(",")].join(",");
-  }
-  io.write(CSV_PATH, lines.join("\n") + "\n");
-}
-
-/** A game's CSV status and platform by slug. */
-export function readCsvEntry(slug: string, io: ContentIO = fsIO()): { status: string | null; platform: string | null } | null {
-  const { lines } = csvLines(io);
-  for (let i = 1; i < lines.length; i++) {
-    const parts = lines[i].split(",").map((p) => p.trim());
-    if (toSlug(parts[0] ?? "") === slug) {
-      return { status: normalizeStatus(parts[1] ?? null), platform: parts[2] || "PC" };
-    }
-  }
-  return null;
-}
-
-function normalizeStatus(val: string | null): string | null {
-  if (!val) return null;
-  const n = val.trim().toLowerCase();
-  if (n === "finished") return "finished";
-  if (n === "playing") return "playing";
-  if (n === "played" || n === "started") return "played";
-  if (n === "bought") return "bought";
-  if (n.startsWith("not start")) return "not started";
-  if (n === "not finished") return "played";
-  return null;
 }
 
 // ──────────────────────────────────────────────

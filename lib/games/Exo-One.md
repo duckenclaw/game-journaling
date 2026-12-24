@@ -3,7 +3,6 @@ class: game
 title: Exo One
 igdb-id: 81909
 cover: co1xto
-status: not started
 game-genre:
   - Simulator
   - Adventure
@@ -21,7 +20,6 @@ game-genre-tags:
   - momentum
 player-perspective:
   - Third person
-platform: PC
 engine: Unity 2019
 developer:
   - "[[Exbleative]]"
@@ -41,6 +39,4 @@ A strange signal... an alien craft... an interplanetary, gravity-defying journey
 On the anniversary of the Jupiter disaster, an alien signal transmits construction blueprints for an alien craft, which humanity builds, called Exo One.
 Master a truly alien traversal system and move through enigmatic and desolate alien landscapes in ways you've never experienced. Control gravity itself and build momentum to reach colossal speeds and exhilarating heights.
 
-# Review
-
-## Notes
+# Mechanics

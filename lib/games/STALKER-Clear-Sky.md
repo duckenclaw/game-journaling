@@ -3,7 +3,6 @@ class: game
 title: "S.T.A.L.K.E.R.: Clear Sky"
 igdb-id: 4840
 cover: co5pz9
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -50,7 +49,6 @@ game-genre-tags:
   - immersive
 player-perspective:
   - First person
-platform: PC
 engine: X-Ray Engine
 developer:
   - "[[GSC-Game-World]]"
@@ -71,6 +69,4 @@ The Zone is waiting for you ahead, new locations and unknown threats, spatial ho
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

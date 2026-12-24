@@ -3,7 +3,6 @@ class: game
 title: The Banner Saga
 cover: co27ah
 igdb-id: 5508
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -68,7 +67,6 @@ game-genre-tags:
   - previously on - origin access
 player-perspective:
   - Side view
-platform: PC
 engine: 
 developer:
   - "[[Stoic]]"
@@ -89,6 +87,4 @@ According to the developers, their aim was to create a "mature game for adults i
 
 The first game in the Saga centers on the return of the Dredge, a warlike race that despises humans led by the Bellower, a nigh invincible Dredge who leads them on a warpath on human and Varl. As a wandering army sent to fight against the Dredge and find a weakness for the Bellower, many difficult decisions are made by the caravan that would shape the fate of both man and Varl.
 
-# Review
-
-## Notes
+# Mechanics

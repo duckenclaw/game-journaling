@@ -3,12 +3,10 @@ class: game
 title: Devil May Cry
 igdb-id: 338320
 cover:
-status: finished
 game-genre:
 game-modes:
 game-genre-tags:
 player-perspective:
-platform: Nintendo Switch
 engine: 
 developer:
 publisher:
@@ -22,6 +20,4 @@ In 2005, Capcom announced a Devil May Cry title for the PlayStation Portable. Ho
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Starfield
 igdb-id: 96437
 cover: co39vv
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -21,7 +20,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Creation Engine 2
 developer:
   - "[[Bethesda-Game-Studios]]"
@@ -37,6 +35,4 @@ In this next generation role-playing game set amongst the stars, create any char
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Rain World
 igdb-id: 14761
 cover: co24pm
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -46,7 +45,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - Side view
-platform: 
 engine: Unity
 developer:
   - "[[Videocult]]"
@@ -63,6 +61,4 @@ Rain World is a survival platformer set in an abandoned industrial environment r
 # Synopsis
 "You are a nomadic slugcat, both predator and prey in a broken ecosystem. Intense, bone-crushing rains pound the surface and make life almost impossible for most of the year, but the dry season has just arrived. Grab your spear and brave the industrial wastes, hunting enough food to survive another hibernation cycle, but be wary— other, bigger creatures have the same plan... and slugcats look delicious."
 
-# Review
-
-## Notes
+# Mechanics

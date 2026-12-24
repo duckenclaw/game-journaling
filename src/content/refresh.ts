@@ -52,8 +52,9 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
 async function sync(root: string, sha: string | null, options?: SyncOptions): Promise<SyncState> {
   // A sync makes the database match the files, so an empty or missing lib/ would delete
   // everything. Refuse rather than wipe the wiki.
-  if (!fs.existsSync(path.join(root, "lib/games.csv"))) {
-    throw new Error(`No lib/games.csv under ${root}; not syncing`);
+  const games = path.join(root, "lib/games");
+  if (!fs.existsSync(games) || !fs.readdirSync(games).some((f) => f.endsWith(".md"))) {
+    throw new Error(`No game files under ${games}; not syncing`);
   }
   const [{ db }, { syncAll }] = await Promise.all([import("../db/index.js"), import("../sync/sync-engine.js")]);
   const report = await syncAll(db, process.env.WIKI_OWNER ?? "sen", root, options);

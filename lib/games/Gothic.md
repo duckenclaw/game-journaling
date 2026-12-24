@@ -3,7 +3,6 @@ class: game
 title: Gothic
 igdb-id: 2261
 cover: co25r2
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -72,7 +71,6 @@ game-genre-tags:
   - nocturnality
 player-perspective:
   - Third person
-platform: PC
 engine: ZenGin
 developer:
   - "[[Piranha-Bytes]]"
@@ -89,6 +87,4 @@ You have torn down the magical barrier and released the prisoners of the Mine Va
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Enderal: Forgotten Stories"
 igdb-id: 109367
 cover: co2vjz
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -13,7 +12,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[SureAI]]"
@@ -28,6 +26,4 @@ Enderal is a total conversion for TES V: Skyrim: a game modification that is set
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

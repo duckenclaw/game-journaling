@@ -3,7 +3,6 @@ class: game
 title: Gorilla Tag
 igdb-id: 143228
 cover: coau8c
-status: not started
 game-genre:
   - Platform
   - Indie
@@ -16,7 +15,6 @@ game-genre-tags:
   - vr only
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: Unity
 developer:
   - "[[Another-Axiom]]"
@@ -36,6 +34,4 @@ Become gorilla.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

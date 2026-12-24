@@ -3,7 +3,6 @@ class: game
 title: Arx Fatalis
 igdb-id: 602
 cover: co2zpp
-status: bought
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -34,7 +33,6 @@ game-genre-tags:
   - available on - pc gamepass
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[Arkane-Studios]]"
@@ -54,6 +52,4 @@ This critically acclaimed first-person RPG takes the player on an incredible adv
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Adaca
 igdb-id: 197542
 cover: co506b
-status: not started
 game-genre:
   - Shooter
   - Indie
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[SIRIS-PENDRAKE]]"
@@ -27,6 +25,4 @@ Adaca is a Sci-fi First-person shooter set on the mysterious titular planet. Use
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Control Resonant
 igdb-id: 225582
 cover: coc64f
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat em up
@@ -23,7 +22,6 @@ game-themes:
   - Science fiction
 player-perspective:
   - Third person
-platform: PC
 engine: Northlight Engine
 developer:
   - "[[Remedy-Entertainment]]"
@@ -48,17 +46,7 @@ Join Dylan in this sequel to the multi-award-winning CONTROL to explore the expa
 
 On the path to unlocking the full potential of his supernatural abilities Dylan will also seek out his sister, FBC Director Jesse Faden, as he bids to comprehend and contain the dangers that have spilled beyond the confines of the Oldest House to tear our world apart.
 
-# Review
-
-## Notes
-
-- 3 types of enemies, each unique in resistances and weaknesses, they also all fight each other in certain encounters:
-  - Hiss: No resistances or weaknesses, some heavy enemies gain a **Hiss Shield** or **Armor**.
-  - Mold: Resistant to *Blunt* and *Mold*, weak to *Fire* and *Sharp*. Several types of enemies have variants with **Armor**.
-  - Patterning: Resistant to *Raw*, which makes them very interesting enemies, that require you to use your secondary weapon and combat abilities more.
-
-## Mechanics
-
+# Mechanics
 - [[Aerial Combat]]
 - [[Health and Energy Collectibles]]
 - [[Recurring World Activities]]

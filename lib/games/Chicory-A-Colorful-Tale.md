@@ -3,7 +3,6 @@ class: game
 title: "Chicory: A Colorful Tale"
 igdb-id: 117266
 cover: coayhk
-status: not started
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -19,7 +18,6 @@ game-genre-tags:
   - painting
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: GameMaker Studio 2
 developer:
   - "[[lib/studios/Wishes-Ultd]]"
@@ -38,6 +36,4 @@ The Brush is a one-of-a-kind artifact that can color the world. Naturally, it ne
 
 Something terrible happened. Chicory, superstar artist and wielder of the Brush, is missing, and all the color in the land vanished with her. It’s up to you, Chicory’s number one fan, to pick up the Brush and fill in for her. It’s a big job… but you’re ready for it! Probably!
 
-# Review
-
-## Notes
+# Mechanics

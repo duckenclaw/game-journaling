@@ -3,7 +3,6 @@ class: game
 title: Blue Prince
 igdb-id: 149657
 cover: co9mzd
-status: not started
 game-genre:
   - Puzzle
   - Strategy
@@ -50,7 +49,6 @@ game-genre-tags:
   - dualsense support for pc
 player-perspective:
   - First person
-platform: PS5
 engine: Unity
 developer:
   - "[[Dogubomb]]"
@@ -66,6 +64,4 @@ Welcome to Mt. Holly, where every dawn unveils a new mystery. Navigate through s
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

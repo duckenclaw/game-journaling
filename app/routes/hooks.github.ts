@@ -3,7 +3,7 @@ import { data } from "react-router";
 import type { Route } from "./+types/hooks.github";
 import { freshen } from "../lib/content.server";
 
-// GitHub push webhook: content pushed from Obsidian reaches the site without a redeploy.
+// GitHub push webhook: content pushed to GitHub reaches the site without a redeploy.
 // Configure it on the repo with content type application/json and GITHUB_WEBHOOK_SECRET.
 
 function validSignature(body: string, header: string | null, secret: string): boolean {

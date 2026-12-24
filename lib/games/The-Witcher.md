@@ -3,7 +3,6 @@ class: game
 title: The Witcher
 igdb-id: 80
 cover: co1xrx
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -13,7 +12,6 @@ game-genre-tags:
   - female protagonist
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[CD-Projekt-RED]]"
@@ -29,6 +27,4 @@ The Witcher IV is a single-player, open-world RPG from CD PROJEKT RED. At the st
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

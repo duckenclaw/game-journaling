@@ -3,7 +3,6 @@ class: game
 title: Sid Meier's Civilization V
 igdb-id: 866
 cover: co20up
-status: finished
 game-genre:
   - Strategy
   - Turn-based strategy (TBS)
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Firaxis-Games]]"
@@ -29,6 +27,4 @@ Civilization V: Scrambled Continents is a map pack DLC for Sid Meier's Civilizat
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

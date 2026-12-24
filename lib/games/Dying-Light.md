@@ -3,7 +3,6 @@ class: game
 title: Dying Light
 igdb-id: 3042
 cover: co65yq
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -72,7 +71,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - First person
-platform: PS5
 engine: Chrome Engine
 developer:
   - "[[Techland]]"
@@ -94,9 +92,4 @@ Upset, Brecken tasks Crane with the job of making a deal with Rais. Upon meeting
 
 Meanwhile, a scientist at the Tower named Dr. Imran Zere, who was attempting to develop a cure for the virus, is kidnapped by Rais, prompting Crane to attempt a rescue mission. Crane is also captured by Rais, who reveals that the file he stole contains proof that the GRE intends to weaponize the virus rather than develop a cure and releases the file to the public. Crane manages to escape before being executed, resulting in Rais losing one of his hands during the process. Dr. Zere is killed in the rescue attempt, but manages to tell Crane that he had entrusted his research to Jade, who is tasked with delivering it to another scientist named Dr. Allen Camden. As Crane goes to look for Jade, he finds out that the Defense Ministry is planning to bomb Harran in an effort to completely eradicate the outbreak, claiming that there are no survivors left in the city. He manages to reactivate a radio tower and broadcasts a message to the outside world, thwarting the Ministry's plan. Jade was captured by Rais, who also steals Dr. Zere's research. Crane manages to rescue Jade and recover a part of Dr. Zere's research, but Jade admits that she has been bitten, and pleads with Crane to stop Rais. Jade then succumbs to the wound, forcing Crane to kill her. After killing Rais' assistant, Tair with his own machete, Crane delivers the tissue samples to Dr. Camden, who believes that he is very close to the cure, but needs the rest of Dr. Zere's data. Crane then finds out that Rais has cut a deal with the GRE, in which he will hand over Dr. Zere's research data to them in return for extraction from Harran. Crane then assaults Rais' headquarters (filled with infected) and battles him atop a skyscraper, eventually stabbing Rais in the neck and throwing him off the building. He recovers the research data and decides to turn it over to Dr. Camden instead of the GRE, intending to stay in Harran to help the survivors.
 
-# Review
-
-## Notes
-- [[Loading Screen Recaps]]
-- [[Weapon Durability]]
-- 
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Persona 3
 igdb-id: 9577
 cover: co5mo6
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -58,7 +57,6 @@ game-genre-tags:
   - urban fantasy
 player-perspective:
   - Third person
-platform: PSP
 engine: RenderWare
 developer:
   - "[[Atlus]]"
@@ -76,6 +74,4 @@ Shin Megami Tensei: Persona 3 is a role-playing video game developed by Atlus. I
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

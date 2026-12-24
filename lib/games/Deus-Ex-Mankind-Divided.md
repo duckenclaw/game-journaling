@@ -3,7 +3,6 @@ class: game
 title: "Deus Ex: Mankind Divided"
 igdb-id: 9498
 cover: co25jt
-status: finished
 game-genre:
   - Shooter
   - Puzzle
@@ -124,7 +123,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PC
 engine: Dawn Engine
 developer:
   - "[[Eidos-Montréal]]"
@@ -145,6 +143,4 @@ The year is 2029, and mechanically augmented humans have now been deemed outcast
 
 Now an experienced covert operative, Adam Jensen is forced to operate in a world that has grown to despise his kind. Armed with a new arsenal of state-of-the-art weapons and augmentations, he must choose the right approach, along with who to trust, in order to unravel a vast worldwide conspiracy.
 
-# Review
-
-## Notes
+# Mechanics

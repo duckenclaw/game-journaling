@@ -3,7 +3,6 @@ class: game
 title: Tekken 7
 igdb-id: 394038
 cover: cobq31
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -29,7 +28,6 @@ game-genre-tags:
   - the game awards - best fighting game - nominee
 player-perspective:
   - Side view
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Bandai-Namco-Studios]]"
@@ -45,6 +43,4 @@ Experience the epic conclusion of the Mishima clan and unravel the reasons behin
 # Synopsis
 With the war between the Mishima Zaibatsu and G Corporation raging on, the battles soon turn over to G Corporation's favor, as the Zaibatsu's leader, Jin Kazama suddenly disappears. Exploiting his absence, Heihachi Mishima regains control of the Zaibatsu, and maintains the antagonistic role of the company in the fight against Kazuya Mishima and G Corporation. As the war reaches its end, so does the conflict of the Mishima family.
 
-# Review
-
-## Notes
+# Mechanics

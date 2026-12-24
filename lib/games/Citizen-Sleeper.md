@@ -3,7 +3,6 @@ class: game
 title: Citizen Sleeper
 igdb-id: 152271
 cover: co4zl5
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -20,7 +19,6 @@ game-genre-tags:
   - conversation
 player-perspective:
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[Jump-Over-the-Age]]"
@@ -36,6 +34,4 @@ Pressures in the Helion system bring the first ships of a refugee flotilla to Er
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

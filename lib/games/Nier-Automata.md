@@ -3,7 +3,6 @@ class: game
 title: "NieR: Automata"
 igdb-id: 11208
 cover: co5pcj
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -40,7 +39,6 @@ player-perspective:
   - Third person
   - Side view
   - Text
-platform: PC
 engine: 
 developer:
   - "[[PlatinumGames]]"
@@ -63,6 +61,4 @@ The Council of Humanity organizes a resistance of android soldiers in an effort 
 
 In the forsaken wasteland below, the war between the machines and the androids rages on. A war that is soon to unveil the long-forgotten truth of this world...
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: "Dishonored: Death of the Outsider"
 igdb-id: 37030
 cover: co5pd2
-status: finished
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -44,7 +43,6 @@ game-genre-tags:
   - swarming enemies
 player-perspective:
   - First person
-platform: PC
 engine: Void Engine
 developer:
   - "[[Arkane-Studios]]"
@@ -61,6 +59,4 @@ Dishonored: Death of the Outsider is a standalone expansion pack and a sequel to
 # Synopsis
 Set a couple of months after the end of Dishonored 2, Billie Lurk returns to Karnaca to reunite with her mentor, the legendary assassin Daud. Together, they will explore the dark underbelly of the city to recover artifacts in order to kill the source of chaos within the Empire, the Outsider himself. The story will delve more into the Outsider's past and the reason for his existence.
 
-# Review
-
-## Notes
+# Mechanics

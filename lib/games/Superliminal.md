@@ -3,7 +3,6 @@ class: game
 title: Superliminal
 igdb-id: 68447
 cover: co1uqz
-status: not started
 game-genre:
   - Puzzle
   - Adventure
@@ -22,7 +21,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Pillow-Castle-Games]]"
@@ -43,6 +41,4 @@ This game features a wonderfully subdued world, an intriguingly voiced narrative
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

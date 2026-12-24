@@ -3,7 +3,6 @@ class: game
 title: Risk of Rain 2
 igdb-id: 28512
 cover: coaavb
-status: played
 game-genre:
   - Shooter
   - Adventure
@@ -20,7 +19,6 @@ game-genre-tags:
   - previously on - stadia pro
 player-perspective:
   - Third person
-platform: PC
 engine: Unity
 developer:
   - "[[Hopoo-Games]]"
@@ -41,6 +39,4 @@ With each run, you’ll learn the patterns of your foes, and even the longest od
 
 Myriad survivors, items, enemies, and bosses return to Risk 2, and many new ones are joining the fight. Brand new survivors like the Artificer and MUL-T debut alongside classic survivors such as the Engineer, Huntress, and–of course–the Commando. With over 75 items to unlock and exploit, each run will keep you cleverly strategizing your way out of sticky situations.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Kerbal Space Program
 igdb-id: 3102
 cover: co26n5
-status: not started
 game-genre:
   - Simulator
   - Indie
@@ -31,7 +30,6 @@ player-perspective:
   - First person
   - Third person
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Squad]]"
@@ -46,6 +44,4 @@ In Kerbal Space Program, take charge of the space program for the alien race kno
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

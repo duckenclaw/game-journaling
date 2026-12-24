@@ -3,7 +3,6 @@ class: game
 title: Nier Replicant
 igdb-id: 80468
 cover: coayqc
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -16,7 +15,6 @@ player-perspective:
   - Third person
   - Side view
   - Text
-platform: PC
 engine: 
 developer:
   - "[[Cavia]]"
@@ -34,6 +32,4 @@ The story of Nier Replicant begins in the summer of 2053 in the ruins of an unid
 
 The story continues some 1,412 years in the future where a boy named Nier endures a similar struggle. His only sister has succumbed to a violent cough and must remain in bed while he searches for a cure. Though much time has passed, the world in which this brother and sister resides is, in many ways, one of a simpler time. Villagers live in modest homes and work together to ensure a better life for their community. The entire village knows of young Yonah's illness, and lends their support by hiring Nier for numerous odd jobs and errands. Some would say the work is beneath a man of his caliber, but he holds his head high and does whatever he can to provide for his sister, all the while hoping that the village's wisest member, Popola, and her twin sister Devola can discover a cure.
 
-# Review
-
-## Notes
+# Mechanics

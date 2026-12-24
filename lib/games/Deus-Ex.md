@@ -3,7 +3,6 @@ class: game
 title: Deus Ex
 igdb-id: 41
 cover: cocc3x
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -12,7 +11,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - First person
-platform: PC
 engine: 
 developer:
   - "[[Ion-Storm]]"
@@ -30,6 +28,4 @@ Deus Ex Complete sees both games in the ground-breaking collection - Deus Ex and
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

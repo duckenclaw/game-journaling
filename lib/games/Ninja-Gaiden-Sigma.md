@@ -3,7 +3,6 @@ class: game
 title: Ninja Gaiden Sigma
 igdb-id: 5974
 cover: cob1tx
-status: finished
 game-genre:
   - Hack and slash/Beat em up
   - Adventure
@@ -73,7 +72,6 @@ game-themes:
   - Action
 player-perspective:
   - Third person
-platform: Nintendo Switch
 engine:
 developer:
   - "[[Team-NINJA]]"
@@ -93,6 +91,4 @@ Ninja Gaiden Sigma, stylized as Ninja Gaiden Σ, is an action-adventure game dev
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

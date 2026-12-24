@@ -3,7 +3,6 @@ class: game
 title: The Binding of Isaac
 igdb-id: 2132
 cover: co1qll
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -142,7 +141,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Adobe Flash Player
 developer:
   - "[[Edmund-McMillen]]"
@@ -164,6 +162,4 @@ The voice once again speaks to Isaac's mother, stating that Isaac must be cut of
 
 During the game's loading points, Isaac is shown curled up in a ball, crying. His thoughts are visible, ranging among rejection from his mother and humiliation from his peers to a scenario involving his own death. The game features 13 endings, one after each major boss fight.
 
-# Review
-
-## Notes
+# Mechanics

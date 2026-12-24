@@ -3,7 +3,6 @@ class: game
 title: Rue Valley
 igdb-id: 217012
 cover: co8xsk
-status: not started
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -18,7 +17,6 @@ game-genre-tags:
   - time loop
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity
 developer:
   - "[[Emotion-Spark-Studio]]"
@@ -34,6 +32,4 @@ A highly emotional RPG with Personality System and Mind Map Mechanics. Survive t
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Phantom Blade Zero
 igdb-id: 250618
 cover: cococe
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat em up
@@ -21,7 +20,6 @@ game-themes:
   - Open world
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[S-Game]]"
@@ -41,6 +39,4 @@ Rain mixes with blood, mercy entangles with vengeance. Soul's journey is one of 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

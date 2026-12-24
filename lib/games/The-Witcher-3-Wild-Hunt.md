@@ -3,7 +3,6 @@ class: game
 title: "The Witcher 3: Wild Hunt"
 igdb-id: 1942
 cover: coaarl
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -15,7 +14,6 @@ game-genre-tags:
   - compilation
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
 publisher:
@@ -30,6 +28,4 @@ A bundle containing The Witcher 3: Wild Hunt and Dark Souls III.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

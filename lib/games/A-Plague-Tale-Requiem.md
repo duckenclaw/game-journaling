@@ -3,7 +3,6 @@ class: game
 title: "A Plague Tale: Requiem"
 igdb-id: 152242
 cover: co5pwb
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -25,7 +24,6 @@ game-genre-tags:
   - historical fiction
 player-perspective:
   - Third person
-platform: PS5
 engine: Zouna
 developer:
   - "[[Asobo-Studio]]"
@@ -42,6 +40,4 @@ A Plague Tale: Requiem is an action-adventure game similar to its predecessor. T
 # Synopsis
 After escaping their devastated homeland, Amicia and Hugo travel far south to new regions and vibrant cities. There, they attempt to start a new life and control Hugo’s curse. But when Hugo’s powers reawaken, death and destruction return in a flood of devouring rats. Forced to flee once more, the siblings place their hopes on a prophesized island that may hold the key to saving Hugo.
 
-# Review
-
-## Notes
+# Mechanics

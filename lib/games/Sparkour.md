@@ -3,7 +3,6 @@ class: game
 title: Sparkour
 igdb-id: 34852
 cover: co2rdh
-status: not started
 game-genre:
   - Racing
   - Indie
@@ -12,7 +11,6 @@ game-modes:
   - Multiplayer
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -25,6 +23,4 @@ Sparkour is a 4-Player First-Person Racing game, where you and your friends use 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

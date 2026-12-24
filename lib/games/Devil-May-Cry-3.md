@@ -3,7 +3,6 @@ class: game
 title: "Devil May Cry 3: Dante's Awakening"
 cover: co1u6u
 igdb-id: 136
-status: finished
 game-genre:
   - Shooter
   - Hack and slash/Beat 'em up
@@ -81,7 +80,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[Capcom-Production-Studio-1]]"
@@ -98,6 +96,4 @@ Devil May Cry 3: Dante's Awakening is a prequel to the first Devil May Cry. The 
 # Synopsis
 Set a decade before the events of the first Devil May Cry in an enchanted tower, Temen-ni-gru, the story centers on the dysfunctional relationship between Dante and his brother Vergil.
 
-# Review
-
-## Notes
+# Mechanics

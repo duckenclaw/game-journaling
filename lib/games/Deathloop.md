@@ -3,7 +3,6 @@ class: game
 title: Deathloop
 igdb-id: 113598
 cover: co4nzt
-status: finished
 game-genre:
   - Shooter
   - Adventure
@@ -40,7 +39,6 @@ game-genre-tags:
   - immersive sim
 player-perspective:
   - First person
-platform: PS5
 engine: Void Engine
 developer:
   - "[[Arkane-Studios]]"
@@ -63,6 +61,4 @@ Use powerful weapons and abilities to take out eight key targets across the stun
 
 Lurking in the shadows is rival assassin Julianna whose sole mission is to take Colt out and keep the loop going. Learn from each cycle, try new paths and approaches to break the loop once and for all.
 
-# Review
-
-## Notes
+# Mechanics

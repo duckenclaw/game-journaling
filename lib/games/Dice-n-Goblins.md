@@ -3,7 +3,6 @@ class: game
 title: Dice 'n Goblins
 igdb-id: 302395
 cover: co8u6a
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -14,7 +13,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Side view
-platform: PC
 engine: Godot Engine
 developer:
   - "[[Tsukumogami-Software]]"
@@ -30,6 +28,4 @@ Explore a mysterious dungeon in this dungeon-crawler RPG. Fight with dice in tur
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

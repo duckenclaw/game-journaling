@@ -3,7 +3,6 @@ class: game
 title: "Star Wars: Knights of the Old Republic"
 cover: co1tmz
 igdb-id: 116
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -117,7 +116,6 @@ game-genre-tags:
   - previously on - prime gaming
 player-perspective:
   - Third person
-platform: PC
 engine: Odyssey
 developer:
   - "[[BioWare]]"
@@ -144,6 +142,4 @@ The game opens with the player's character - the player can choose a face and be
 
 The game is a part of the Star Wars Legends Universe.
 
-# Review
-
-## Notes
+# Mechanics

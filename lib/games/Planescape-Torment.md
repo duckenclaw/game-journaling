@@ -3,7 +3,6 @@ class: game
 title: "Planescape: Torment"
 igdb-id: 832
 cover: co3ggb
-status: finished
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -120,7 +119,6 @@ game-genre-tags:
   - male protagonist
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Infinity Engine
 developer:
   - "[[Black-Isle-Studios]]"
@@ -137,6 +135,4 @@ A CRPG set in the Dungeons & Dragons setting of Planescape in which The Nameless
 # Synopsis
 The game's story begins when The Nameless One wakes up in a mortuary. He is immediately approached by a floating skull, Morte, who offers advice on how to escape. Morte also reads the tattoos written on The Nameless One's back, which were inked there as reminders to himself, that contain instructions to find a man named Pharod. After a conversation with the ghost of his former lover, Deionarra, and passing by various undead, The Nameless One leaves the mortuary to explore the slums of Sigil.
 
-# Review
-
-## Notes
+# Mechanics

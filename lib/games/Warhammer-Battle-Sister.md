@@ -3,7 +3,6 @@ class: game
 title: "Warhammer 40,000: Battle Sister"
 cover: coa0a7
 igdb-id: 146646
-status: not started
 game-genre:
   - Shooter
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Virtual Reality
-platform: PC
 engine: 
 developer:
   - "[[Pixel-Toys]]"
@@ -34,6 +32,4 @@ This all-action shooter arms you with a range of super-powerful weapons and abil
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Quantum Beast
 igdb-id: 295526
 cover: co812q
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Indie
@@ -11,7 +10,6 @@ game-modes:
   - Single player
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
 publisher:
@@ -24,6 +22,4 @@ Quantum Beast is a hardcore sci-fi stylish action fighting game where you need t
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

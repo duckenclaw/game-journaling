@@ -3,7 +3,6 @@ class: game
 title: Aliens vs. Predator
 igdb-id: 560
 cover: co2a29
-status: finished
 game-genre:
   - Shooter
 game-modes:
@@ -79,7 +78,6 @@ game-genre-tags:
   - gamescom 2009
 player-perspective:
   - First person
-platform: PC
 engine: Asura
 developer:
   - "[[Rebellion-Developments]]"
@@ -103,6 +101,4 @@ Play all sides off against each other in a series of unique 3-way online modes a
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: Doki Doki Literature Club!
 igdb-id: 55935
 cover: co6p5e
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -36,7 +35,6 @@ game-genre-tags:
   - conversation
 player-perspective:
   - Text
-platform: PC
 engine: Unity
 developer:
   - "[[Team-Salvato]]"
@@ -58,6 +56,4 @@ You play as the main character, who reluctantly joins the Literature Club in sea
 
 Now, the original mind-shattering DDLC experience is packed with tons of new features and content exclusive to Doki Doki Literature Club Plus!
 
-# Review
-
-## Notes
+# Mechanics

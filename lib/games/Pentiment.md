@@ -3,7 +3,6 @@ class: game
 title: Pentiment
 igdb-id: 204623
 cover: co4v1e
-status: finished
 game-genre:
   - Puzzle
   - Role-playing (RPG)
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Side view
-platform: PC
 engine: Unity
 developer:
   - "[[Obsidian-Entertainment]]"
@@ -29,6 +27,4 @@ A 16th-century narrative adventure set in Upper Bavaria, following Andreas Maler
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

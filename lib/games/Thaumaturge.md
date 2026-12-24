@@ -3,7 +3,6 @@ class: game
 title: The Thaumaturge
 cover: cob3e3
 igdb-id: 239942
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Turn-based strategy (TBS)
@@ -21,7 +20,6 @@ game-themes:
   - Mystery
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unreal Engine 5
 developer:
   - "[[Fools-Theory]]"
@@ -37,6 +35,4 @@ The Thaumaturge is a story-driven RPG with morally ambiguous choices, taking pla
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

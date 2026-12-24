@@ -3,7 +3,6 @@ class: game
 title: Dread Delusion
 igdb-id: 159735
 cover: co3oxx
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -20,7 +19,6 @@ game-genre-tags:
   - arpg
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Lovely-Hellplace]]"
@@ -40,6 +38,4 @@ There are whispers of a festering sickness, corrupting the people and the earth 
 
 The Clockwork God has calculated that a savior will emerge. But even God has been known to malfunction, of late.
 
-# Review
-
-## Notes
+# Mechanics

@@ -3,7 +3,6 @@ class: game
 title: The Outer Worlds
 igdb-id: 113114
 cover: co2eew
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -23,7 +22,6 @@ game-genre-tags:
   - the game awards - game of the year - nominee
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Obsidian-Entertainment]]"
@@ -44,6 +42,4 @@ Lost in transit while on a colonist ship bound for the furthest edge of the gala
 
 Welcome to the future - try not to break it.
 
-# Review
-
-## Notes
+# Mechanics

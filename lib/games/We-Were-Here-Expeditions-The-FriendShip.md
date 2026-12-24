@@ -3,7 +3,6 @@ class: game
 title: "We Were Here Expeditions: The FriendShip"
 igdb-id: 266676
 cover: co72yn
-status: bought
 game-genre:
   - Puzzle
   - Adventure
@@ -16,7 +15,6 @@ game-genre-tags:
   - online coop
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[Total-Mayhem-Games]]"
@@ -32,6 +30,4 @@ Partner up with your friend online and test your friendship by solving puzzles t
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

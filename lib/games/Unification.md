@@ -3,7 +3,6 @@ class: game
 title: Unification
 igdb-id: 129350
 cover: co4qjo
-status: not started
 game-genre:
   - Adventure
   - Indie
@@ -14,7 +13,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Virtual Reality
-platform: PC
 engine: 
 developer:
   - "[[CrushPoint-Games]]"
@@ -29,6 +27,4 @@ Gravity / Control / Chaos / Silence / Rebirth
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

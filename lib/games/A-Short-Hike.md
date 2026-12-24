@@ -3,7 +3,6 @@ class: game
 title: A Short Hike
 igdb-id: 116753
 cover: co6e83
-status: finished
 game-genre:
   - Adventure
   - Indie
@@ -84,7 +83,6 @@ game-genre-tags:
   - collection log
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: Unity 2021
 developer:
   - "[[adamgryu]]"
@@ -102,6 +100,4 @@ Hike, climb, and soar through the peaceful mountainside landscapes of Hawk Peak 
 # Synopsis
 The main character is Claire, a young anthropomorphic bird who travels to Hawk Peak Provincial Park, where her Aunt May works as a ranger, to spend days off. However, Claire cannot get cellphone reception unless she reaches the top of the peak, and is expecting an important call. For this reason, she decides to reach the highest point in the park.
 
-# Review
-
-## Notes
+# Mechanics

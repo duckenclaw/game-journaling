@@ -3,7 +3,6 @@ class: game
 title: Arcane Blast
 igdb-id: 270868
 cover: co8od4
-status: not started
 game-genre:
   - Indie
 game-modes:
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: Unity3D
 developer:
   - "[[Campfire-Studio]]"
@@ -29,6 +27,4 @@ Arcane Blast is a fast-paced, action-packed roguelike brimming with sorcery. Mas
 # Synopsis
 Felix Lunnoson, Adrian's oldest student, finds a lost magical artifact, the Sphere of Outcasts, and uses it to imprison his teacher in a time dungeon. Adrian, who finds himself in the ShadowVillie world, recreates his castle with his last strength, but is deprived of his magic. The player as Adrian explores the roguelike world of ShadowVillie, destroys bosses to unlock magiс powers, meets creatures with unique set of abilities, and strives to return to the real world by unlocking ShadowVillie's secrets and mastering elements to restore his former power.
 
-# Review
-
-## Notes
+# Mechanics

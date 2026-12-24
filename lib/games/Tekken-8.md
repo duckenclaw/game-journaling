@@ -3,7 +3,6 @@ class: game
 title: Tekken 8
 igdb-id: 217590
 cover: co7lbb
-status: finished
 game-genre:
   - Fighting
 game-modes:
@@ -63,7 +62,6 @@ game-genre-tags:
   - robot
 player-perspective:
   - Side view
-platform: PS5
 engine: Unreal Engine 5
 developer:
   - "[[Bandai-Namco-Studios]]"
@@ -78,6 +76,4 @@ Tekken 8 is the eighth canon release and tenth overall entry in the Tekken serie
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

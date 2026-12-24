@@ -29,15 +29,17 @@ const neva = (extra = "") => `---
 class: game
 title: Neva
 igdb-id: 250621
-${extra}status: played
-game-genre: [Platform]
+${extra}game-genre: [Platform]
 developer: "[[Nomada-Studio]]"
 ---
+# Synopsis
+A story.
+
+## Seasons
+Four.
+
 # Mechanics
 - [[Dash]]
-
-# Review
-Lovely.
 `;
 
 const game = async (slug: string) => (await db.select().from(schema.games).where(eq(schema.games.slug, slug)))[0];
@@ -59,7 +61,6 @@ beforeEach(async () => {
   await migrate(pg, { migrationsFolder: "drizzle" });
   db = pg as unknown as Database;
 
-  write("games.csv", "name,status,platform,notes\n");
   write("games/Neva.md", neva());
   write("mechanics/Dash.md", "---\nclass: mechanic\n---\n# Definition\nFast.\n\n# Games\n## [[Neva]]\nThrough enemies.\n");
   write("entities/Neva/Mask.md", '---\nclass: enemy\ngame: "[[Neva]]"\nmechanics: ["[[Dash]]"]\n---\n# Description\nDark.\n');
@@ -84,7 +85,6 @@ test("a rename with former-names keeps the row, lists, entities and notes", asyn
 });
 
 test("a rename without former-names is recognised by its IGDB id, and stays recognised", async () => {
-  write("games.csv", "name,status,platform,notes\nNeva,played,PC,\n"); // a leftover row makes no stub
   move("games/Neva.md", "games/Neva-2024.md");
   for (let i = 0; i < 2; i++) {
     const report = await sync();
@@ -109,6 +109,8 @@ test("a renamed mechanic keeps its links", async () => {
 test("a game on anyone's list survives losing its file, until it leaves the list", async () => {
   write("games/Hades.md", "---\nclass: game\n---\n");
   await sync();
+  const [me] = await db.select().from(schema.users).where(eq(schema.users.handle, "sen"));
+  await db.insert(schema.libraryEntries).values({ userId: me.id, gameId: (await game("Hades")).id });
   remove("games/Hades.md");
   remove("games/Neva.md");
   const report = await sync();
@@ -154,10 +156,13 @@ test("one broken page doesn't blank the pages that link to it", async () => {
   assert.equal((await db.select().from(schema.entityMechanics)).length, 1);
 });
 
+test("sections are read whole, up to the next top-level heading", async () => {
+  assert.equal((await game("Neva")).synopsisMd, "A story.\n\n## Seasons\nFour.");
+});
+
 test("removing many pages at once needs permission", async () => {
   for (let i = 0; i <= MAX_DELETIONS; i++) write(`games/Game-${i}.md`, "---\nclass: game\n---\n");
   await sync();
-  await db.delete(schema.libraryEntries); // listed games would stay anyway
   for (let i = 0; i <= MAX_DELETIONS; i++) remove(`games/Game-${i}.md`);
   await assert.rejects(sync(), /would remove 21 pages/);
   assert.ok(await game("Game-0"), "nothing changed");

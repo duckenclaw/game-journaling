@@ -1,7 +1,7 @@
 # Opening the wiki to other people
 
 Status: agreed direction, 24 December 2026. Problems 1, 3, 4, 5 and 6 below are fixed, the licences
-are in place, and the site owns the game list. The rest is still to do.
+are in place, and the game list lives only on the site (steps 1 and 2 below). The rest is still to do.
 
 ## Summary
 
@@ -180,11 +180,9 @@ markdown.
 Each step is useful by itself. Outside contributions can start after step 3.
 
 1. **Make it safe.** Fix problems 1, 3, 4 and 6, with tests. *Done.*
-2. **Move my list to the site.**
-   - Stop syncing the list; add the status control, notes editor, export and restore. *Done.*
-   - Turn on database backups, and confirm the list on the live site.
-   - Only then remove it from the files. Retire `games.csv` and `Home.md`, and turn off DataviewJS.
-     20 games exist only in `games.csv` and need a file first.
+2. **Move my list to the site.** The site owns the list, it is out of the game files, and `games.csv`,
+   `Home.md` and the Obsidian setup are gone. *Done.* Still to do on my laptop: turn DataviewJS off
+   if I keep using Obsidian.
 3. **Open the content repo.** Split it out with its history, add the check, protect `main`, write the
    contributing guide, add licences, and add **Edit on GitHub** links. *People can now contribute.*
 4. **Add the site editor.** GitHub sign-in, the GitHub App, editor and preview, proposals, review

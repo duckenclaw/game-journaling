@@ -3,7 +3,6 @@ class: game
 title: Mass Effect 3
 igdb-id: 75
 cover: co1x7q
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -13,7 +12,6 @@ game-modes:
 game-genre-tags:
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[BioWare]]"
@@ -34,6 +32,4 @@ The N7 Digital Deluxe Edition contains:
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

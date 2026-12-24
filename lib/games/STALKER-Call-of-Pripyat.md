@@ -3,7 +3,6 @@ class: game
 title: "S.T.A.L.K.E.R.: Call of Pripyat"
 igdb-id: 7605
 cover: coa4r9
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -53,7 +52,6 @@ game-genre-tags:
   - immersive
 player-perspective:
   - First person
-platform: PC
 engine: X-Ray Engine
 developer:
   - "[[GSC-Game-World]]"
@@ -77,6 +75,4 @@ From now on, everything depends on you.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

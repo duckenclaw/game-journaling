@@ -3,12 +3,10 @@ class: game
 title: Spore
 igdb-id: 1876
 cover: co2ac9
-status: finished
 game-genre:
 game-modes:
 game-genre-tags:
 player-perspective:
-platform: PC
 engine: 
 developer:
   - "[[GameFlow]]"
@@ -30,6 +28,4 @@ The Galactic Edition includes:
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

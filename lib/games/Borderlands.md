@@ -3,7 +3,6 @@ class: game
 title: Borderlands
 igdb-id: 498
 cover: co20tx
-status: not started
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -31,7 +30,6 @@ game-genre-tags:
   - previously on - utomik
 player-perspective:
   - First person
-platform: PC
 engine: Unreal Engine 3
 developer:
   - "[[Gearbox-Software]]"
@@ -61,6 +59,4 @@ Intense Vehicular Combat - Get behind the wheel and engage in intense vehicle-to
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

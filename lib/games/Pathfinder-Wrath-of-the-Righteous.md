@@ -3,7 +3,6 @@ class: game
 title: "Pathfinder: Wrath of the Righteous"
 igdb-id: 127254
 cover: co1uq7
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Strategy
@@ -29,7 +28,6 @@ game-genre-tags:
   - turn-based rpg
 player-perspective:
   - Bird view / Isometric
-platform: PC
 engine: 
 developer:
   - "[[Owlcat-Games]]"
@@ -53,6 +51,4 @@ A cast of more than 10 unique companions is ready to join your cause. Earn their
 
 Explore nine unique Mythic Paths: obtain extraordinary abilities and shape everything that comes next. Your decisions might transform you into a celestial Angel, a raging Demon, a powerful Lich, a cunning Trickster, an otherworldly Aeon, a rebellious Azata, a wise Gold Dragon, an insatiable Swarm That Walks - or remain mortal and walk the arduous path toward becoming a living Legend.
 
-# Review
-
-## Notes
+# Mechanics

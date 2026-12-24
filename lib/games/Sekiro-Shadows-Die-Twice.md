@@ -3,7 +3,6 @@ class: game
 title: "Sekiro: Shadows Die Twice"
 igdb-id: 76882
 cover: co2a23
-status: not started
 game-genre:
   - Adventure
 game-modes:
@@ -23,7 +22,6 @@ game-genre-tags:
   - the game awards - world premiere
 player-perspective:
   - Third person
-platform: PS5
 engine: 
 developer:
   - "[[FromSoftware]]"
@@ -42,6 +40,4 @@ The game takes place in a re-imagined late 16th century Sengoku period Japan. At
 
 Twenty years later, the Ashina clan are on the brink of collapse due to a combination of the now elderly Isshin having fallen ill and the clan's enemies steadily closing in from all sides. Desperate to find a way to prevent the fall of his clan, Isshin's grandson Genichiro captures the Divine Heir Kuro, in hopes of using his "Dragon Heritage" to create an immortal army.
 
-# Review
-
-## Notes
+# Mechanics

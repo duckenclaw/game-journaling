@@ -3,7 +3,6 @@ class: game
 title: Dark Souls II
 igdb-id: 2368
 cover: cobysr
-status: bought
 game-genre:
   - Role-playing (RPG)
   - Adventure
@@ -75,7 +74,6 @@ game-genre-tags:
   - interconnected-world
 player-perspective:
   - Third person
-platform: PC
 engine: 
 developer:
   - "[[FromSoftware]]"
@@ -94,6 +92,4 @@ The online servers were shut down on March 31st, 2024.
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

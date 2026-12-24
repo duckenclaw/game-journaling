@@ -3,7 +3,6 @@ class: game
 title: Noita
 igdb-id: 52006
 cover: co1qp1
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -20,7 +19,6 @@ game-genre-tags:
   - roguelite
 player-perspective:
   - Side view
-platform: PC
 engine: Falling Everything Engine
 developer:
   - "[[Nolla-Games]]"
@@ -36,6 +34,4 @@ Noita is a magical action roguelite set in a world where every pixel is physical
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

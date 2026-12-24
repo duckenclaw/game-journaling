@@ -3,7 +3,6 @@ class: game
 title: No More Heroes III
 igdb-id: 119387
 cover: co2th2
-status: finished
 game-genre:
   - Role-playing (RPG)
   - Arcade
@@ -109,7 +108,6 @@ game-genre-tags:
   - bestiary
 player-perspective:
   - Bird view / Isometric
-platform: PS5
 engine: 
 developer:
   - "[[F-K-Digital-Pty-Ltd.]]"
@@ -127,6 +125,4 @@ Witch and Hero 3 is an action game where you control the Witch, Hero and Little 
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

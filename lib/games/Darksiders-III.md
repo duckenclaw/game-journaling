@@ -3,7 +3,6 @@ class: game
 title: Darksiders III
 igdb-id: 28380
 cover: co1qqk
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Hack and slash/Beat 'em up
@@ -18,7 +17,6 @@ game-genre-tags:
   - previously on - stadia pro
 player-perspective:
   - Third person
-platform: PC
 engine: Unreal Engine 4
 developer:
   - "[[Gunfire-Games]]"
@@ -35,6 +33,4 @@ Return to an apocalyptic planet Earth in Darksiders III, a hack-n-slash action a
 # Synopsis
 Earth is now overrun by the Seven Deadly Sins and the mystical creatures and degenerated beings that serve them. The Charred Council calls upon Fury to battle from the heights of heaven down through the depths of hell in a quest to restore humanity and prove that she is the most powerful of the Four Horsemen.
 
-# Review
-
-## Notes
+# Mechanics

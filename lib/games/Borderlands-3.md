@@ -3,7 +3,6 @@ class: game
 title: Borderlands 3
 igdb-id: 19164
 cover: co20r3
-status: finished
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -18,7 +17,6 @@ game-genre-tags:
 player-perspective:
   - First person
   - Third person
-platform: PS5
 engine: Unreal Engine 4
 developer:
   - "[[Gearbox-Software]]"
@@ -34,6 +32,4 @@ The original shooter-looter returns, packing bazillions of guns and a mayhem-fue
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

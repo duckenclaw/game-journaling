@@ -3,7 +3,6 @@ class: game
 title: "Warhammer: Vermintide 2"
 igdb-id: 55189
 cover: co20u8
-status: bought
 game-genre:
   - Shooter
   - Role-playing (RPG)
@@ -20,7 +19,6 @@ game-genre-tags:
   - available on - xbox gamepass
 player-perspective:
   - First person
-platform: PC
 engine: Autodesk Stingray
 developer:
   - "[[Fatshark]]"
@@ -36,6 +34,4 @@ Warhammer: Vermintide 2 is the sequel to the critically acclaimed Vermintide. It
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

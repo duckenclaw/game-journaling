@@ -3,7 +3,6 @@ class: game
 title: Carrion
 igdb-id: 90055
 cover: co2eau
-status: not started
 game-genre:
   - Platform
   - Adventure
@@ -37,7 +36,6 @@ game-genre-tags:
   - steam families
 player-perspective:
   - Side view
-platform: PC
 engine: MonoGame
 developer:
   - "[[Phobia-Game-Studio]]"
@@ -53,6 +51,4 @@ Carrion is a reverse horror game in which you assume the role of an amorphous al
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

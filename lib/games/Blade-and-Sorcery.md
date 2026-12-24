@@ -3,7 +3,6 @@ class: game
 title: Blade & Sorcery
 igdb-id: 111474
 cover: co8zqy
-status: played
 game-genre:
   - Fighting
   - Role-playing (RPG)
@@ -18,7 +17,6 @@ game-genre-tags:
   - vr only
 player-perspective:
   - Virtual Reality
-platform: VR
 engine: Unity
 developer:
   - "[[WarpFrog]]"
@@ -33,6 +31,4 @@ Blade & Sorcery is a built-for-VR medieval fantasy sandbox with full physics dri
 
 # Synopsis
 
-# Review
-
-## Notes
+# Mechanics

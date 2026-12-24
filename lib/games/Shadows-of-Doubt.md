@@ -3,7 +3,6 @@ class: game
 title: Shadows of Doubt
 igdb-id: 119273
 cover: co5bat
-status: not started
 game-genre:
   - Role-playing (RPG)
   - Simulator
@@ -58,7 +57,6 @@ game-genre-tags:
   - crouching
 player-perspective:
   - First person
-platform: PC
 engine: Unity
 developer:
   - "[[ColePowered-Games]]"
@@ -81,6 +79,4 @@ Break into apartments, rifle through secret documents and hack security systems.
 # Synopsis
 There’s a serial killer on the loose, and it’s up to you to catch them by any means necessary, with the condition that you keep a low profile. A unique mix of procedural generation and hand-crafted design enables every room of every building to be explored. Citizens go about their lives independent of the player as you watch from the Shadows, in search of crucial information.
 
-# Review
-
-## Notes
+# Mechanics
