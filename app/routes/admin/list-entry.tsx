@@ -35,7 +35,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
 export async function action({ request, params }: Route.ActionArgs) {
   // A redirect to the login page would throw away what was just written.
-  if (!(await isAdmin(request))) return { error: "You're logged out. Log in from another tab, then save again here." };
+  if (!(await isAdmin(request))) return { error: "You're signed out, or your account can't edit here. Sign in from another tab, then save again here." };
 
   const { game, userId } = await load(params.slug);
   const form = await request.formData();

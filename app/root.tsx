@@ -17,7 +17,7 @@ import {
 import type { Route } from "./+types/root";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
 import { useNonce } from "./lib/nonce";
-import { isAdmin } from "./lib/auth.server";
+import { getViewer, signInEnabled } from "./lib/auth.server";
 import { contributeUrl } from "./lib/repo.server";
 import "./styles/app.css";
 import "./styles/mobile.css";
@@ -25,7 +25,13 @@ import "./styles/mobile.css";
 const OWNER = "sen";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  return { contributeUrl: contributeUrl(), admin: await isAdmin(request) };
+  const { account, admin } = await getViewer(request);
+  return {
+    contributeUrl: contributeUrl(),
+    admin,
+    signedInAs: account ? { login: account.login, blocked: account.role === "blocked" } : null,
+    signIn: signInEnabled(),
+  };
 }
 
 /** Editing changes nothing here, and refetching after each preview would break the editor when offline. */
@@ -58,8 +64,42 @@ function SearchBox() {
 
 const MENU_ID = "site-menu";
 
+type RootData = Awaited<ReturnType<typeof loader>>;
+
+function AccountMenu({ signedInAs, admin, signIn }: Pick<RootData, "signedInAs" | "admin" | "signIn">) {
+  const { pathname, search } = useLocation();
+  if (!signedInAs && !admin && !signIn) return null;
+  const next = pathname === "/sign-in" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
+  return (
+    <div className="portlet">
+      <h2>Account</h2>
+      <ul>
+        {signedInAs && (
+          <li className="account-name">
+            <a href={`https://github.com/${signedInAs.login}`}>{signedInAs.login}</a>
+            {signedInAs.blocked && " (can only read)"}
+          </li>
+        )}
+        <li>
+          {signedInAs || admin ? (
+            <Form method="post" action="/sign-out">
+              <button type="submit" className="link-button">
+                Sign out
+              </button>
+            </Form>
+          ) : (
+            <Link to={`/sign-in${next}`} rel="nofollow">
+              Sign in
+            </Link>
+          )}
+        </li>
+      </ul>
+    </div>
+  );
+}
+
 /** A column beside the page; on phones the same links are a sheet opened from the tab bar. */
-function Sidebar({ admin }: { admin: boolean }) {
+function Sidebar({ root }: { root?: RootData }) {
   const ref = useRef<HTMLElement>(null);
   const { key } = useLocation();
   useEffect(() => {
@@ -67,7 +107,7 @@ function Sidebar({ admin }: { admin: boolean }) {
   }, [key]);
   return (
     <nav ref={ref} id={MENU_ID} popover="auto" className="sidebar" aria-label="Site">
-      {admin && (
+      {root?.admin && (
         <div className="portlet portlet-write">
           <h2>Write</h2>
           <ul>
@@ -107,6 +147,7 @@ function Sidebar({ admin }: { admin: boolean }) {
           </li>
         </ul>
       </div>
+      {root && <AccountMenu {...root} />}
       <div className="portlet">
         <h2>Mechanics</h2>
         <ul>
@@ -213,7 +254,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           <SearchBox />
         </header>
         <div className="shell">
-          <Sidebar admin={!!root?.admin} />
+          <Sidebar root={root} />
           <main id="content" className="content">
             {children}
           </main>
@@ -246,19 +287,21 @@ export default function App() {
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const notFound = isRouteErrorResponse(error) && error.status === 404;
+  const status = isRouteErrorResponse(error) ? error.status : 500;
+  const [title, text] =
+    status === 404
+      ? ["Page not found", "There is currently no text on this page. You can search for its title or go back to the main page."]
+      : status === 403
+        ? ["Not open to you yet", "Only maintainers can edit on the site for now. You can suggest changes on GitHub, with the link at the bottom of the page."]
+        : ["Something broke", "The page failed to load. Try again in a moment."];
   return (
     <article className="article">
-      <title>{`${notFound ? "Page not found" : "Error"} · duckenclaw wiki`}</title>
+      <title>{`${title} · duckenclaw wiki`}</title>
       <header className="article-head">
-        <h1 className="first-heading">{notFound ? "Page not found" : "Something broke"}</h1>
+        <h1 className="first-heading">{title}</h1>
         <p className="tagline">From duckenclaw wiki</p>
       </header>
-      <p>
-        {notFound
-          ? "There is currently no text on this page. You can search for its title or go back to the main page."
-          : "The page failed to load. Try again in a moment."}
-      </p>
+      <p>{text}</p>
       {import.meta.env.DEV && error instanceof Error && <pre className="stack">{error.stack}</pre>}
       <p>
         <Link to="/">Main page</Link> · <Link to="/random">Random page</Link>

@@ -50,6 +50,13 @@
       "when": 1798149917525,
       "tag": "0006_steam",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798152772968,
+      "tag": "0007_accounts",
+      "breakpoints": true
     }
   ]
 }

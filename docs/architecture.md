@@ -153,11 +153,12 @@ On GitHub the check runs from the app repo's code, never from the pull request, 
 | Blocked | Read |
 
 Better Auth handles sign-in. It works with Drizzle and with the numeric ids `users` already has. My
-account becomes the first maintainer, which replaces `ADMIN_PASSWORD`.
+account becomes the first maintainer, which replaces `ADMIN_PASSWORD`. People are recognised by GitHub's
+account number, never by login or email, and no GitHub token, email, IP address or browser is stored.
 
 New or changed tables:
 
-- `users`: add GitHub id, login and role
+- `users`: add GitHub login and role; `accounts` holds the GitHub id, `sessions` who is signed in (done)
 - `proposals`: author, pull request number, files, state (updated by webhook)
 - `games`, `mechanics`, `entities`: `former_names`, for redirects (done)
 - `library_entries`: same columns, but no longer written by sync
@@ -190,7 +191,9 @@ Each step is useful by itself. Outside contributions can start after step 3.
 4. **Add the site editor.** In two parts:
    1. The editor itself: details form, text with preview and link suggestions, the content check and
       conflict detection on every save. Only for me, with the admin password. *Done.*
-   2. Opening it to others: GitHub sign-in, the GitHub App, proposals, review queue, roles. *To do.*
+   2. Opening it to others. GitHub sign-in is built. *To do:* the GitHub App's commits, proposals, the
+      review queue, changing roles, deleting your own account, and then dropping `ADMIN_PASSWORD`.
+      Before a second maintainer exists, the list and Steam pages in `/admin` need to be for the owner only.
 5. **Later, if wanted.** Lists for everyone, contributor names on pages, image uploads, other sign-in
    methods.
 

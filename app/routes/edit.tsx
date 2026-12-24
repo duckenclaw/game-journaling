@@ -73,7 +73,7 @@ interface EditResult {
 export async function action({ params, request }: Route.ActionArgs): Promise<EditResult | Response> {
   if (!adminEnabled()) throw data(null, { status: 404 });
   // No redirect to the login page here: it would throw away what was written.
-  if (!(await isAdmin(request))) return { error: "You're logged out. Log in from another tab, then save again; your text is still here." };
+  if (!(await isAdmin(request))) return { error: "You're signed out, or your account can't edit here. Sign in from another tab, then save again; your text is still here." };
   const page = pageAddress(params["*"]);
   if (!page) throw data(null, { status: 404 });
 

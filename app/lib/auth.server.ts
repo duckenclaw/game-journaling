@@ -1,12 +1,55 @@
 import crypto from "node:crypto";
 import { createCookieSessionStorage, data, redirect } from "react-router";
+import { createAuth, type Auth, type Role } from "../../src/accounts/auth.js";
+import { db } from "../../src/db/index.js";
+import { OWNER } from "./db.server";
+import { safePath } from "./safe-path";
 
-// One admin (the wiki owner), password from ADMIN_PASSWORD. Without it the admin area 404s.
+// Two ways in: a GitHub account (the role decides what it may do), and the owner's ADMIN_PASSWORD,
+// which stays until GitHub sign-in has proven itself. With neither set up, the admin area 404s.
 
 const password = process.env.ADMIN_PASSWORD;
 const secret = process.env.SESSION_SECRET;
+const { GITHUB_CLIENT_ID: clientId, GITHUB_CLIENT_SECRET: clientSecret } = process.env;
 
-export const adminEnabled = () => !!password && !!secret;
+export const passwordEnabled = () => !!password && !!secret;
+export const signInEnabled = () => !!clientId && !!clientSecret && !!secret;
+export const adminEnabled = () => passwordEnabled() || signInEnabled();
+
+// ── GitHub accounts ──
+
+let instance: Auth | null = null;
+
+/** Sign-in with GitHub; 404s when it isn't set up. */
+export function auth(): Auth {
+  if (!clientId || !clientSecret || !secret) notFound();
+  return (instance ??= createAuth(db, {
+    baseURL: process.env.SITE_URL || (process.env.NODE_ENV === "production" ? "https://wiki.duckenclaw.eu" : "http://localhost:5173"),
+    secret,
+    clientId,
+    clientSecret,
+    ownerHandle: OWNER,
+    ownerGithubId: process.env.WIKI_OWNER_GITHUB_ID?.trim(),
+  }));
+}
+
+export interface Account {
+  id: number;
+  handle: string;
+  login: string;
+  role: Role;
+}
+
+/** Who is signed in with GitHub. Read from the database each time, so a changed role counts at once. */
+export async function currentAccount(request: Request): Promise<Account | null> {
+  if (!signInEnabled() || !request.headers.get("Cookie")?.includes("wiki.session_token")) return null;
+  const session = await auth().api.getSession({ headers: request.headers });
+  if (!session) return null;
+  const { id, handle, githubLogin, role } = session.user;
+  return { id: Number(id), handle, login: githubLogin ?? handle, role: role as Role };
+}
+
+// ── The owner's password ──
 
 const storage = createCookieSessionStorage<{ admin: boolean }>({
   cookie: {
@@ -74,31 +117,47 @@ export function recordLoginFailure(client: string, now = Date.now()) {
   allFailures.push(now);
 }
 
-export async function isAdmin(request: Request): Promise<boolean> {
-  if (!adminEnabled()) return false;
+async function hasPasswordSession(request: Request): Promise<boolean> {
+  if (!passwordEnabled()) return false;
   const session = await storage.getSession(request.headers.get("Cookie"));
   return session.get("admin") === true;
 }
 
+// ── What the visitor may do ──
+
+/** Who is looking at the page: their account, if any, and whether they may use the admin area. */
+export async function getViewer(request: Request): Promise<{ account: Account | null; admin: boolean }> {
+  const [account, byPassword] = await Promise.all([currentAccount(request), hasPasswordSession(request)]);
+  return { account, admin: byPassword || account?.role === "maintainer" };
+}
+
+export const isAdmin = async (request: Request): Promise<boolean> => (await getViewer(request)).admin;
+
 /** Call first in every admin loader and action. */
 export async function requireAdmin(request: Request): Promise<void> {
   if (!adminEnabled()) notFound();
-  if (!(await isAdmin(request))) {
-    const url = new URL(request.url);
-    throw redirect(`/admin/login?next=${encodeURIComponent(url.pathname + url.search)}`);
-  }
+  const { account, admin } = await getViewer(request);
+  if (admin) return;
+  if (account) throw data(null, { status: 403 }); // signing in again wouldn't help
+  const url = new URL(request.url);
+  throw redirect(`${signInEnabled() ? "/sign-in" : "/admin/login"}?next=${encodeURIComponent(url.pathname + url.search)}`);
 }
 
 export async function logIn(request: Request, next: string) {
-  if (!adminEnabled()) notFound();
+  if (!passwordEnabled()) notFound();
   const session = await storage.getSession(request.headers.get("Cookie"));
   session.set("admin", true);
-  // Only same-site paths, so the login form can't be used as an open redirect.
-  const target = next.startsWith("/") && !next.startsWith("//") ? next : "/admin";
-  return redirect(target, { headers: { "Set-Cookie": await storage.commitSession(session) } });
+  return redirect(safePath(next, "/admin"), { headers: { "Set-Cookie": await storage.commitSession(session) } });
 }
 
+/** Ends both kinds of session. */
 export async function logOut(request: Request) {
+  const headers = new Headers();
+  if (signInEnabled()) {
+    const signedOut = await auth().api.signOut({ headers: request.headers, returnHeaders: true });
+    for (const cookie of signedOut.headers.getSetCookie()) headers.append("Set-Cookie", cookie);
+  }
   const session = await storage.getSession(request.headers.get("Cookie"));
-  return redirect("/", { headers: { "Set-Cookie": await storage.destroySession(session) } });
+  headers.append("Set-Cookie", await storage.destroySession(session));
+  return redirect("/", { headers });
 }

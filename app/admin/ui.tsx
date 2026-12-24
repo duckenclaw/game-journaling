@@ -19,7 +19,7 @@ export function AdminShell({ title, children }: { title: string; children: React
         <Link to="/admin/games/new">Add game</Link>
         <Link to="/admin/mechanics/new">New mechanic</Link>
         <Link to="/admin/entities/new">New enemy / obstacle</Link>
-        <Form method="post" action="/admin/logout" className="admin-logout">
+        <Form method="post" action="/sign-out" className="admin-logout">
           <button type="submit">Log out</button>
         </Form>
       </nav>

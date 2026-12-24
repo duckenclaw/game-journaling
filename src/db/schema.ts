@@ -8,6 +8,8 @@ import {
   timestamp,
   index,
   primaryKey,
+  uniqueIndex,
+  boolean,
   real,
 } from "drizzle-orm/pg-core";
 import { ENTITY_KINDS } from "../content/categories";
@@ -26,12 +28,71 @@ const formerNames = text("former_names").array().notNull().default([]);
 // Users
 // ──────────────────────────────────────────────
 
-/** Only the owner exists for now; accounts and auth come later. */
+/** What someone may do: new people propose edits, trusted ones publish, maintainers approve, blocked ones only read. */
+export const userRole = pgEnum("user_role", ["new", "trusted", "maintainer", "blocked"]);
+
+/** The owner's row comes from sync (WIKI_OWNER); everyone else's from their first GitHub sign-in. */
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   handle: text("handle").notNull().unique(), // URL handle, e.g. "sen" → /u/sen
   displayName: text("display_name"),
+  role: userRole("role").notNull().default("new"),
+  githubLogin: text("github_login"), // can change on GitHub; the lasting id is in accounts
+  email: text("email").unique(), // GitHub's no-reply address, never a real one
+  emailVerified: boolean("email_verified").notNull().default(false),
+  image: text("image"), // the sign-in library wants the column; stays empty
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  ...timestamps,
+});
+
+const ownedByUser = {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id")
+    .notNull()
+    .references(() => users.id, { onDelete: "cascade" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  ...timestamps,
+};
+
+/** Signed-in browsers. The address and browser columns belong to the sign-in library and stay empty. */
+export const sessions = pgTable(
+  "sessions",
+  {
+    ...ownedByUser,
+    token: text("token").notNull().unique(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
+/** Which GitHub account belongs to which user. The token and password columns stay empty. */
+export const accounts = pgTable(
+  "accounts",
+  {
+    ...ownedByUser,
+    providerId: text("provider_id").notNull(), // "github"
+    accountId: text("account_id").notNull(), // GitHub's numeric user id
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: timestamp("access_token_expires_at", { withTimezone: true }),
+    refreshTokenExpiresAt: timestamp("refresh_token_expires_at", { withTimezone: true }),
+    scope: text("scope"),
+    password: text("password"),
+  },
+  (t) => [index("accounts_user_idx").on(t.userId), uniqueIndex("accounts_provider_idx").on(t.providerId, t.accountId)],
+);
+
+/** One-time codes, which signing in with GitHub doesn't use. The sign-in library checks that the table exists. */
+export const verifications = pgTable("verifications", {
+  id: serial("id").primaryKey(),
+  identifier: text("identifier").notNull(),
+  value: text("value").notNull(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  ...timestamps,
 });
 
 // ──────────────────────────────────────────────

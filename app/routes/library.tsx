@@ -2,7 +2,7 @@ import { data, Form, Link, useSubmit } from "react-router";
 import type { Route } from "./+types/library";
 import { GameCard } from "../components/GameCard";
 import { ArticleHeader } from "../components/wiki";
-import { getLibrary, getUser } from "../lib/db.server";
+import { getLibrary, getUser, OWNER } from "../lib/db.server";
 import { STATUS_LABELS, STATUSES, statusRank } from "../lib/format";
 import { formatTotalHours, libraryStats, type StatRow } from "../lib/stats";
 
@@ -28,6 +28,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const sort = (url.searchParams.get("sort") ?? "status") as keyof typeof SORTS;
 
   const library = await getLibrary(user.id);
+  // People who only signed in have no list to show.
+  if (!library.length && user.handle !== OWNER) throw data(null, { status: 404 });
 
   // Facets come from the whole library so a filter never hides its own options.
   const platforms = [...new Set(library.map((g) => g.platform).filter((p): p is string => !!p))].sort();

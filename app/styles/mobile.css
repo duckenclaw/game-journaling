@@ -132,7 +132,8 @@
     padding: 0;
   }
 
-  .portlet a {
+  .portlet a,
+  .portlet .link-button {
     display: block;
     padding: 9px 0;
   }

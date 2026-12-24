@@ -1,19 +1,19 @@
 import { data, Form, redirect, useActionData, useSearchParams } from "react-router";
 import type { Route } from "./+types/login";
-import { adminEnabled, checkPassword, clientAddress, isAdmin, logIn, loginLockout, recordLoginFailure } from "../../lib/auth.server";
+import { checkPassword, clientAddress, isAdmin, logIn, loginLockout, passwordEnabled, recordLoginFailure } from "../../lib/auth.server";
 import { adminLinks, adminMeta, ErrorNote, SubmitButton } from "../../admin/ui";
 
 export const links = adminLinks;
 export const meta = () => adminMeta("Log in");
 
 export async function loader({ request }: Route.LoaderArgs) {
-  if (!adminEnabled()) throw data(null, { status: 404 });
+  if (!passwordEnabled()) throw data(null, { status: 404 });
   if (await isAdmin(request)) throw redirect("/admin");
   return null;
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  if (!adminEnabled()) throw data(null, { status: 404 });
+  if (!passwordEnabled()) throw data(null, { status: 404 });
   const client = clientAddress(request);
   const wait = loginLockout(client);
   if (wait) return data({ error: `Too many failed attempts. Try again in ${wait} min.` }, { status: 429 });
