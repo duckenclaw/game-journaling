@@ -2,6 +2,7 @@ import "dotenv/config";
 import fs from "node:fs";
 import { globSync } from "glob";
 import { parseFrontmatter, readFrontmatter } from "../content/frontmatter.js";
+import { contentRoot } from "../content/io.js";
 import { fetchGameById, findGameCandidates, normalizeTitle } from "../igdb/client.js";
 import type { IgdbGame } from "../igdb/types.js";
 import { slugFromPath } from "../sync/wiki-link.js";
@@ -30,7 +31,7 @@ const skipped: string[] = [];
 const regenerate: string[] = [];
 const notFound: string[] = [];
 
-const files = globSync("lib/games/*.md").sort();
+const files = globSync("lib/games/*.md", { cwd: contentRoot(), absolute: true }).sort();
 const todo = files.filter((f) => {
   const fm = readFrontmatter(f).data;
   return (!fm["igdb-id"] || !fm.cover) && !("bgg-id" in fm);

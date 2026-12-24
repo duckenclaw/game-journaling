@@ -7,6 +7,7 @@ import { isAdmin } from "../lib/auth.server";
 import { getGame, getLinkIndex, getUser, OWNER, renamedTo } from "../lib/db.server";
 import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS, STATUSES } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
+import { sourceLinks } from "../lib/repo.server";
 
 export async function loader({ params, request }: Route.LoaderArgs) {
   const owner = await getUser(OWNER);
@@ -44,6 +45,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       synopsisHtml: md(game.synopsisMd),
       excerpt: plainExcerpt(entry?.reviewMd ?? game.gameplayMd),
       updatedAt: edits.length ? new Date(Math.max(...edits.map((d) => d.getTime()))).toISOString() : null,
+      sourceLinks: sourceLinks(game.sourceFile),
     },
     entry: entry && {
       status: entry.status,
@@ -268,7 +270,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
       )}
 
       <CategoryBar links={categories} />
-      <LastEdited at={game.updatedAt} />
+      <LastEdited at={game.updatedAt} source={game.sourceLinks} />
     </article>
   );
 }

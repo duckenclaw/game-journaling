@@ -6,6 +6,7 @@ import { entities as entitiesTable } from "../../src/db/schema.js";
 import { getEntity, getLinkIndex, OWNER, renamedTo } from "../lib/db.server";
 import { categoryLabel, ENTITY_KIND_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
+import { sourceLinks } from "../lib/repo.server";
 
 const KIND_LABELS = { enemy: "Enemy", boss: "Boss", obstacle: "Obstacle" } as const;
 
@@ -36,6 +37,7 @@ export async function loader({ params }: Route.LoaderArgs) {
       ].filter(([, html]) => html) as [string, string][],
       excerpt: plainExcerpt(entity.descriptionMd ?? entity.behaviourMd),
       updatedAt: entity.updatedAt.toISOString(),
+      source: sourceLinks(entity.sourceFile),
     },
     mechanics: mechanics.map((m) => ({
       slug: m.slug,
@@ -154,7 +156,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
           ...(variantOf ? [{ label: `${variantOf.title} variants`, to: href(variantOf.slug) }] : []),
         ]}
       />
-      <LastEdited at={entity.updatedAt} />
+      <LastEdited at={entity.updatedAt} source={entity.source} />
     </article>
   );
 }

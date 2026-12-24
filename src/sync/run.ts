@@ -1,3 +1,4 @@
+import { assertHasPages } from "../content/io.js";
 import type { SyncReport } from "./sync-engine.js";
 
 /**
@@ -9,6 +10,7 @@ export async function syncIfConfigured(): Promise<SyncReport | null> {
     console.log("  DATABASE_URL not set, skipping DB sync (run `npm run sync` later).");
     return null;
   }
+  assertHasPages();
   const { db, pool } = await import("../db/index.js");
   const { syncAll } = await import("./sync-engine.js");
   try {

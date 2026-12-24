@@ -4,7 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SyncOptions, SyncReport } from "../sync/sync-engine.js";
 import { commitFiles, downloadContent, githubConfig, remoteHeadSha } from "./github.js";
-import { contentRoot, EditConflictError, fsIO, type StagedIO } from "./io.js";
+import { assertHasPages, contentRoot, EditConflictError, fsIO, type StagedIO } from "./io.js";
 
 // Keeps the database in step with the content: pull lib/ from GitHub (when configured) and
 // sync. Runs at boot (CLI below), from the GitHub webhook, and after admin commits.
@@ -50,12 +50,7 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
 }
 
 async function sync(root: string, sha: string | null, options?: SyncOptions): Promise<SyncState> {
-  // A sync makes the database match the files, so an empty or missing lib/ would delete
-  // everything. Refuse rather than wipe the wiki.
-  const games = path.join(root, "lib/games");
-  if (!fs.existsSync(games) || !fs.readdirSync(games).some((f) => f.endsWith(".md"))) {
-    throw new Error(`No game files under ${games}; not syncing`);
-  }
+  assertHasPages(root);
   const [{ db }, { syncAll }] = await Promise.all([import("../db/index.js"), import("../sync/sync-engine.js")]);
   const report = await syncAll(db, process.env.WIKI_OWNER ?? "sen", root, options);
   return writeSyncState(root, sha, report);
@@ -72,22 +67,10 @@ export function refreshContent(options?: SyncOptions): Promise<SyncState> {
         sha = await downloadContent(cfg, root);
       } catch (err) {
         console.error(`[content] GitHub download failed, using content on disk: ${err}`);
-        seedFromImage(root);
       }
     }
     return sync(root, sha, options);
   });
-}
-
-/**
- * The deploy image contains lib/ as of the build. If CONTENT_DIR is somewhere else and still
- * empty (first boot with GitHub down), start from that copy instead of nothing.
- */
-function seedFromImage(root: string): void {
-  const bundled = path.resolve("lib");
-  const target = path.join(root, "lib");
-  if (fs.existsSync(target) || path.resolve(target) === bundled || !fs.existsSync(bundled)) return;
-  fs.cpSync(bundled, target, { recursive: true });
 }
 
 /** Refresh only when GitHub has commits the last sync didn't see. Returns whether it did. */

@@ -1,7 +1,7 @@
 # Opening the wiki to other people
 
 Status: agreed direction, 24 December 2026. Problems 1, 3, 4, 5 and 6 below are fixed, the licences
-are in place, and the game list lives only on the site (steps 1 and 2 below). The rest is still to do.
+are in place, the game list lives only on the site, and the pages have their own repo (steps 1 to 3 below). The rest is still to do.
 
 ## Summary
 
@@ -183,8 +183,10 @@ Each step is useful by itself. Outside contributions can start after step 3.
 2. **Move my list to the site.** The site owns the list, it is out of the game files, and `games.csv`,
    `Home.md` and the Obsidian setup are gone. *Done.* Still to do on my laptop: turn DataviewJS off
    if I keep using Obsidian.
-3. **Open the content repo.** Split it out with its history, add the check, protect `main`, write the
-   contributing guide, add licences, and add **Edit on GitHub** links. *People can now contribute.*
+3. **Open the content repo.** *Built; it opens when the new repo is published and the server points at
+   it.* Split it out with its history, add the check, protect `main`, write the
+   contributing guide, add licences, and add **Edit on GitHub** links. *People can then contribute.*
+   Left for later: dropping empty studio and publisher files, and moving IGDB text out of the pages.
 4. **Add the site editor.** GitHub sign-in, the GitHub App, editor and preview, proposals, review
    queue, roles.
 5. **Later, if wanted.** Lists for everyone, contributor names on pages, image uploads, other sign-in

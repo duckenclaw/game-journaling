@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { fsIO } from "../content/io.js";
 import { mechanicFileContent, mechanicPath } from "../content/templates.js";
 
@@ -9,7 +10,7 @@ if (!name) {
   process.exit(1);
 }
 
-const io = fsIO(".");
+const io = fsIO();
 const filePath = mechanicPath(name);
 if (io.read(filePath) != null) {
   console.error(`Already exists: ${filePath}`);

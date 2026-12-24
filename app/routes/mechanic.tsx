@@ -6,6 +6,7 @@ import { mechanics as mechanicsTable } from "../../src/db/schema.js";
 import { getLinkIndex, getMechanic, renamedTo } from "../lib/db.server";
 import { categoryLabel, releaseYear } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
+import { newMechanicUrl, sourceLinks } from "../lib/repo.server";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const result = await getMechanic(params.slug);
@@ -28,6 +29,8 @@ export async function loader({ params }: Route.LoaderArgs) {
       definitionHtml: renderMarkdown(mechanic.definitionMd, links),
       excerpt: plainExcerpt(mechanic.definitionMd),
       updatedAt: mechanic.updatedAt.toISOString(),
+      source: sourceLinks(mechanic.sourceFile),
+      writeUrl: mechanic.sourceFile ? null : newMechanicUrl(mechanic.title),
     },
     related,
     games: games.map((g) => ({
@@ -103,6 +106,12 @@ export default function Mechanic({ loaderData }: Route.ComponentProps) {
           {mechanic.written
             ? "This mechanic has no definition yet."
             : "This page has not been written yet. A game links to this mechanic, but it has no article of its own."}
+          {mechanic.writeUrl && (
+            <>
+              {" "}
+              <a href={mechanic.writeUrl}>Write it on GitHub</a>.
+            </>
+          )}
         </div>
       )}
 
@@ -181,7 +190,7 @@ export default function Mechanic({ loaderData }: Route.ComponentProps) {
           ...(!mechanic.written ? [{ label: "Articles to write", to: "/mechanics?unwritten=1" }] : []),
         ]}
       />
-      {mechanic.written && <LastEdited at={mechanic.updatedAt} />}
+      {mechanic.written && <LastEdited at={mechanic.updatedAt} source={mechanic.source} />}
     </article>
   );
 }

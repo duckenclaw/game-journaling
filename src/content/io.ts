@@ -4,9 +4,22 @@ import path from "node:path";
 // Generators read and write content through this, so the same code can write straight to disk
 // (CLI) or collect changes to commit to GitHub in one go (admin page).
 
-/** Where content lives: CONTENT_DIR on the server (fetched from GitHub), the repo root locally. */
+/**
+ * Where the pages are: the folder that holds lib/. On the server, pages pulled from GitHub are
+ * kept there; on a laptop it's a clone of the pages repo.
+ */
 export function contentRoot(): string {
-  return path.resolve(process.env.CONTENT_DIR ?? ".");
+  return path.resolve(process.env.CONTENT_DIR || ".");
+}
+
+/**
+ * A sync makes the database match the files, so an empty or missing lib/ would delete
+ * everything. Refuse rather than wipe the wiki.
+ */
+export function assertHasPages(root = contentRoot()): void {
+  const games = path.join(root, "lib/games");
+  if (fs.existsSync(games) && fs.readdirSync(games).some((f) => f.endsWith(".md"))) return;
+  throw new Error(`No game files under ${games}. Set CONTENT_DIR to a clone of the pages repo`);
 }
 
 export interface ContentIO {

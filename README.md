@@ -4,6 +4,10 @@ A game design journal and game-mechanics wiki. Games and mechanics are written a
 markdown, game metadata and cover art come from the IGDB API, and the
 whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**.
 
+This repository is the site's code. The pages are in
+**[duckenclaw/game-wiki](https://github.com/duckenclaw/game-wiki)**, where anyone can propose changes:
+see its [contributing guide](https://github.com/duckenclaw/game-wiki/blob/main/CONTRIBUTING.md).
+
 - `/u/sen`: every game played, being played, owned or planned, with filters
 - `/games/:slug`: a game's details, review and the mechanics written up for it
 - `/games/:slug/:name`: an enemy, boss or obstacle of that game, and the mechanics it uses
@@ -13,13 +17,13 @@ whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**
 ## How it fits together
 
 ```
-editor / git push ──▶ GitHub (lib/) ──push webhook──▶ server pulls lib/ → sync → Postgres
-                          ▲                                                       │
-       /admin commits ────┘                            React Router app (SSR) ◀───┘
+pull request / git push ──▶ game-wiki (lib/) ──push webhook──▶ server pulls lib/ → sync → Postgres
+                                ▲                                                          │
+             /admin commits ────┘                               React Router app (SSR) ◀───┘
 IGDB / BoardGameGeek ──▶ generators ──▶ lib/games/*.md
 ```
 
-Markdown in `lib/` is the source of truth for pages: every sync makes the database match it. The
+Markdown in the `lib/` folder of the pages repo is the source of truth for pages: every sync makes the database match it. The
 game list (status, platform, review, notes) belongs to the site and exists only in Postgres. Content
 changes don't redeploy the app: a push to GitHub triggers a webhook, the server downloads
 `lib/` and syncs in a few seconds. The schema is already multi-user (statuses live in per-user
@@ -29,8 +33,9 @@ later without reshaping data.
 ## Setup
 
 ```bash
+git clone https://github.com/duckenclaw/game-wiki ../game-wiki   # the pages
 npm install
-cp .env.example .env          # Twitch/IGDB credentials, BGG token, DATABASE_URL
+cp .env.example .env          # Twitch/IGDB credentials, BGG token, DATABASE_URL, CONTENT_DIR
 docker compose up -d          # local Postgres on :5432
 npm run db:migrate
 npm run sync
@@ -39,73 +44,12 @@ npm run dev                   # http://localhost:5173
 
 ## Writing
 
-### What goes where
-
-| Page | File | Scope | What it is |
-|---|---|---|---|
-| Mechanic | `lib/mechanics/<Name>.md` | many games | a rule, verb or pattern: definition plus per-game notes |
-| Enemy / boss / obstacle | `lib/entities/<Game>/<Name>.md` | one game | an in-world thing; lists the mechanics it uses |
-| Game | `lib/games/<Game>.md` | one game | metadata, summary and per-game mechanic notes |
-
-Rule of thumb: **if it has an in-world identity (a name, a look), it's an entity; if it's a
-rule, it's a mechanic.** "Breakable platforms" is a mechanic note; Neva's "Portal Mouth" is an
-obstacle that uses [[Momentum-Portal]] and [[Movement-Refresh]]. `lib/games/Neva.md` and
-`lib/entities/Neva/` are the worked example. Templates for every type are in `lib/templates/`.
-
-### Mechanics
-
-```bash
-npm run new:mechanic "Horse Riding"     # → lib/mechanics/Horse-Riding.md
-```
-
-```markdown
----
-class: mechanic
-title: Horse Riding
-category: player-move
-aliases: [Mounts]
-tags: [traversal]
-related: ["[[Fast-Travel]]"]
----
-# Definition
-What the mechanic is, independent of any game.
-
-# Games
-## [[Red-Dead-Redemption-2]]
-How this game uses it.
-```
-
-`category` groups mechanics on game pages and the mechanics index: `system` (health,
-resources), `player-move`, `combat`, `companion`, `environment` or `enemy-behaviour`.
-
-Per-game notes can live in either place:
-
-- in the mechanic file, as `## [[Game-File-Name]]` under `# Games`;
-- in the game file, as `## [[Mechanic-File-Name]]` under `# Mechanics`, handy when writing about one
-  game. A bare `[[Mechanic]]` line there (or `- [[Mechanic]]`) just marks it as used. A mechanic
-  without a file yet still gets a placeholder page, so you can list them first and write later.
-
-If both places have a note for the same pair, the mechanic file's wins (sync warns).
-
-### Enemies, bosses and obstacles
-
-```markdown
----
-class: enemy            # or boss, obstacle
-title: Darkness Mask
-game: "[[Neva]]"
-mechanics:
-  - "[[Burrow-Teleport]]"
-  - "[[Arcing-Projectile]]"
-variant-of:             # another entity of the same game, e.g. "[[Darkness-Mask]]"
----
-# Description
-# Behaviour
-# Counterplay
-# Notes
-```
-
-All sections are optional. The mechanic pages list every entity that uses them.
+How to write each kind of page is in the
+[contributing guide](https://github.com/duckenclaw/game-wiki/blob/main/CONTRIBUTING.md). Paths
+below are in the pages repo. All commands here work on the clone that `CONTENT_DIR` points at, so
+commit and push there afterwards. `npm run new:mechanic "Horse Riding"` starts a mechanic from the
+template. If a mechanic file and a game file both have a note for the same pair, the mechanic file's
+wins (sync warns).
 
 ### Games
 
@@ -133,6 +77,16 @@ former-names: [Neva-2024]
 
 This works for games, mechanics and entities.
 
+### The check
+
+`npm run check` tests the pages the way pull requests to the pages repo are tested: headers, folders,
+file names, duplicate ids, HTML and scripts, personal fields, and links to files outside the repo.
+With `-- <pages> --base <older copy>` it also fails when a page disappears without `former-names`.
+On GitHub it runs from this repo's `main` (see `.github/workflows/check.yml` in the pages repo), so
+changing `src/content/check.ts` changes what contributors see.
+
+Sync is more forgiving, so one bad file never breaks the site.
+
 ### What sync protects
 
 - A file it can't read (a typo in the header, or a header that isn't YAML) keeps its last good
@@ -146,8 +100,8 @@ This works for games, mechanics and entities.
 
 ### Files
 
-Clone the repo and edit `lib/` with any markdown editor, or edit on GitHub. Each push to `main`
-reaches the site through the webhook, usually within seconds.
+Click **Edit on GitHub** at the bottom of a page, or clone the pages repo and use any editor. Each push
+to its `main` reaches the site through the webhook, usually within seconds.
 
 ### Game list
 
@@ -172,7 +126,7 @@ The list can't be rebuilt from Git, so keep backups:
 - **Pull & sync now**, plus the last sync's warnings.
 
 With GitHub configured, every change is one commit on `main` and the site updates right away. Without it (local dev), files are written to
-`lib/` directly.
+`CONTENT_DIR` directly.
 
 ## Finding the right game
 
@@ -202,7 +156,8 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run generate:tabletop` | Board games and TTRPGs from BoardGameGeek: fills in every file with an empty `bgg-id`; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |
-| `npm test` | Tests for sync, page headers, saving and the game list; needs no database |
+| `npm run check` | Check the pages as pull requests are checked |
+| `npm test` | Tests for sync, the check, page headers, saving and the game list; needs no database |
 | `npm run list:restore -- file.json` | Put back a game list exported from `/admin` |
 | `npm run typecheck` | Route typegen + `tsc` |
 
@@ -211,7 +166,7 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 The service settings live in `.railway/railway.ts` (Railway Infrastructure as Code): build with
 `npm run build`, run `db:migrate` before each deploy, and serve `npm start`, which pulls `lib/`
 from GitHub and syncs before starting the server (health-checked at `/healthz`). `watchPatterns`
-limits rebuilds to code changes, so content pushes don't redeploy.
+limits rebuilds to code changes.
 
 Railway doesn't read this file on deploy. After editing it, preview and apply the change:
 
@@ -225,25 +180,25 @@ Service variables:
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | from the Postgres plugin |
-| `GITHUB_TOKEN` | fine-grained token: only this repository, *Contents* read and write |
-| `GITHUB_REPO`, `GITHUB_BRANCH` | `duckenclaw/game-journaling`, `main` |
+| `GITHUB_TOKEN` | fine-grained token: only the pages repo, *Contents* read and write |
+| `GITHUB_REPO`, `GITHUB_BRANCH` | `duckenclaw/game-wiki`, `main` |
 | `GITHUB_WEBHOOK_SECRET` | random string, the same as in the webhook below |
 | `CONTENT_DIR` | `/tmp/content` |
 | `ADMIN_PASSWORD`, `SESSION_SECRET` | for `/admin` (`openssl rand -hex 32` for the secret) |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
 | `WIKI_OWNER` | optional, default `sen` |
 
-Webhook: in the GitHub repo, *Settings → Webhooks → Add webhook*. Payload URL
+Webhook: in the pages repo on GitHub, *Settings → Webhooks → Add webhook*. Payload URL
 `https://wiki.duckenclaw.eu/hooks/github`, content type `application/json`, the secret above,
 *Just the push event*.
 
-If GitHub can't be reached at boot, the server syncs the `lib/` that was in the build and
-starts anyway. A sync never runs against an empty folder.
+If GitHub can't be reached at boot, the server starts anyway with what is in the database. A sync
+never runs against an empty folder.
 
 Domain: in Railway, add the custom domain `wiki.duckenclaw.eu`, then in Namecheap add a
 `CNAME` record for host `wiki` pointing at the target Railway shows.
 
 ## Licence
 
-Code: [MIT](LICENSE). Pages in `lib/`: [CC BY-SA 4.0](lib/LICENSE.md), except text imported from IGDB
-and BoardGameGeek. The Pixeloid font has its own licence in `public/fonts/OFL.txt`.
+Code: [MIT](LICENSE). The pages have
+[their own licence](https://github.com/duckenclaw/game-wiki/blob/main/lib/LICENSE.md). The Pixeloid font has its own licence in `public/fonts/OFL.txt`.
