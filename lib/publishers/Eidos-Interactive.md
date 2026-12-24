@@ -6,8 +6,10 @@ games:
   - "[[Thief-The-Dark-Project]]"
   - "[[Thief-II-The-Metal-Age]]"
   - "[[Thief]]"
+  - "[[Ninja-Gaiden-Sigma]]"
 studios:
   - "[[Ion-Storm]]"
   - "[[Looking-Glass-Studios]]"
+  - "[[Team-NINJA]]"
 ---
 # Overview
