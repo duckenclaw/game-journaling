@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { data, Form, Link, redirect, useBlocker, useFetcher } from "react-router";
 import type { Route } from "./+types/edit";
 import { ErrorNote, SubmitButton } from "../admin/ui";
@@ -7,6 +7,7 @@ import { Html } from "../components/wiki";
 import { adminEnabled, isAdmin, requireAdmin } from "../lib/auth.server";
 import { commit, freshen, StagedIO } from "../lib/content.server";
 import { getLinkIndex } from "../lib/db.server";
+import { clearDraft, readDraft, writeDraft } from "../lib/draft";
 import { CATEGORY_LABELS, humanize } from "../lib/format";
 import { renderMarkdown } from "../lib/markdown.server";
 import adminCss from "../styles/admin.css?url";
@@ -123,20 +124,67 @@ export async function action({ params, request }: Route.ActionArgs): Promise<Edi
 /** Reloading after a preview would only fetch the same page again. */
 export const shouldRevalidate = () => false;
 
-// A new key per page, so moving from one editor to another starts fresh.
-export default function Edit(props: Route.ComponentProps) {
-  return <Editor key={props.loaderData.address} {...props} />;
+/** Phones lose their connection: say so and keep the text, instead of showing the error page. */
+export async function clientAction({ params, serverAction }: Route.ClientActionArgs) {
+  try {
+    return await serverAction();
+  } catch (err) {
+    if (err instanceof Response && err.status >= 300 && err.status < 400) clearDraft(params["*"]); // saved
+    if (err instanceof TypeError) return { error: "Couldn't reach the site. Your text is still here; try again when you're back online." };
+    throw err;
+  }
 }
 
-function Editor({ loaderData, actionData }: Route.ComponentProps) {
-  const { title, href, isNew, fields, values, suggestions } = loaderData;
+/**
+ * Sizes the full-screen editor to what the on-screen keyboard leaves free. iPhones lay the keyboard
+ * over the page without telling CSS about it.
+ */
+function useVisibleArea(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    const fit = () => {
+      if (view.scale > 1.01) return; // pinch zoom, not a keyboard
+      ref.current?.style.setProperty("--visible-height", `${view.height}px`);
+      ref.current?.style.setProperty("--visible-top", `${view.offsetTop}px`);
+    };
+    fit();
+    view.addEventListener("resize", fit);
+    view.addEventListener("scroll", fit);
+    return () => {
+      view.removeEventListener("resize", fit);
+      view.removeEventListener("scroll", fit);
+    };
+  }, [ref]);
+}
+
+const TABS = { write: "Write", preview: "Preview", details: "Details" };
+type Tab = keyof typeof TABS;
+
+// A new key per page, so moving from one editor to another starts fresh. So does discarding a draft.
+export default function Edit(props: Route.ComponentProps) {
+  const [round, setRound] = useState(0);
+  return <Editor key={`${props.loaderData.address}#${round}`} {...props} startOver={() => setRound(round + 1)} />;
+}
+
+function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { startOver: () => void }) {
+  const { address, title, href, isNew, fields, suggestions } = loaderData;
   const result = actionData as EditResult | undefined;
   // Kept until the save works: the next try can fail for another reason.
   const [conflict, setConflict] = useState<EditResult["conflict"]>();
   if (result?.conflict && result.conflict !== conflict) setConflict(result.conflict);
   const [body, setBody] = useState(loaderData.body);
+  const [values, setValues] = useState(loaderData.values);
+  const [base, setBase] = useState(loaderData.base);
   const [dirty, setDirty] = useState(false);
-  const saving = useRef(false);
+  const [restored, setRestored] = useState<number>();
+  const [hidden, setHidden] = useState<EditResult>();
+  // Phones show one part at a time; wider screens show all of them.
+  const [tab, setTab] = useState<Tab>("write");
+  const [detailsOpen, setDetailsOpen] = useState(isNew);
+  const screen = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  useVisibleArea(screen);
   const preview = useFetcher<EditResult>();
 
   const submitPreview = preview.submit;
@@ -150,34 +198,115 @@ function Editor({ loaderData, actionData }: Route.ComponentProps) {
     return () => clearTimeout(timer);
   }, [body, submitPreview]);
 
-  // Saving leaves the page on purpose; a save that comes back with an error doesn't.
+  // What was typed and never saved comes back.
   useEffect(() => {
-    saving.current = false;
-  }, [actionData]);
-  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && !saving.current && currentLocation.pathname !== nextLocation.pathname);
+    const draft = readDraft(address);
+    if (!draft) return;
+    if (draft.body === loaderData.body && Object.entries(draft.values).every(([k, v]) => (loaderData.values[k] ?? "") === v)) return clearDraft(address);
+    setBody(draft.body);
+    setValues({ ...loaderData.values, ...draft.values });
+    setBase(draft.base);
+    setDirty(true);
+    setRestored(draft.at);
+  }, [address, loaderData]);
+
+  const draftTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const saveDraft = useCallback(() => {
+    clearTimeout(draftTimer.current);
+    draftTimer.current = undefined;
+    if (!formRef.current) return;
+    const form = new FormData(formRef.current);
+    const typed = [...form].flatMap(([k, v]) => (k.startsWith("field:") ? [[k.slice("field:".length), String(v).replace(/\r\n/g, "\n")]] : []));
+    writeDraft(address, { base, body: String(form.get("body")).replace(/\r\n/g, "\n"), values: Object.fromEntries(typed), at: Date.now() });
+  }, [address, base]);
+  const changed = () => {
+    setDirty(true);
+    clearTimeout(draftTimer.current);
+    draftTimer.current = setTimeout(saveDraft, 500);
+  };
+  const forget = useCallback(() => {
+    clearTimeout(draftTimer.current);
+    draftTimer.current = undefined;
+    clearDraft(address);
+  }, [address]);
+  useEffect(() => {
+    // Switching apps may be the last thing this tab hears about.
+    const flush = () => {
+      if (document.visibilityState === "hidden" && draftTimer.current) saveDraft();
+    };
+    document.addEventListener("visibilitychange", flush);
+    return () => {
+      document.removeEventListener("visibilitychange", flush);
+      clearTimeout(draftTimer.current);
+    };
+  }, [saveDraft]);
+
+  // Not asked after saving: that leaves by a redirect.
+  const blocker = useBlocker(({ currentLocation, nextLocation }) => dirty && currentLocation.pathname !== nextLocation.pathname);
   useEffect(() => {
     if (blocker.state !== "blocked") return;
-    if (window.confirm("Leave without saving your changes?")) blocker.proceed();
-    else blocker.reset();
-  }, [blocker]);
+    if (window.confirm("Leave without saving your changes?")) {
+      forget();
+      blocker.proceed();
+    } else blocker.reset();
+  }, [blocker, forget]);
   useEffect(() => {
     if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => {
-      if (!saving.current) e.preventDefault();
-    };
+    const warn = (e: BeforeUnloadEvent) => e.preventDefault();
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
 
   return (
-    <div className="editor">
-      <h1 className="admin-title">
-        {isNew ? "Writing" : "Editing"} {title}
-      </h1>
-      <Form method="post" onSubmit={() => (saving.current = true)} onChange={() => setDirty(true)}>
-        <input type="hidden" name="base" value={conflict?.base ?? loaderData.base} />
+    <div ref={screen} className="editor" data-tab={tab}>
+      <Form ref={formRef} method="post" onChange={changed}>
+        <input type="hidden" name="base" value={conflict?.base ?? base} />
 
-        <details className="editor-details" open={isNew}>
+        <div className="editor-bar">
+          <Link to={href} className="editor-close" aria-label="Close without saving">
+            ✕
+          </Link>
+          <h1 className="admin-title">
+            <span className="editor-verb">{isNew ? "Writing" : "Editing"} </span>
+            {title}
+          </h1>
+          <SubmitButton className="editor-quick-save" busy="Saving…">
+            {conflict ? "Replace theirs" : "Save"}
+          </SubmitButton>
+        </div>
+        <div className="editor-tabs" role="group" aria-label="Show">
+          {(Object.keys(TABS) as Tab[]).map((t) => (
+            <button
+              key={t}
+              type="button"
+              aria-pressed={tab === t}
+              onClick={() => {
+                setTab(t);
+                if (t === "details") setDetailsOpen(true);
+              }}
+            >
+              {TABS[t]}
+            </button>
+          ))}
+        </div>
+
+        {restored && !result && (
+          <p className="admin-ok editor-notice" role="status">
+            Your unsaved text from {new Date(restored).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" })} is back.{" "}
+            <button
+              type="button"
+              onClick={() => {
+                if (!window.confirm("Throw away the unsaved text?")) return;
+                forget();
+                startOver();
+              }}
+            >
+              Discard it
+            </button>
+          </p>
+        )}
+
+        <details key={restored} className="editor-details" open={detailsOpen} onToggle={(e) => setDetailsOpen(e.currentTarget.open)}>
           <summary>Page details</summary>
           <div className="editor-fields">
             {fields.map((f) => (
@@ -210,7 +339,7 @@ function Editor({ loaderData, actionData }: Route.ComponentProps) {
             value={body}
             onChange={(text) => {
               setBody(text);
-              setDirty(true);
+              changed();
             }}
             suggestions={suggestions}
           />
@@ -231,8 +360,11 @@ function Editor({ loaderData, actionData }: Route.ComponentProps) {
         </div>
         {!result?.error && <ErrorNote error={preview.data?.error} />}
 
-        {result?.error && (
-          <div className="admin-error" role="alert">
+        {result?.error && result !== hidden && (
+          <div className="admin-error editor-notice" role="alert">
+            <button type="button" className="editor-hide" aria-label="Hide this message" onClick={() => setHidden(result)}>
+              ✕
+            </button>
             {result.error}
             {result.problems && (
               <ul>

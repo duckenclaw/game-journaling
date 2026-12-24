@@ -69,7 +69,7 @@ export default function Mechanic({ loaderData }: Route.ComponentProps) {
 
   return (
     <article className="article">
-      <ArticleHeader title={mechanic.title} crumbs={crumbs} kicker={mechanic.categoryLabel && `${mechanic.categoryLabel} mechanic`} />
+      <ArticleHeader title={mechanic.title} crumbs={crumbs} kicker={mechanic.categoryLabel && `${mechanic.categoryLabel} mechanic`} edit={editHere ? { to: editHere, label: mechanic.written ? "Edit" : "Write" } : null} />
 
       <Infobox
         title={mechanic.title}

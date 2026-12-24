@@ -1,6 +1,6 @@
-import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 
-// A markdown textarea that suggests pages after "[[".
+// A markdown textarea with formatting buttons, which suggests pages after "[[".
 
 export interface Suggestion {
   name: string;
@@ -10,6 +10,12 @@ export interface Suggestion {
 
 const KIND_LABELS = { game: "Game", mechanic: "Mechanic", entity: "Enemy or obstacle" };
 const MAX_SHOWN = 8;
+
+const icon = (path: string) => (
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={path} />
+  </svg>
+);
 
 const normalize = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
@@ -46,18 +52,56 @@ export function LinkTextarea({
 }) {
   const id = useId();
   const ref = useRef<HTMLTextAreaElement>(null);
-  const caret = useRef<number | null>(null);
   /** The link being typed: where its text starts and what it says so far. */
   const [open, setOpen] = useState<{ start: number; typed: string } | null>(null);
   const [active, setActive] = useState(0);
   const matches = open ? matchSuggestions(suggestions, open.typed) : [];
 
-  // React puts the caret at the end when the value changes from code.
-  useLayoutEffect(() => {
-    if (caret.current == null) return;
-    ref.current?.setSelectionRange(caret.current, caret.current);
-    caret.current = null;
-  });
+  /** Replaces part of the text as if it was typed, so undo keeps working. Then selects `from` to `to`. */
+  const replace = (start: number, end: number, text: string, from: number, to = from) => {
+    const el = ref.current;
+    if (!el) return;
+    el.focus();
+    el.setSelectionRange(start, end);
+    if (!document.execCommand(text ? "insertText" : "delete", false, text)) {
+      el.setRangeText(text, start, end, "end");
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    el.setSelectionRange(from, to);
+  };
+
+  const wrap = (before: string, after: string) => {
+    const { selectionStart: start, selectionEnd: end, value: text } = ref.current!;
+    const selected = text.slice(start, end);
+    replace(start, end, before + selected + after, start + before.length, end + before.length);
+  };
+
+  /** Puts a marker in front of the current line, or takes it away. */
+  const prefixLine = (prefix: string) => {
+    const { selectionStart: at, value: text } = ref.current!;
+    const start = text.lastIndexOf("\n", at - 1) + 1;
+    const end = text.indexOf("\n", at) === -1 ? text.length : text.indexOf("\n", at);
+    const line = text.slice(start, end);
+    const bare = line.replace(/^(#+|[-*]) +/, "");
+    const next = line.startsWith(prefix) ? bare : prefix + bare;
+    replace(start, end, next, start + next.length);
+  };
+
+  const link = () => {
+    const { selectionStart: start, selectionEnd: end } = ref.current!;
+    if (start !== end) return wrap("[[", "]]");
+    replace(start, end, "[[", start + 2);
+    look(ref.current!);
+  };
+
+  const tools = [
+    { label: "Link to a page", text: "[[ ]]", run: link },
+    { label: "Heading", text: "H", run: () => prefixLine("## ") },
+    { label: "Bold", text: <b>B</b>, run: () => wrap("**", "**") },
+    { label: "Italic", text: <i>I</i>, run: () => wrap("*", "*") },
+    { label: "List item", text: icon("M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"), run: () => prefixLine("- ") },
+    { label: "Undo", text: icon("M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"), run: () => (ref.current!.focus(), document.execCommand("undo")) },
+  ];
 
   const look = (el: HTMLTextAreaElement) => {
     const before = el.selectionStart === el.selectionEnd ? el.value.slice(0, el.selectionStart) : "";
@@ -70,10 +114,8 @@ export function LinkTextarea({
     if (!open) return;
     const rest = value.slice(open.start + open.typed.length);
     const text = `${s.name}]]`;
-    caret.current = open.start + text.length;
-    onChange(value.slice(0, open.start) + text + rest.replace(/^\]\]/, ""));
+    replace(open.start, value.length - rest.replace(/^\]\]/, "").length, text, open.start + text.length);
     setOpen(null);
-    ref.current?.focus();
   };
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -91,6 +133,21 @@ export function LinkTextarea({
       <label className="editor-label" htmlFor={id}>
         {label}
       </label>
+      <div className="editor-tools" role="toolbar" aria-label="Formatting">
+        {tools.map((t) => (
+          <button
+            key={t.label}
+            type="button"
+            aria-label={t.label}
+            title={t.label}
+            // Keeps the caret in the text, and the keyboard open on phones.
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={t.run}
+          >
+            {t.text}
+          </button>
+        ))}
+      </div>
       <textarea
         id={id}
         ref={ref}
@@ -127,7 +184,7 @@ export function LinkTextarea({
           </li>
         ))}
       </ul>
-      <span className="admin-hint">Markdown. Type [[ to link to another page.</span>
+      <span className="admin-hint editor-hint">Markdown. Type [[ to link to another page.</span>
     </div>
   );
 }

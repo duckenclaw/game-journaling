@@ -88,6 +88,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 export default function Game({ loaderData }: Route.ComponentProps) {
   const { owner, canEdit, game, entry, credits, mechanics, entities } = loaderData;
   const library = `/u/${owner}`;
+  const editHere = canEdit ? `/edit/games/${encodeURIComponent(game.slug)}` : null;
   const written = mechanics.flatMap((g) => g.items).filter((m) => m.html).length;
 
   const toc: TocItem[] = [
@@ -108,7 +109,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
 
   return (
     <article className="article">
-      <ArticleHeader title={game.title} crumbs={[{ label: "Games", to: library }]} />
+      <ArticleHeader title={game.title} crumbs={[{ label: "Games", to: library }]} edit={editHere ? { to: editHere, label: "Edit" } : null} />
 
       <Infobox
         title={game.title}
@@ -285,7 +286,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
       )}
 
       <CategoryBar links={categories} />
-      <LastEdited at={game.updatedAt} source={game.sourceLinks} editHere={canEdit ? `/edit/games/${encodeURIComponent(game.slug)}` : null} />
+      <LastEdited at={game.updatedAt} source={game.sourceLinks} editHere={editHere} />
     </article>
   );
 }

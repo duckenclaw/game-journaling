@@ -106,6 +106,10 @@ Logged in at `/admin`, every game, mechanic and enemy page has **Edit this page*
 mechanic without a page has **Write it**. Details are a form, the text is markdown with a live preview,
 and `[[` suggests pages to link to.
 
+On a phone the editor fills the screen, with tabs for the text, the preview and the details. Unsaved
+text is kept in the browser until you save or discard it, so a closed tab or a lost connection
+doesn't lose it.
+
 Saving runs [the check](#the-check), then commits to the pages repo. Only the lines you changed are
 rewritten. If someone else changed the page in the meantime, nothing is saved: you see their version and
 decide. Renaming, deleting and the fields that aren't in the form are still done in the file.

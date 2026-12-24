@@ -300,3 +300,289 @@
   align-items: end;
   gap: 16px;
 }
+
+.editor-hide {
+  float: right;
+}
+
+.editor-notice button {
+  min-width: 32px;
+  min-height: 32px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.editor-notice .editor-hide {
+  text-decoration: none;
+}
+
+.editor-tools {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.editor-tools button {
+  min-width: 34px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-soft, #ccc);
+  border-radius: 2px;
+  background: var(--surface-sunk, #eee);
+  color: var(--text, #000);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.editor-tools svg {
+  display: block;
+  margin: auto;
+}
+
+.editor-close,
+.editor-quick-save,
+.editor-tabs {
+  display: none;
+}
+
+/* Phones: the editor fills the screen, one part at a time, with Save always in reach. */
+@media (max-width: 860px) {
+  .admin {
+    padding-top: 0;
+  }
+
+  .admin-nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: -14px calc(-1 * var(--gutter)) 0;
+    padding: 0 var(--gutter);
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+
+  .admin-nav a,
+  .admin-logout button {
+    display: block;
+    padding: 12px 0;
+  }
+
+  .admin-title {
+    margin: 16px 0 12px;
+    font-size: 22px;
+  }
+
+  .admin-stats {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+
+  .admin-button {
+    min-height: 44px;
+  }
+
+  body:has(.editor) {
+    overflow: hidden;
+  }
+
+  .editor {
+    position: fixed;
+    top: var(--visible-top, 0);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    height: var(--visible-height, 100dvh);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: var(--surface);
+  }
+
+  .editor form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    height: 100%;
+  }
+
+  .editor-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px 4px 0;
+  }
+
+  .editor-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--text);
+    font-size: 18px;
+  }
+
+  .editor-close:hover {
+    text-decoration: none;
+  }
+
+  .editor-bar .admin-title {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 17px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .editor-verb,
+  .editor-label,
+  .editor-hint,
+  .editor-details summary,
+  .editor-save .admin-button,
+  .editor-save a {
+    display: none;
+  }
+
+  .editor-quick-save {
+    display: block;
+    flex: none;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 2px;
+  }
+
+  .editor-tabs {
+    display: grid;
+    flex: none;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  .editor-tabs button {
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 14px;
+  }
+
+  .editor-tabs button[aria-pressed="true"] {
+    color: var(--text);
+    font-weight: 700;
+    box-shadow: inset 0 -3px var(--green);
+  }
+
+  .editor form > .admin-error,
+  .editor-notice {
+    flex: none;
+    max-height: 45%;
+    overflow: auto;
+    margin: 0;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+
+  .editor-panes,
+  .editor-details {
+    flex: 1;
+    order: 1;
+    min-height: 0;
+  }
+
+  .editor-panes {
+    display: block;
+  }
+
+  .editor[data-tab="write"] .editor-preview,
+  .editor[data-tab="preview"] .editor-write,
+  .editor[data-tab="details"] .editor-panes,
+  .editor:not([data-tab="details"]) .editor-details,
+  .editor:not([data-tab="details"]) .editor-save {
+    display: none;
+  }
+
+  .editor-write {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .editor-write textarea {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    line-height: 1.5;
+    resize: none;
+  }
+
+  .editor-tools {
+    order: 2;
+    flex: none;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--border-soft);
+    background: var(--surface-sunk);
+  }
+
+  .editor-tools button {
+    flex: 1;
+    height: 44px;
+    border: 0;
+    background: none;
+    font-size: 17px;
+  }
+
+  .editor-suggestions {
+    /* Takes room from the text instead of covering the line being typed. */
+    position: static;
+    flex: none;
+    order: 1;
+    max-height: 40%;
+    overflow: auto;
+    border-width: 1px 0 0;
+    border-color: var(--border-soft);
+  }
+
+  .editor-suggestions li {
+    padding: 10px 12px;
+  }
+
+  .editor-preview,
+  .editor-preview > div:last-child {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .editor-preview > div:last-child {
+    padding: 4px 16px 16px;
+    border: 0;
+  }
+
+  .editor-details {
+    overflow: auto;
+    padding: 0 16px 16px;
+    border: 0;
+  }
+
+  .editor-fields {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .editor-save {
+    flex: none;
+    order: 2;
+    padding: 10px 16px;
+    border-top: 1px solid var(--border-soft);
+  }
+}

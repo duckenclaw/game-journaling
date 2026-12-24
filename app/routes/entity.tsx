@@ -66,6 +66,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 
 export default function Entity({ loaderData }: Route.ComponentProps) {
   const { canEdit, library, game, entity, mechanics, variantOf, variants } = loaderData;
+  const editHere = canEdit ? `/edit/games/${entity.slug.split("/").map(encodeURIComponent).join("/")}` : null;
   const href = (slug: string) => `/games/${slug}`;
   const gameAnchor = `${href(game.slug)}#${entity.kindPlural.toLowerCase()}`;
 
@@ -80,6 +81,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
   return (
     <article className="article">
       <ArticleHeader
+        edit={editHere ? { to: editHere, label: "Edit" } : null}
         title={entity.title}
         crumbs={[
           { label: "Games", to: library },
@@ -159,7 +161,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
           ...(variantOf ? [{ label: `${variantOf.title} variants`, to: href(variantOf.slug) }] : []),
         ]}
       />
-      <LastEdited at={entity.updatedAt} source={entity.source} editHere={canEdit ? `/edit/games/${entity.slug.split("/").map(encodeURIComponent).join("/")}` : null} />
+      <LastEdited at={entity.updatedAt} source={entity.source} editHere={editHere} />
     </article>
   );
 }
