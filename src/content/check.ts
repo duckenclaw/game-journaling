@@ -140,6 +140,8 @@ function checkHeader(page: Page, fail: (message: string) => void): void {
     const id = Number(data[key]);
     if (!isEmpty(data[key]) && !(Number.isInteger(id) && id > 0)) fail(`${key} must be a number`);
   }
+  const apps = isEmpty(data["steam-id"]) ? [] : [data["steam-id"]].flat();
+  if (apps.some((a) => !(Number.isInteger(Number(a)) && Number(a) > 0))) fail("steam-id must be a number, or a list of numbers");
   const precision = ["day", "month", "quarter", "year", "tba"];
   if (!isEmpty(data["release-precision"]) && !precision.includes(String(data["release-precision"]))) {
     fail(`release-precision must be one of ${precision.join(", ")}`);
@@ -216,13 +218,14 @@ export function checkContent(
   }
   const find = (kind: Kind, link: string) => claimed.get(key(kind, link)) ?? claimed.get(key(kind, toSlug(link)));
 
-  for (const field of ["igdb-id", "bgg-id"]) {
+  for (const field of ["igdb-id", "bgg-id", "steam-id"]) {
     const seen = new Map<string, Page>();
     for (const page of pages.filter((p) => p.kind === "games" && !isEmpty(p.data[field]))) {
-      const id = String(page.data[field]);
-      const other = seen.get(id);
-      if (other) fail(page.file, `${field} ${id} is already used by ${other.file}`);
-      else seen.set(id, page);
+      for (const id of [page.data[field]].flat().map(String)) {
+        const other = seen.get(id);
+        if (other) fail(page.file, `${field} ${id} is already used by ${other.file}`);
+        else seen.set(id, page);
+      }
     }
   }
 

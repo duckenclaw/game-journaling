@@ -24,6 +24,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const q = url.searchParams.get("q")?.trim() ?? "";
   const platform = url.searchParams.get("platform") ?? "";
   const genre = url.searchParams.get("genre") ?? "";
+  const tag = url.searchParams.get("tag") ?? "";
   const sort = (url.searchParams.get("sort") ?? "status") as keyof typeof SORTS;
 
   const library = await getLibrary(user.id);
@@ -32,11 +33,14 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const platforms = [...new Set(library.map((g) => g.platform).filter((p): p is string => !!p))].sort();
   const genres = [...new Set(library.flatMap((g) => g.genres))].sort();
 
+  const tags = [...new Set(library.flatMap((g) => g.steamTags))].sort();
+
   const needle = q.toLowerCase();
   const matchesFilters = (g: (typeof library)[number]) =>
     (!needle || g.title.toLowerCase().includes(needle)) &&
     (!platform || g.platform === platform) &&
-    (!genre || g.genres.includes(genre));
+    (!genre || g.genres.includes(genre)) &&
+    (!tag || g.steamTags.includes(tag));
 
   const filtered = library.filter(matchesFilters);
   const counts = Object.fromEntries(STATUSES.map((s) => [s, filtered.filter((g) => g.status === s).length]));
@@ -69,7 +73,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     counts,
     platforms,
     genres,
-    filters: { status, q, platform, genre, sort },
+    tags,
+    filters: { status, q, platform, genre, tag, sort },
   };
 }
 
@@ -82,7 +87,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Library({ loaderData }: Route.ComponentProps) {
-  const { games, playing, stats, total, counts, platforms, genres, filters } = loaderData;
+  const { games, playing, stats, total, counts, platforms, genres, tags, filters } = loaderData;
   const submit = useSubmit();
 
   const tabHref = (status: string, extra: Record<string, string> = {}) => {
@@ -145,6 +150,17 @@ export default function Library({ loaderData }: Route.ComponentProps) {
             ))}
           </select>
         </label>
+        {tags.length > 0 && (
+          <label className="field">
+            <span>Steam tag</span>
+            <select name="tag" defaultValue={filters.tag}>
+              <option value="">Any</option>
+              {tags.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="field">
           <span>Sort</span>
           <select name="sort" defaultValue={filters.sort}>

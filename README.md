@@ -62,6 +62,7 @@ Nothing personal goes in these files: status, platform, review and notes are edi
 |---|---|
 | `title` | Display title from IGDB (the filename loses punctuation) |
 | `igdb-id`, `cover` | IGDB game id and cover `image_id` |
+| `steam-id`, `steam-tags` | Steam app id (or a list, when editions share the page) and the tags players use in the store, most used first |
 | `bgg-id`, `image`, `designers` | Tabletop games: BoardGameGeek id (may be empty), image URL, designer names |
 | `engine`, `release`, `release-precision`, `release-human` | |
 | `game-genre`, `game-modes`, `game-genre-tags`, `player-perspective` | lists |
@@ -115,6 +116,23 @@ The list can't be rebuilt from Git, so keep backups:
   `npm run list:restore -- game-list.json`. Entries in the file replace the ones in the database;
   others stay.
 
+### Importing from Steam
+
+Needs `STEAM_API_KEY` and `STEAM_ID` (the 17-digit id of your profile, whose *Game details* must be
+public). Run it again whenever you like; it only adds what is new.
+
+1. `npm run steam:pages` creates pages for the games in your library and wishlist, and fills in
+   `steam-id` and `steam-tags` on every game page. `-- --dry-run` only shows what it would do. Commit
+   and push the pages repo.
+2. **Import from Steam** in `/admin` puts them on the list: the library as Owned, the wishlist as
+   Backlog. It shows the changes first. Games already on the list keep their status, except that a
+   Backlog game you now own becomes Owned.
+
+Games are matched by the Steam id IGDB has for them, never by name. Games IGDB doesn't know and DLC are
+skipped. An edition ("Definitive", "Redux", "Remastered") joins the original's page if there is one. To
+attach an app to a page yourself, write its `steam-id` in the file. To leave games out, put their app ids
+in `STEAM_SKIP`, separated by commas.
+
 ### Admin page
 
 `/admin` (needs `ADMIN_PASSWORD` and `SESSION_SECRET`; without them it doesn't exist):
@@ -155,6 +173,7 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run backfill:time` | Add `approximate-time` (hours, main story + sides, from IGDB time to beat) to games that lack it (`-- --force` refreshes all) |
 | `npm run generate:tabletop` | Board games and TTRPGs from BoardGameGeek: fills in every file with an empty `bgg-id`; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
+| `npm run steam:pages` | Pages and tags for a Steam library and wishlist |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |
 | `npm run check` | Check the pages as pull requests are checked |
 | `npm test` | Tests for sync, the check, page headers, saving and the game list; needs no database |
@@ -186,6 +205,8 @@ Service variables:
 | `CONTENT_DIR` | `/tmp/content` |
 | `ADMIN_PASSWORD`, `SESSION_SECRET` | for `/admin` (`openssl rand -hex 32` for the secret) |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
+| `STEAM_API_KEY`, `STEAM_ID` | only for *Import from Steam* in `/admin` |
+| `STEAM_SKIP` | optional, Steam app ids to leave out of the import, separated by commas |
 | `WIKI_OWNER` | optional, default `sen` |
 
 Webhook: in the pages repo on GitHub, *Settings → Webhooks → Add webhook*. Payload URL

@@ -67,6 +67,8 @@ interface GameRecord {
     modes: string[];
     tags: string[];
     perspectives: string[];
+    steamIds: number[];
+    steamTags: string[];
     designers: string[];
     gameplayMd: string | null;
     synopsisMd: string | null;
@@ -442,6 +444,8 @@ function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) 
           modes: fm["game-modes"] ?? [],
           tags: fm["game-genre-tags"] ?? [],
           perspectives: fm["player-perspective"] ?? [],
+          steamIds: fm["steam-id"],
+          steamTags: fm["steam-tags"],
           designers: fm.designers ?? [],
           gameplayMd: parsed.sections.gameplay ?? null,
           synopsisMd: parsed.sections.synopsis ?? null,

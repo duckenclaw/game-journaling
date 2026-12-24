@@ -56,6 +56,14 @@ export const gameFrontmatterSchema = z.object({
   cover: optionalText,
   "bgg-id": z.coerce.number().int().positive().optional().nullable().catch(null),
   image: optionalText,
+  // One game can be several apps on Steam: editions, or versions for some countries.
+  "steam-id": z
+    .union([z.coerce.number().int().positive(), z.array(z.coerce.number().int().positive())])
+    .optional()
+    .nullable()
+    .catch(null)
+    .transform((v) => (v == null ? [] : [v].flat())),
+  "steam-tags": optionalStringArray,
   "game-genre": optionalStringArray,
   "game-modes": optionalStringArray,
   "game-genre-tags": optionalStringArray,

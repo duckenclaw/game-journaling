@@ -41,6 +41,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
       modes: game.modes,
       perspectives: game.perspectives,
       tags: game.tags,
+      steamTags: game.steamTags,
       gameplayHtml: md(game.gameplayMd),
       synopsisHtml: md(game.synopsisMd),
       excerpt: plainExcerpt(entry?.reviewMd ?? game.gameplayMd),
@@ -258,6 +259,20 @@ export default function Game({ loaderData }: Route.ComponentProps) {
 
       {(game.gameplayHtml || game.synopsisHtml) && (
         <p className="small muted">Summary and synopsis from {game.source}.</p>
+      )}
+
+      {game.steamTags.length > 0 && (
+        <details className="navbox" open>
+          <summary>Steam tags</summary>
+          <p>
+            {game.steamTags.map((tag, i) => (
+              <span key={tag}>
+                {i > 0 && " · "}
+                <Link to={`/u/${owner}?tag=${encodeURIComponent(tag)}`}>{tag}</Link>
+              </span>
+            ))}
+          </p>
+        </details>
       )}
 
       {game.tags.length > 0 && (
