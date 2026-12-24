@@ -1,7 +1,7 @@
 # Game Journaling
 
 A game design journal and game-mechanics wiki. Games and mechanics are written as interlinked
-markdown (editable in Obsidian), game metadata and cover art come from the IGDB API, and the
+markdown, game metadata and cover art come from the IGDB API, and the
 whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**.
 
 - `/u/sen`: every game played, being played, owned or planned, with filters
@@ -13,10 +13,10 @@ whole thing is published at **[wiki.duckenclaw.eu](https://wiki.duckenclaw.eu)**
 ## How it fits together
 
 ```
-Obsidian (laptop) ⇄ Obsidian Git ⇄ GitHub (lib/) ──push webhook──▶ server pulls lib/ → sync → Postgres
-                                        ▲                                                     │
-                     /admin commits ────┘                          React Router app (SSR) ◀───┘
-lib/games.csv ──generate──▶ lib/games/*.md          IGDB / BoardGameGeek ──▶ generators
+editor / git push ──▶ GitHub (lib/) ──push webhook──▶ server pulls lib/ → sync → Postgres
+                          ▲                                                       │
+       /admin commits ────┘                            React Router app (SSR) ◀───┘
+IGDB / BoardGameGeek ──▶ generators ──▶ lib/games/*.md
 ```
 
 Markdown in `lib/` is the source of truth for pages: every sync makes the database match it. The
@@ -45,7 +45,7 @@ npm run dev                   # http://localhost:5173
 |---|---|---|---|
 | Mechanic | `lib/mechanics/<Name>.md` | many games | a rule, verb or pattern: definition plus per-game notes |
 | Enemy / boss / obstacle | `lib/entities/<Game>/<Name>.md` | one game | an in-world thing; lists the mechanics it uses |
-| Game | `lib/games/<Game>.md` | one game | metadata, review and notes; can also hold per-game mechanic notes |
+| Game | `lib/games/<Game>.md` | one game | metadata, summary and per-game mechanic notes |
 
 Rule of thumb: **if it has an in-world identity (a name, a look), it's an entity; if it's a
 rule, it's a mechanic.** "Breakable platforms" is a mechanic note; Neva's "Portal Mouth" is an
@@ -81,7 +81,7 @@ resources), `player-move`, `combat`, `companion`, `environment` or `enemy-behavi
 Per-game notes can live in either place:
 
 - in the mechanic file, as `## [[Game-File-Name]]` under `# Games`;
-- in the game file, as `## [[Mechanic-File-Name]]` under `# Mechanics`, handy when journaling one
+- in the game file, as `## [[Mechanic-File-Name]]` under `# Mechanics`, handy when writing about one
   game. A bare `[[Mechanic]]` line there (or `- [[Mechanic]]`) just marks it as used. A mechanic
   without a file yet still gets a placeholder page, so you can list them first and write later.
 
@@ -111,16 +111,15 @@ All sections are optional. The mechanic pages list every entity that uses them.
 
 `# Gameplay` and `# Synopsis` are the IGDB summary.
 
-`status`, `platform`, `# Review` and `## Notes` only fill in your list entry the first time a game
-is synced. After that the site ignores them: edit the entry on the site (see [Game list](#game-list)).
+Nothing personal goes in these files: status, platform, review and notes are edited on the site (see
+[Game list](#game-list)).
 
 | Field | Description |
 |---|---|
 | `title` | Display title from IGDB (the filename loses punctuation) |
 | `igdb-id`, `cover` | IGDB game id and cover `image_id` |
-| `bgg-id`, `image`, `designers` | Tabletop games: BoardGameGeek id, image URL, designer names |
-| `status` | `finished` / `playing` / `played` / `bought` / `not started` |
-| `platform`, `engine`, `release`, `release-precision`, `release-human` | |
+| `bgg-id`, `image`, `designers` | Tabletop games: BoardGameGeek id (may be empty), image URL, designer names |
+| `engine`, `release`, `release-precision`, `release-human` | |
 | `game-genre`, `game-modes`, `game-genre-tags`, `player-perspective` | lists |
 | `developer`, `publisher`, `director` | `"[[Wiki-Links]]"` to studio/publisher/designer files |
 
@@ -138,27 +137,22 @@ This works for games, mechanics and entities.
 
 - A file it can't read (a typo in the header, or a header that isn't YAML) keeps its last good
   version on the site; the problem shows up under Errors in `/admin`.
-- A game on anyone's list is never removed, and sync never changes a list. To delete a game, take it
+- A game on anyone's list is never removed, and sync never touches a list. To delete a game, take it
   off the list first.
 - Removing more than 20 pages in one go is refused until you allow it, with the checkbox in `/admin`
   or `npm run sync -- --allow-deletions`.
 
 ## Editing from anywhere
 
-### Obsidian on your laptop
+### Files
 
-1. Clone the repo: `git clone https://github.com/duckenclaw/game-journaling.git`.
-2. In Obsidian, *Open folder as vault* and pick the repo's `lib/` folder.
-3. Install the community plugin **Obsidian Git**. In its settings set *Custom base path (Git
-   repository path)* to `..`, and turn on auto pull on startup, and auto commit-and-sync
-   every few minutes.
-
-Each push reaches the site through the webhook, usually within seconds. Pull before editing
-on another machine; Obsidian Git does it on startup.
+Clone the repo and edit `lib/` with any markdown editor, or edit on GitHub. Each push to `main`
+reaches the site through the webhook, usually within seconds.
 
 ### Game list
 
-Logged in, every game page has a status menu and an **Edit review and notes** link.
+Logged in, every game page has a status menu and an **Edit review and notes** link. Picking a status
+puts the game on the list.
 
 The list can't be rebuilt from Git, so keep backups:
 
@@ -172,13 +166,12 @@ The list can't be rebuilt from Git, so keep backups:
 `/admin` (needs `ADMIN_PASSWORD` and `SESSION_SECRET`; without them it doesn't exist):
 
 - **Add game**: search IGDB or BoardGameGeek, pick a result, set status and platform. It
-  writes the game, studio and publisher files and the `games.csv` row. Using an existing list
+  writes the game, studio and publisher files and puts the game on the list. Using an existing
   name refreshes that game, sets its status and platform, and keeps its review and notes.
 - **New mechanic** and **New enemy / obstacle**: create files from the templates.
 - **Pull & sync now**, plus the last sync's warnings.
 
-With GitHub configured, every change is one commit on `main` (Obsidian picks it up on its
-next pull) and the site updates right away. Without it (local dev), files are written to
+With GitHub configured, every change is one commit on `main` and the site updates right away. Without it (local dev), files are written to
 `lib/` directly.
 
 ## Finding the right game
@@ -203,11 +196,10 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run sync` | Load `lib/` into Postgres; prints changes and broken links |
 | `npm run refresh` | Pull `lib/` from GitHub (if configured) and sync, as at boot |
 | `npm run db:generate` / `db:migrate` | Create / apply Drizzle migrations after editing `src/db/schema.ts` |
-| `npm run generate` | Create markdown for every CSV game from IGDB |
 | `npm run generate:single "Name"` | One game, with a picker (`--igdb-id 123` to skip it) |
 | `npm run backfill:igdb` | Add `title`/`igdb-id`/`cover` to older files (`-- --auto` for clear matches only) |
 | `npm run backfill:time` | Add `approximate-time` (hours, main story + sides, from IGDB time to beat) to games that lack it (`-- --force` refreshes all) |
-| `npm run generate:tabletop` | Board games and TTRPGs (CSV platform `Tabletop`) from BoardGameGeek; `-- "Name" --bgg-id 123` for one |
+| `npm run generate:tabletop` | Board games and TTRPGs from BoardGameGeek: fills in every file with an empty `bgg-id`; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |
 | `npm test` | Tests for sync, page headers, saving and the game list; needs no database |
