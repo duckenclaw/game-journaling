@@ -218,7 +218,11 @@ Service variables:
 | `GITHUB_REPO`, `GITHUB_BRANCH` | `duckenclaw/game-wiki`, `main` |
 | `GITHUB_WEBHOOK_SECRET` | random string, the same as in the webhook below |
 | `CONTENT_DIR` | `/tmp/content` |
-| `ADMIN_PASSWORD`, `SESSION_SECRET` | for `/admin` (`openssl rand -hex 32` for the secret) |
+| `SESSION_SECRET` | signs the login cookies (`openssl rand -hex 32`) |
+| `ADMIN_PASSWORD` | password login for `/admin` |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | for signing in with GitHub, see below |
+| `WIKI_OWNER_GITHUB_ID` | the GitHub account number that signs in as the owner: `51297941` |
+| `SITE_URL` | optional, default `https://wiki.duckenclaw.eu` |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
 | `STEAM_API_KEY`, `STEAM_ID` | only for *Import from Steam* in `/admin` |
 | `STEAM_SKIP` | optional, Steam app ids to leave out of the import, separated by commas |
@@ -227,6 +231,25 @@ Service variables:
 Webhook: in the pages repo on GitHub, *Settings → Webhooks → Add webhook*. Payload URL
 `https://wiki.duckenclaw.eu/hooks/github`, content type `application/json`, the secret above,
 *Just the push event*.
+
+### GitHub sign-in
+
+People sign in through a GitHub App, which only tells the site who they are. Without the two
+`GITHUB_CLIENT_*` variables sign-in is off and hidden. To register the app, go to GitHub
+*Settings → Developer settings → GitHub Apps → New GitHub App*:
+
+- **Homepage URL**: `https://wiki.duckenclaw.eu`
+- **Callback URL**: `https://wiki.duckenclaw.eu/auth/callback/github`, and with *Add callback URL*
+  also `http://localhost:5173/auth/callback/github` to try it locally. Leave wildcard matching off.
+- **Webhook**: untick *Active*
+- **Permissions**: none
+- **Where can this GitHub App be installed?**: *Any account*. With *Only on this account*, nobody
+  else can sign in.
+
+Then copy the client id, generate a client secret, and set both.
+
+Everyone starts with the role `new` and can only read for now; the owner is `maintainer`, which opens
+`/admin` and the editor. Roles are in `users.role`.
 
 If GitHub can't be reached at boot, the server starts anyway with what is in the database. A sync
 never runs against an empty folder.

@@ -274,6 +274,19 @@ img {
   padding: 2px 0;
 }
 
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
 .portlet a.active {
   color: var(--text);
   font-weight: 700;

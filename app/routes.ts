@@ -12,11 +12,15 @@ export default [
   route("random", "routes/random.ts"),
   route("healthz", "routes/healthz.ts"),
 
+  // Accounts
+  route("sign-in", "routes/sign-in.tsx"),
+  route("sign-out", "routes/sign-out.ts"),
+  route("auth/callback/github", "routes/auth-callback.ts"),
+
   // Content pipeline and owner-only admin
   route("hooks/github", "routes/hooks.github.ts"),
   route("admin", "routes/admin/dashboard.tsx"),
   route("admin/login", "routes/admin/login.tsx"),
-  route("admin/logout", "routes/admin/logout.ts"),
   route("admin/list/export", "routes/admin/list-export.ts"),
   route("admin/list/:slug", "routes/admin/list-entry.tsx"),
   route("admin/steam", "routes/admin/steam.tsx"),

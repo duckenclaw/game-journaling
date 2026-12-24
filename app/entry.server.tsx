@@ -27,7 +27,8 @@ function contentSecurityPolicy(nonce: string): string {
     "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
+    // Browsers also apply this to where a form redirects: signing in goes on to GitHub.
+    "form-action 'self' https://github.com",
     "frame-ancestors 'none'",
   ].join("; ");
 }
