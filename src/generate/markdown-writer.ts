@@ -27,6 +27,7 @@ export function writeGameMarkdown(
   lines.push(`title: ${yamlString(data.name)}`);
   lines.push(`igdb-id: ${data.igdbId || ""}`);
   lines.push(`cover: ${data.coverImageId ?? ""}`);
+  lines.push(...steamLines(io, filePath));
 
   // Array fields — use YAML list syntax
   lines.push(...yamlArray("game-genre", data.genres));
@@ -253,6 +254,38 @@ function formerNamesLines(io: ContentIO, filePath: string): string[] {
   if (raw == null) return [];
   const names = [parseFrontmatter(raw).data["former-names"] ?? []].flat().map(String);
   return names.length ? yamlArray("former-names", names) : [];
+}
+
+/** Steam ids and tags don't come from IGDB, so regenerating a file keeps them. */
+function steamLines(io: ContentIO, filePath: string): string[] {
+  const raw = io.read(filePath);
+  if (raw == null) return [];
+  const { data } = parseFrontmatter(raw);
+  const ids = [data["steam-id"] ?? []].flat().map(Number);
+  return ids.length ? steamFields(ids, [data["steam-tags"] ?? []].flat().map(String)) : [];
+}
+
+function steamFields(ids: number[], tags: string[]): string[] {
+  const id = ids.length === 1 ? `steam-id: ${ids[0]}` : `steam-id: [${ids.join(", ")}]`;
+  return [id, ...(tags.length ? yamlArray("steam-tags", tags) : [])];
+}
+
+/** Put Steam ids and tags in a game file's header, replacing earlier ones and nothing else. */
+export function setSteamFields(file: string, ids: number[], tags: string[]): string {
+  const end = file.search(/\n---[ \t]*(\r?\n|$)/);
+  if (!file.startsWith("---") || end < 0) throw new Error("no header");
+  const eol = file.slice(0, end + 1).includes("\r\n") ? "\r\n" : "\n";
+  const lines = file.slice(0, end).split(/\r?\n/);
+  const kept: string[] = [];
+  let skipping = false;
+  for (const line of lines) {
+    if (/^steam-(id|tags):/.test(line)) skipping = true;
+    else if (!/^(\s|-\s)/.test(line)) skipping = false;
+    if (!skipping) kept.push(line);
+  }
+  const after = ["cover:", "igdb-id:", "title:", "class:"].map((k) => kept.findIndex((l) => l.startsWith(k))).find((i) => i >= 0)!;
+  kept.splice(after + 1, 0, ...steamFields(ids, tags));
+  return kept.join(eol) + file.slice(end);
 }
 
 /** Format a string array as YAML list */

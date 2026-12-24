@@ -19,6 +19,7 @@
     "backfill:igdb": "tsx src/generate/backfill-igdb.ts",
     "backfill:time": "tsx src/generate/backfill-time.ts",
     "generate:tabletop": "tsx src/generate/generate-tabletop.ts",
+    "steam:pages": "tsx src/steam/import-pages.ts",
     "new:mechanic": "tsx src/generate/new-mechanic.ts",
     "calendar": "tsx src/calendar/index.ts",
     "cli": "tsx src/index.ts",

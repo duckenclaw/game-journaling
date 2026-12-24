@@ -21,32 +21,29 @@ import { writeGameMarkdown, writePublisherMarkdown, writeStudioMarkdown, writeTa
 // The pieces of game generation shared by the CLI (generate:single, generate:tabletop) and the
 // admin page: look a game up and write its files.
 
-/** Fetch everything an IGDB game's file needs (genres, companies, engine...) by id. */
-export async function resolveIgdbGame(igdbGame: IgdbGame): Promise<ResolvedGameData> {
+/** Fetch everything the games' files need (genres, companies, engine...), in the same order. */
+export async function resolveIgdbGames(games: IgdbGame[]): Promise<ResolvedGameData[]> {
+  const ids = (pick: (g: IgdbGame) => number[] | undefined) => games.flatMap((g) => pick(g) ?? []);
   const [genres, gameModes, perspectives, keywords, themes, engines, involvedCompanies] = await Promise.all([
-    fetchGenres(igdbGame.genres ?? []),
-    fetchGameModes(igdbGame.game_modes ?? []),
-    fetchPlayerPerspectives(igdbGame.player_perspectives ?? []),
-    fetchKeywords(igdbGame.keywords ?? []),
-    fetchThemes(igdbGame.themes ?? []),
-    fetchGameEngines(igdbGame.game_engines ?? []),
-    fetchInvolvedCompanies(igdbGame.involved_companies ?? []),
+    fetchGenres(ids((g) => g.genres)),
+    fetchGameModes(ids((g) => g.game_modes)),
+    fetchPlayerPerspectives(ids((g) => g.player_perspectives)),
+    fetchKeywords(ids((g) => g.keywords)),
+    fetchThemes(ids((g) => g.themes)),
+    fetchGameEngines(ids((g) => g.game_engines)),
+    fetchInvolvedCompanies(ids((g) => g.involved_companies)),
   ]);
   const companies = await fetchCompanies(involvedCompanies.map((ic) => ic.company));
+  const timeToBeat = await fetchTimeToBeats(games.map((g) => g.id));
 
-  const timeToBeat = await fetchTimeToBeats([igdbGame.id]);
-  const resolved = resolveGameData(
-    igdbGame,
-    new Map(genres.map((g) => [g.id, g.name])),
-    new Map(gameModes.map((m) => [m.id, m.name])),
-    new Map(perspectives.map((p) => [p.id, p.name])),
-    new Map(keywords.map((k) => [k.id, k.name])),
-    new Map(themes.map((t) => [t.id, t.name])),
-    new Map(engines.map((e) => [e.id, e.name])),
-    new Map(companies.map((c) => [c.id, c.name])),
-    new Map(involvedCompanies.map((ic) => [ic.id, ic])),
-  );
-  return { ...resolved, approximateHours: approximateHours(timeToBeat.get(igdbGame.id)) };
+  const names = (items: { id: number; name: string }[]) => new Map(items.map((i) => [i.id, i.name]));
+  const maps = [names(genres), names(gameModes), names(perspectives), names(keywords), names(themes), names(engines), names(companies)] as const;
+  const involved = new Map(involvedCompanies.map((ic) => [ic.id, ic]));
+  return games.map((g) => ({ ...resolveGameData(g, ...maps, involved), approximateHours: approximateHours(timeToBeat.get(g.id)) }));
+}
+
+export async function resolveIgdbGame(game: IgdbGame): Promise<ResolvedGameData> {
+  return (await resolveIgdbGames([game]))[0];
 }
 
 /** Write a game file plus its studio and publisher files. Returns the paths written. */

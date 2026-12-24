@@ -74,6 +74,8 @@ export const games = pgTable(
     coverImageId: text("cover_image_id"), // IGDB image_id for images.igdb.com
     bggId: integer("bgg_id").unique(), // BoardGameGeek thing id, for tabletop games
     imageUrl: text("image_url"), // full cover URL when it isn't an IGDB image (BGG)
+    steamIds: integer("steam_ids").array().notNull().default([]), // app ids; editions of one game share a page
+    steamTags: text("steam_tags").array().notNull().default([]), // what players tag it with in the store, most used first
 
     engine: text("engine"),
     release: text("release"), // YYYY-MM-DD

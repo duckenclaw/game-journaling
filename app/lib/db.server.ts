@@ -31,6 +31,7 @@ export async function getLibrary(userId: number) {
       release: t.games.release,
       hours: t.games.approximateHours,
       genres: t.games.genres,
+      steamTags: t.games.steamTags,
       status: t.libraryEntries.status,
       platform: t.libraryEntries.platform,
       developers: sql<string[]>`array(select s.slug from game_developers gd join studios s on s.id = gd.studio_id where gd.game_id = ${t.games.id} order by s.slug)`,

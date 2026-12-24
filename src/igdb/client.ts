@@ -1,6 +1,7 @@
 import { getAccessToken } from "./token-manager.js";
 import { rankByTitle, type Ranked } from "../generate/title-match.js";
 export { normalizeTitle } from "../generate/title-match.js";
+import type { IgdbLink } from "../steam/match.js";
 import type {
   IgdbGame,
   IgdbInvolvedCompany,
@@ -158,6 +159,49 @@ export async function fetchGameById(id: number): Promise<IgdbGame | null> {
     `fields ${GAME_FIELDS}; where id = ${id}; limit 1;`,
   );
   return results[0] ?? null;
+}
+
+/** Many games at once, in no particular order; unknown ids are missing. */
+export async function fetchGamesByIds(ids: number[]): Promise<IgdbGame[]> {
+  return inBatches(ids, BATCH_SIZE, (list) => query<IgdbGame>("games", `fields ${GAME_FIELDS}; where id = (${list.join(",")}); limit ${BATCH_SIZE};`));
+}
+
+// ──────────────────────────────────────────────
+// Steam
+// ──────────────────────────────────────────────
+
+const STEAM_SOURCE = 1; // external_game_sources: Steam
+const LINKS_PER_REQUEST = 200; // a game can have several rows, and a response holds 500
+
+async function inBatches<T, R>(items: T[], size: number, run: (batch: T[]) => Promise<R[]>): Promise<R[]> {
+  const unique = [...new Set(items)];
+  const out: R[] = [];
+  for (let i = 0; i < unique.length; i += size) out.push(...(await run(unique.slice(i, i + size))));
+  return out;
+}
+
+/** The IGDB game behind each Steam app, for the apps IGDB knows. */
+export async function fetchSteamLinks(appIds: number[]): Promise<IgdbLink[]> {
+  const rows = await inBatches(appIds, LINKS_PER_REQUEST, (list) =>
+    query<{ uid: string; game?: IgdbLink["game"] }>(
+      "external_games",
+      `fields uid,game.name,game.game_type,game.version_parent,game.parent_game; where external_game_source = ${STEAM_SOURCE} & uid = (${list.map((a) => `"${a}"`).join(",")}); limit ${BATCH_SIZE};`,
+    ),
+  );
+  return rows.flatMap((r) => (r.game ? [{ appId: Number(r.uid), game: r.game }] : []));
+}
+
+/** The Steam apps of each IGDB game, for the games that are on Steam. */
+export async function fetchSteamApps(gameIds: number[]): Promise<Map<number, number[]>> {
+  const rows = await inBatches(gameIds, LINKS_PER_REQUEST, (list) =>
+    query<{ uid: string; game: number }>(
+      "external_games",
+      `fields uid,game; where external_game_source = ${STEAM_SOURCE} & game = (${list.join(",")}); limit ${BATCH_SIZE};`,
+    ),
+  );
+  const apps = new Map<number, number[]>();
+  for (const { uid, game } of rows) if (/^\d+$/.test(uid)) apps.set(game, [...(apps.get(game) ?? []), Number(uid)]);
+  return apps;
 }
 
 // ──────────────────────────────────────────────

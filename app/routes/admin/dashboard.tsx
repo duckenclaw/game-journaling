@@ -112,6 +112,9 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         <li>
           <a href="/admin/list/export">Download as markdown</a>, to read
         </li>
+        <li>
+          <Link to="/admin/steam">Import from Steam</Link>: your library and wishlist
+        </li>
       </ul>
 
       <h2>Create</h2>
