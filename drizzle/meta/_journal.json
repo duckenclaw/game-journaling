@@ -36,6 +36,13 @@
       "when": 1797323574930,
       "tag": "0004_approximate_time",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798142841610,
+      "tag": "0005_former_names",
+      "breakpoints": true
     }
   ]
 }

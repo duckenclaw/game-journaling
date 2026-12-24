@@ -1,14 +1,19 @@
-import { data, Link } from "react-router";
+import { data, Link, redirect } from "react-router";
 import type { Route } from "./+types/mechanic";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc } from "../components/wiki";
-import { getLinkIndex, getMechanic } from "../lib/db.server";
+import { mechanics as mechanicsTable } from "../../src/db/schema.js";
+import { getLinkIndex, getMechanic, renamedTo } from "../lib/db.server";
 import { categoryLabel, releaseYear } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const result = await getMechanic(params.slug);
-  if (!result) throw data(null, { status: 404 });
+  if (!result) {
+    const slug = await renamedTo(mechanicsTable, params.slug);
+    if (slug) throw redirect(`/mechanics/${encodeURIComponent(slug)}`, 301);
+    throw data(null, { status: 404 });
+  }
   const links = await getLinkIndex();
   const { mechanic, related, games, usedBy } = result;
 

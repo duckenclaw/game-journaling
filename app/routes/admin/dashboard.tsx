@@ -15,7 +15,8 @@ export async function loader({ request }: Route.LoaderArgs) {
 export async function action({ request }: Route.ActionArgs) {
   await requireAdmin(request);
   try {
-    const state = await refresh();
+    const form = await request.formData();
+    const state = await refresh({ allowMassDeletion: form.get("allowDeletions") === "on" });
     return { ok: `Synced ${state.sha ? state.sha.slice(0, 7) : "local content"}.`, error: null };
   } catch (err) {
     return { ok: null, error: `Refresh failed: ${err instanceof Error ? err.message : err}` };
@@ -93,6 +94,9 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
       <Form method="post" className="admin-form" style={{ marginTop: 24 }}>
         {result?.ok && <p className="admin-ok">{result.ok}</p>}
         <ErrorNote error={result?.error} />
+        <label>
+          <input type="checkbox" name="allowDeletions" /> Allow this sync to remove more than 20 pages
+        </label>
         <SubmitButton busy="Pulling and syncing…">{github ? "Pull & sync now" : "Sync now"}</SubmitButton>
       </Form>
 

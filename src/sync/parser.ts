@@ -1,5 +1,5 @@
 import fs from "node:fs";
-import matter from "gray-matter";
+import { parseFrontmatter } from "../content/frontmatter.js";
 
 export interface ParsedMarkdown {
   frontmatter: Record<string, unknown>;
@@ -13,12 +13,12 @@ export interface ParsedMarkdown {
  */
 export function parseMarkdownFile(filePath: string): ParsedMarkdown {
   const raw = fs.readFileSync(filePath, "utf-8");
-  const { data, content } = matter(raw);
+  const { data, content } = parseFrontmatter(raw);
 
   const sections = splitContentSections(content);
 
   return {
-    frontmatter: data as Record<string, unknown>,
+    frontmatter: data,
     sections,
     rawContent: content,
   };

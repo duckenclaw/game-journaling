@@ -35,23 +35,46 @@ export function fsIO(root = contentRoot()): ContentIO {
   };
 }
 
-/** Collects writes in memory; reads see the staged version first. */
+export interface StagedFile {
+  path: string;
+  content: string;
+  /** The file as it was when this edit started, or null if it didn't exist. */
+  base: string | null;
+}
+
+/** Someone else changed a file between reading it and saving it. */
+export class EditConflictError extends Error {
+  constructor(paths: string[]) {
+    super(`${paths.join(", ")} changed while you were editing. Nothing was saved; reload and try again`);
+  }
+}
+
+/**
+ * Collects writes in memory; reads see the staged version first. Remembers what each file held
+ * when it was first touched, so saving can tell whether it changed in the meantime.
+ */
 export class StagedIO implements ContentIO {
   readonly changes = new Map<string, string>();
+  private readonly bases = new Map<string, string | null>();
 
   constructor(readonly root = contentRoot()) {}
 
   read(rel: string): string | null {
-    return this.changes.get(rel) ?? readFrom(this.root, rel);
+    return this.changes.get(rel) ?? this.base(rel);
+  }
+
+  private base(rel: string): string | null {
+    if (!this.bases.has(rel)) this.bases.set(rel, readFrom(this.root, rel));
+    return this.bases.get(rel)!;
   }
 
   write(rel: string, content: string): void {
     // Unchanged files would only make empty commits noisier.
-    if (readFrom(this.root, rel) === content) this.changes.delete(rel);
+    if (this.base(rel) === content) this.changes.delete(rel);
     else this.changes.set(rel, content);
   }
 
-  files(): { path: string; content: string }[] {
-    return [...this.changes].map(([p, content]) => ({ path: p, content }));
+  files(): StagedFile[] {
+    return [...this.changes].map(([p, content]) => ({ path: p, content, base: this.base(p) }));
   }
 }

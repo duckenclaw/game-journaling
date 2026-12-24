@@ -1,4 +1,4 @@
-import { and, asc, count, desc, eq, inArray, isNotNull, sql, type SQL } from "drizzle-orm";
+import { and, arrayContains, asc, count, desc, eq, inArray, isNotNull, sql, type SQL } from "drizzle-orm";
 import { db } from "../../src/db/index.js";
 import * as t from "../../src/db/schema.js";
 import { toSlug } from "../../src/sync/wiki-link.js";
@@ -43,6 +43,12 @@ export async function getLibrary(userId: number) {
     .leftJoin(usageCounts, eq(usageCounts.gameId, t.games.id))
     .where(eq(t.libraryEntries.userId, userId))
     .orderBy(asc(sql`lower(${t.games.title})`));
+}
+
+/** The current slug of a renamed page, so its old address can redirect. */
+export async function renamedTo(table: typeof t.games | typeof t.mechanics | typeof t.entities, slug: string) {
+  const [row] = await db.select({ slug: table.slug }).from(table).where(arrayContains(table.formerNames, [slug]));
+  return row?.slug ?? null;
 }
 
 export type LibraryGame = Awaited<ReturnType<typeof getLibrary>>[number];
@@ -297,15 +303,15 @@ export function invalidateLinkIndex(): void {
 
 export function getLinkIndex(): Promise<LinkIndex> {
   linkIndex ??= Promise.all([
-    db.select({ slug: t.games.slug, title: t.games.title }).from(t.games),
+    db.select({ slug: t.games.slug, title: t.games.title, formerNames: t.games.formerNames }).from(t.games),
     db
-      .select({ slug: t.mechanics.slug, title: t.mechanics.title, written: sql<boolean>`(${t.mechanics.sourceFile} is not null)` })
+      .select({ slug: t.mechanics.slug, title: t.mechanics.title, formerNames: t.mechanics.formerNames, written: sql<boolean>`(${t.mechanics.sourceFile} is not null)` })
       .from(t.mechanics),
     db.select({ slug: t.entities.slug, title: t.entities.title }).from(t.entities),
   ])
     .then(([games, mechanics, entities]): LinkIndex => {
-      const gameMap = new Map(games.map((g) => [g.slug, g.title]));
-      const mechanicMap = new Map(mechanics.map((m) => [m.slug, m]));
+      const gameMap = new Map(games.flatMap((g) => [...g.formerNames, g.slug].map((name) => [name, g] as const)));
+      const mechanicMap = new Map(mechanics.flatMap((m) => [...m.formerNames, m.slug].map((name) => [name, m] as const)));
       const entityMap = new Map<string, { slug: string; title: string }[]>();
       for (const e of entities) {
         const name = e.slug.slice(e.slug.indexOf("/") + 1);
@@ -313,9 +319,9 @@ export function getLinkIndex(): Promise<LinkIndex> {
       }
       const lookup = (target: string, gameSlug?: string): LinkTarget | null => {
         const mechanic = mechanicMap.get(target);
-        if (mechanic) return { href: `/mechanics/${encodeURIComponent(target)}`, title: mechanic.title, missing: !mechanic.written };
+        if (mechanic) return { href: `/mechanics/${encodeURIComponent(mechanic.slug)}`, title: mechanic.title, missing: !mechanic.written };
         const game = gameMap.get(target);
-        if (game) return { href: `/games/${encodeURIComponent(target)}`, title: game };
+        if (game) return { href: `/games/${encodeURIComponent(game.slug)}`, title: game.title };
         const candidates = entityMap.get(target);
         if (candidates) {
           const e = candidates.find((c) => c.slug.startsWith(`${gameSlug}/`)) ?? candidates[0];

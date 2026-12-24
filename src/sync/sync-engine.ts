@@ -1,6 +1,6 @@
 import path from "node:path";
 import { globSync } from "glob";
-import { and, eq, notInArray, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, ne, notInArray } from "drizzle-orm";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { Database } from "../db/index.js";
 import * as schema from "../db/schema.js";
@@ -18,6 +18,12 @@ import {
 
 // Markdown in lib/ is the source of truth for now: every sync makes the database match it,
 // writing only rows whose content changed so updated_at stays meaningful.
+//
+// People's data hangs off these rows, so sync is careful about removing them:
+// - a renamed page keeps its row (`former-names`, or the same IGDB/BGG id);
+// - a file that can't be read keeps its last good version;
+// - a game on someone else's list is never deleted;
+// - a sync that would remove many pages at once is refused.
 
 // ──────────────────────────────────────────────
 // Types
@@ -65,6 +71,7 @@ interface GameRecord {
     designers: string[];
     gameplayMd: string | null;
     synopsisMd: string | null;
+    formerNames: string[];
     sourceFile: string;
   };
   directorSlug: string | null;
@@ -86,6 +93,7 @@ interface MechanicRecord {
     aliases: string[];
     tags: string[];
     definitionMd: string | null;
+    formerNames: string[];
     sourceFile: string | null;
   };
   relatedSlugs: string[];
@@ -101,6 +109,8 @@ interface EntityRecord {
     behaviourMd: string | null;
     counterplayMd: string | null;
     notesMd: string | null;
+    /** Full old slugs, "<Game>/<Name>", including those from a renamed game. */
+    formerNames: string[];
     sourceFile: string;
   };
   gameSlug: string;
@@ -121,7 +131,19 @@ export { contentRoot } from "../content/io.js";
 // Sync engine
 // ──────────────────────────────────────────────
 
-export async function syncAll(db: Database, ownerHandle: string, root = contentRoot()): Promise<SyncReport> {
+/** Removing more pages than this in one sync is more likely a mistake than an intention. */
+export const MAX_DELETIONS = 20;
+
+export interface SyncOptions {
+  allowMassDeletion?: boolean;
+}
+
+export async function syncAll(
+  db: Database,
+  ownerHandle: string,
+  root = contentRoot(),
+  options: SyncOptions = {},
+): Promise<SyncReport> {
   const report: SyncReport = {
     counts: Object.fromEntries(
       ["game", "studio", "publisher", "designer", "mechanic", "entity", "library", "usage"].map((t) => [
@@ -134,16 +156,28 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
     errors: [],
   };
 
-  const content = readContent(root, report);
-
   await db.transaction(async (tx) => {
+    const knownGames = await tx
+      .select({
+        slug: schema.games.slug,
+        igdbId: schema.games.igdbId,
+        bggId: schema.games.bggId,
+        formerNames: schema.games.formerNames,
+      })
+      .from(schema.games);
+    const content = readContent(root, report, knownGames);
+    const { broken } = content;
+    const heldGames = new Set<number>();
+    const heldMechanics = new Set<number>();
+    const heldEntities = new Set<number>();
+
     const [owner] = await tx
       .insert(schema.users)
       .values({ handle: ownerHandle })
       .onConflictDoUpdate({ target: schema.users.handle, set: { handle: ownerHandle } })
       .returning({ id: schema.users.id });
 
-    const designerIds = await upsertBySlug(tx, schema.designers, content.designers, "designer", report);
+    const designerIds = await upsertBySlug(tx, schema.designers, content.designers, "designer", report, { broken });
 
     const studioIds = await upsertBySlug(
       tx,
@@ -151,6 +185,7 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       content.studios.map((s) => ({ ...s.row, directorId: lookup(designerIds, s.directorSlug) })),
       "studio",
       report,
+      { broken },
     );
 
     const publisherIds = await upsertBySlug(
@@ -159,6 +194,7 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       content.publishers.map((p) => p.row),
       "publisher",
       report,
+      { broken },
     );
 
     const gameIds = await upsertBySlug(
@@ -167,6 +203,7 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       content.games.map((g) => ({ ...g.row, directorId: lookup(designerIds, g.directorSlug) })),
       "game",
       report,
+      { broken, heldIds: heldGames, beforeDelete: (doomed) => releaseGames(tx, doomed, content.games, owner.id, report) },
     );
 
     // ── Library: the owner's status, platform and review per game ──
@@ -198,7 +235,6 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
         report.counts.library.unchanged++;
       }
     }
-    // Games deleted above already cascaded their entries away.
 
     // ── Derived junctions: rebuilt from scratch, they carry no content of their own ──
 
@@ -215,10 +251,11 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       for (const g of publisher.gameSlugs) publisherPairs.add(`${g}\0${publisher.row.slug}`);
     }
 
-    await tx.delete(schema.gameDevelopers);
+    // Rows of pages kept from an earlier sync stay as they were.
+    await tx.delete(schema.gameDevelopers).where(notInArray(schema.gameDevelopers.gameId, [...heldGames]));
     await insertPairs(tx, schema.gameDevelopers, developerPairs, gameIds, studioIds, "gameId", "studioId");
 
-    await tx.delete(schema.gamePublishers);
+    await tx.delete(schema.gamePublishers).where(notInArray(schema.gamePublishers.gameId, [...heldGames]));
     await insertPairs(tx, schema.gamePublishers, publisherPairs, gameIds, publisherIds, "gameId", "publisherId");
 
     await tx.delete(schema.publisherStudios);
@@ -251,9 +288,10 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       content.mechanics.map((m) => ({ ...m.row, createdBy: owner.id })),
       "mechanic",
       report,
+      { broken, heldIds: heldMechanics },
     );
 
-    await tx.delete(schema.mechanicRelations);
+    await tx.delete(schema.mechanicRelations).where(notInArray(schema.mechanicRelations.mechanicId, [...heldMechanics]));
     const relatedPairs = new Set<string>();
     for (const m of content.mechanics) {
       for (const r of m.relatedSlugs) {
@@ -308,7 +346,7 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
     }
 
     for (const [key, u] of usagesByKey) {
-      if (seenUsages.has(key)) continue;
+      if (seenUsages.has(key) || heldGames.has(u.gameId) || heldMechanics.has(u.mechanicId)) continue;
       await tx
         .delete(schema.gameMechanics)
         .where(and(eq(schema.gameMechanics.gameId, u.gameId), eq(schema.gameMechanics.mechanicId, u.mechanicId)));
@@ -319,7 +357,8 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
 
     const entityRows = content.entities.filter((e) => {
       if (gameIds.has(e.gameSlug)) return true;
-      report.warnings.push(`Entity ${e.row.slug}: game [[${e.gameSlug}]] has no file or CSV row; skipped`);
+      report.warnings.push(`Entity ${e.row.slug}: game [[${e.gameSlug}]] has no file or CSV row; not updated`);
+      broken.add(e.row.sourceFile);
       return false;
     });
     const entityIds = await upsertBySlug(
@@ -328,6 +367,7 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
       entityRows.map((e) => ({ ...e.row, gameId: gameIds.get(e.gameSlug)!, authorId: owner.id })),
       "entity",
       report,
+      { broken, heldIds: heldEntities },
     );
 
     // variant-of points at another entity, so it can only be set once every entity has an id.
@@ -356,8 +396,17 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
         entityMechanicPairs.add(`${e.row.slug}\0${m}`);
       }
     }
-    await tx.delete(schema.entityMechanics);
+    await tx.delete(schema.entityMechanics).where(notInArray(schema.entityMechanics.entityId, [...heldEntities]));
     await insertPairs(tx, schema.entityMechanics, entityMechanicPairs, entityIds, mechanicIds, "entityId", "mechanicId");
+
+    // Last, so the count is final; throwing rolls everything back.
+    const removed = report.counts.game.deleted + report.counts.mechanic.deleted + report.counts.entity.deleted;
+    if (removed > MAX_DELETIONS && !options.allowMassDeletion) {
+      throw new Error(
+        `This sync would remove ${removed} pages (limit ${MAX_DELETIONS}), so nothing was changed. ` +
+          `If that is intended, allow it on the admin page or run "npm run sync -- --allow-deletions".`,
+      );
+    }
   });
 
   return report;
@@ -367,7 +416,23 @@ export async function syncAll(db: Database, ownerHandle: string, root = contentR
 // Reading lib/
 // ──────────────────────────────────────────────
 
-function readContent(root: string, report: SyncReport) {
+interface KnownGame {
+  slug: string;
+  igdbId: number | null;
+  bggId: number | null;
+  formerNames: string[];
+}
+
+function readContent(root: string, report: SyncReport, knownGames: KnownGame[]) {
+  /** Files that couldn't be read: whatever they last synced stays. */
+  const broken = new Set<string>();
+  const skip = (kind: string, filePath: string, reason: unknown) => {
+    broken.add(filePath);
+    report.errors.push(`${kind} ${filePath}: ${reason instanceof Error ? reason.message : reason}; keeping the last good version`);
+  };
+  const invalid = (error: { issues: { path: PropertyKey[]; message: string }[] }) =>
+    `invalid frontmatter (${error.issues[0].path.join(".")}: ${error.issues[0].message})`;
+
   // Paths stay relative to the content root, so source_file reads "lib/games/Neva.md" everywhere.
   const files = (pattern: string) => globSync(pattern, { cwd: root }).sort();
   const parse = (rel: string) => parseMarkdownFile(path.join(root, rel));
@@ -396,60 +461,83 @@ function readContent(root: string, report: SyncReport) {
     const slug = slugFromPath(filePath);
     try {
       const parsed = parse(filePath);
-      gameNotes.push(...readGameMechanics(slug, parsed.rawContent, report));
       const result = gameFrontmatterSchema.safeParse(parsed.frontmatter);
       if (!result.success) {
-        const issue = result.error.issues[0];
-        report.warnings.push(
-          `Game ${filePath}: invalid frontmatter (${issue.path.join(".")}: ${issue.message}), synced as a stub`,
-        );
+        skip("Game", filePath, invalid(result.error));
+        continue;
       }
-      const fm = result.success ? result.data : null;
+      const fm = result.data;
+      gameNotes.push(...readGameMechanics(slug, parsed.rawContent, report));
 
-      fm?.developer.forEach((s) => referencedStudios.add(s));
-      fm?.publisher.forEach((p) => referencedPublishers.add(p));
-      if (fm?.director) referencedDesigners.add(fm.director);
+      fm.developer.forEach((s) => referencedStudios.add(s));
+      fm.publisher.forEach((p) => referencedPublishers.add(p));
+      if (fm.director) referencedDesigners.add(fm.director);
 
       games.set(slug, {
         row: {
           slug,
-          title: fm?.title ?? csvTitles.get(toSlug(slug)) ?? slug.replace(/-/g, " "),
-          igdbId: fm?.["igdb-id"] ?? null,
-          coverImageId: fm?.cover ?? null,
-          bggId: fm?.["bgg-id"] ?? null,
-          imageUrl: fm?.image ?? null,
-          engine: fm?.engine ?? null,
-          release: fm?.release ?? null,
-          releasePrecision: fm?.["release-precision"] ?? null,
-          releaseHuman: fm?.["release-human"] ?? null,
-          approximateHours: fm?.["approximate-time"] ?? null,
-          genres: fm?.["game-genre"] ?? [],
-          modes: fm?.["game-modes"] ?? [],
-          tags: fm?.["game-genre-tags"] ?? [],
-          perspectives: fm?.["player-perspective"] ?? [],
-          designers: fm?.designers ?? [],
+          title: fm.title ?? csvTitles.get(toSlug(slug)) ?? slug.replace(/-/g, " "),
+          igdbId: fm["igdb-id"] ?? null,
+          coverImageId: fm.cover ?? null,
+          bggId: fm["bgg-id"] ?? null,
+          imageUrl: fm.image ?? null,
+          engine: fm.engine ?? null,
+          release: fm.release ?? null,
+          releasePrecision: fm["release-precision"] ?? null,
+          releaseHuman: fm["release-human"] ?? null,
+          approximateHours: fm["approximate-time"] ?? null,
+          genres: fm["game-genre"] ?? [],
+          modes: fm["game-modes"] ?? [],
+          tags: fm["game-genre-tags"] ?? [],
+          perspectives: fm["player-perspective"] ?? [],
+          designers: fm.designers ?? [],
           gameplayMd: parsed.sections.gameplay ?? null,
           synopsisMd: parsed.sections.synopsis ?? null,
+          formerNames: fm["former-names"],
           sourceFile: filePath,
         },
-        directorSlug: fm?.director ?? null,
-        developerSlugs: fm?.developer ?? [],
-        publisherSlugs: fm?.publisher ?? [],
+        directorSlug: fm.director ?? null,
+        developerSlugs: fm.developer ?? [],
+        publisherSlugs: fm.publisher ?? [],
         entry: {
-          status: fm?.status ?? null,
-          platform: fm?.platform ?? null,
+          status: fm.status ?? null,
+          platform: fm.platform ?? null,
           reviewMd: parsed.sections.review ?? null,
           notesMd: parsed.sections.notes ?? null,
         },
       });
     } catch (err) {
-      report.errors.push(`Error reading game ${filePath}: ${err}`);
+      skip("Game", filePath, err);
     }
   }
 
+  const brokenGames = new Set([...broken].map(slugFromPath));
+
+  // A game that vanished while a new file has its IGDB/BGG id was renamed. Names found this way
+  // are remembered in the database until the file lists them itself.
+  const knownSlugs = new Set(knownGames.map((g) => g.slug));
+  for (const known of knownGames) {
+    const names = [...known.formerNames];
+    let game = games.get(known.slug);
+    if (!game && !brokenGames.has(known.slug)) {
+      game = [...games.values()].find(
+        ({ row }) =>
+          !knownSlugs.has(row.slug) &&
+          ((row.igdbId != null && row.igdbId === known.igdbId) || (row.bggId != null && row.bggId === known.bggId)),
+      );
+      names.push(known.slug);
+    }
+    if (!game) continue;
+    const missing = names.filter((n) => !game.row.formerNames.includes(n) && !games.has(n) && !brokenGames.has(n));
+    if (!missing.length) continue;
+    game.row.formerNames = [...game.row.formerNames, ...missing];
+    report.warnings.push(`Game ${game.row.slug}: was called ${missing.join(", ")}; add it under former-names in the file`);
+  }
+  const formerGames = claimFormerNames("Game", [...games.values()].map((g) => g.row), (n) => games.has(n) || brokenGames.has(n), report);
+
   // CSV rows without a markdown file still belong in the list. Older files keep punctuation
   // the CSV slug drops ("Another-Crab's-Treasure"), so compare normalized slugs.
-  const fileSlugs = new Set([...games.keys()].map(toSlug));
+  const fileSlugs = new Set([...games.keys(), ...brokenGames, ...formerGames.keys()].map(toSlug));
   for (const { slug, row } of csvGames) {
     if (fileSlugs.has(slug)) continue;
     games.set(slug, {
@@ -472,6 +560,7 @@ function readContent(root: string, report: SyncReport) {
         designers: [],
         gameplayMd: null,
         synopsisMd: null,
+        formerNames: [],
         sourceFile: "lib/games.csv",
       },
       directorSlug: null,
@@ -509,17 +598,21 @@ function readContent(root: string, report: SyncReport) {
     try {
       const parsed = parse(filePath);
       const result = studioFrontmatterSchema.safeParse(parsed.frontmatter);
-      const fm = result.success ? result.data : null;
-      if (fm?.director) referencedDesigners.add(fm.director);
-      fm?.studios.forEach((s) => referencedStudios.add(s));
+      if (!result.success) {
+        skip("Studio", filePath, invalid(result.error));
+        continue;
+      }
+      const fm = result.data;
+      if (fm.director) referencedDesigners.add(fm.director);
+      fm.studios.forEach((s) => referencedStudios.add(s));
       studios.set(slug, {
         row: { slug, overviewMd: parsed.sections.overview ?? null, sourceFile: filePath },
-        directorSlug: fm?.director ?? null,
-        gameSlugs: fm?.games ?? [],
-        relatedSlugs: fm?.studios ?? [],
+        directorSlug: fm.director ?? null,
+        gameSlugs: fm.games.map((g) => formerGames.get(g) ?? g),
+        relatedSlugs: fm.studios ?? [],
       });
     } catch (err) {
-      report.errors.push(`Error reading studio ${filePath}: ${err}`);
+      skip("Studio", filePath, err);
     }
   }
 
@@ -535,15 +628,19 @@ function readContent(root: string, report: SyncReport) {
     try {
       const parsed = parse(filePath);
       const result = publisherFrontmatterSchema.safeParse(parsed.frontmatter);
-      const fm = result.success ? result.data : null;
-      fm?.studios.forEach((s) => referencedStudios.add(s));
+      if (!result.success) {
+        skip("Publisher", filePath, invalid(result.error));
+        continue;
+      }
+      const fm = result.data;
+      fm.studios.forEach((s) => referencedStudios.add(s));
       publishers.set(slug, {
         row: { slug, overviewMd: parsed.sections.overview ?? null, sourceFile: filePath },
-        gameSlugs: fm?.games ?? [],
-        studioSlugs: fm?.studios ?? [],
+        gameSlugs: fm.games.map((g) => formerGames.get(g) ?? g),
+        studioSlugs: fm.studios ?? [],
       });
     } catch (err) {
-      report.errors.push(`Error reading publisher ${filePath}: ${err}`);
+      skip("Publisher", filePath, err);
     }
   }
 
@@ -557,21 +654,22 @@ function readContent(root: string, report: SyncReport) {
       const parsed = parse(filePath);
       designers.set(slug, { slug, overviewMd: parsed.sections.overview ?? null, sourceFile: filePath });
     } catch (err) {
-      report.errors.push(`Error reading designer ${filePath}: ${err}`);
+      skip("Designer", filePath, err);
     }
   }
 
-  // Referenced entities without a file still get a row, so links resolve.
+  // Referenced entities without a file still get a row, so links resolve. One whose file is
+  // broken already has a row, which must not be replaced by an empty one.
   for (const slug of referencedDesigners) {
-    if (!designers.has(slug)) designers.set(slug, { slug, overviewMd: null, sourceFile: null });
+    if (!designers.has(slug) && !broken.has(`lib/designers/${slug}.md`)) designers.set(slug, { slug, overviewMd: null, sourceFile: null });
   }
   for (const slug of referencedStudios) {
-    if (!studios.has(slug)) {
+    if (!studios.has(slug) && !broken.has(`lib/studios/${slug}.md`)) {
       studios.set(slug, { row: { slug, overviewMd: null, sourceFile: null }, directorSlug: null, gameSlugs: [], relatedSlugs: [] });
     }
   }
   for (const slug of referencedPublishers) {
-    if (!publishers.has(slug)) {
+    if (!publishers.has(slug) && !broken.has(`lib/publishers/${slug}.md`)) {
       publishers.set(slug, { row: { slug, overviewMd: null, sourceFile: null }, gameSlugs: [], studioSlugs: [] });
     }
   }
@@ -580,7 +678,11 @@ function readContent(root: string, report: SyncReport) {
 
   const mechanics: MechanicRecord[] = [];
 
-  const gameSlugFor = (linked: string) => (games.has(linked) ? linked : toSlug(linked));
+  const gameSlugFor = (linked: string) =>
+    games.has(linked) || brokenGames.has(linked)
+      ? linked
+      : (formerGames.get(linked) ?? formerGames.get(toSlug(linked)) ?? toSlug(linked));
+  const brokenMechanics = new Set<string>();
 
   for (const filePath of files("lib/mechanics/*.md")) {
     // Obsidian names new files after the link text ("Perfect Dodge.md"), so normalize.
@@ -589,7 +691,8 @@ function readContent(root: string, report: SyncReport) {
       const parsed = parse(filePath);
       const result = mechanicFrontmatterSchema.safeParse(parsed.frontmatter);
       if (!result.success) {
-        report.errors.push(`Mechanic ${filePath}: invalid frontmatter (needs "class: mechanic")`);
+        skip("Mechanic", filePath, invalid(result.error));
+        brokenMechanics.add(slug);
         continue;
       }
       const fm = result.data;
@@ -614,25 +717,36 @@ function readContent(root: string, report: SyncReport) {
           aliases: fm.aliases,
           tags: fm.tags,
           definitionMd: section("definition") || null,
+          formerNames: fm["former-names"].map(toSlug),
           sourceFile: filePath,
         },
         relatedSlugs: fm.related,
         usages,
       });
     } catch (err) {
-      report.errors.push(`Error reading mechanic ${filePath}: ${err}`);
+      skip("Mechanic", filePath, err);
+      brokenMechanics.add(slug);
     }
   }
 
   // Notes from game files join the mechanic's own. A game file may name a mechanic that has no
   // file yet: it gets a placeholder page, like studios do, so the link works and shows as unwritten.
   const mechanicsBySlug = new Map(mechanics.map((m) => [m.row.slug, m]));
+  const formerMechanics = claimFormerNames(
+    "Mechanic",
+    mechanics.map((m) => m.row),
+    (n) => mechanicsBySlug.has(n) || brokenMechanics.has(n),
+    report,
+  );
+  const mechanicSlugFor = (linked: string) => formerMechanics.get(toSlug(linked)) ?? toSlug(linked);
+  for (const m of mechanics) m.relatedSlugs = m.relatedSlugs.map(mechanicSlugFor);
   for (const note of gameNotes) {
-    const mSlug = toSlug(note.mechanicName);
+    const mSlug = mechanicSlugFor(note.mechanicName);
+    if (brokenMechanics.has(mSlug)) continue; // its row and notes stay as they were
     let mechanic = mechanicsBySlug.get(mSlug);
     if (!mechanic) {
       mechanic = {
-        row: { slug: mSlug, title: note.mechanicName, category: null, aliases: [], tags: [], definitionMd: null, sourceFile: null },
+        row: { slug: mSlug, title: note.mechanicName, category: null, aliases: [], tags: [], definitionMd: null, formerNames: [], sourceFile: null },
         relatedSlugs: [],
         usages: [],
       };
@@ -664,35 +778,46 @@ function readContent(root: string, report: SyncReport) {
       const parsed = parse(filePath);
       const result = entityFrontmatterSchema.safeParse(parsed.frontmatter);
       if (!result.success) {
-        const issue = result.error.issues[0];
-        report.errors.push(`Entity ${filePath}: invalid frontmatter (${issue.path.join(".")}: ${issue.message})`);
+        skip("Entity", filePath, invalid(result.error));
         continue;
       }
       const fm = result.data;
       const gameSlug = gameSlugFor(fm.game || folder);
+      const slug = `${gameSlug}/${name}`;
+      // Renaming a game moves its entities too.
+      const gameNames = [gameSlug, ...(games.get(gameSlug)?.row.formerNames ?? [])];
+      const names = [name, ...fm["former-names"].map(toSlug)];
       const top = splitAtDepth(parsed.rawContent, 1);
       const section = (heading: string) => top.find((s) => s.heading.toLowerCase() === heading)?.body || null;
       entities.push({
         row: {
-          slug: `${gameSlug}/${name}`,
+          slug,
           kind: fm.class,
           title: fm.title ?? name.replace(/-/g, " "),
           descriptionMd: section("description"),
           behaviourMd: section("behaviour") ?? section("behavior"),
           counterplayMd: section("counterplay"),
           notesMd: section("notes"),
+          formerNames: gameNames.flatMap((g) => names.map((n) => `${g}/${n}`)).filter((n) => n !== slug),
           sourceFile: filePath,
         },
         gameSlug,
         variantOfSlug: fm["variant-of"] ? `${gameSlug}/${toSlug(fm["variant-of"])}` : null,
-        mechanicSlugs: fm.mechanics.map(toSlug),
+        mechanicSlugs: fm.mechanics.map(mechanicSlugFor),
       });
     } catch (err) {
-      report.errors.push(`Error reading entity ${filePath}: ${err}`);
+      skip("Entity", filePath, err);
     }
   }
 
+  const entitySlugs = new Set(entities.map((e) => e.row.slug));
+  const formerEntities = claimFormerNames("Entity", entities.map((e) => e.row), (n) => entitySlugs.has(n), report);
+  for (const e of entities) {
+    if (e.variantOfSlug) e.variantOfSlug = formerEntities.get(e.variantOfSlug) ?? e.variantOfSlug;
+  }
+
   return {
+    broken,
     games: [...games.values()],
     studios: [...studios.values()],
     publishers: [...publishers.values()],
@@ -700,6 +825,30 @@ function readContent(root: string, report: SyncReport) {
     mechanics,
     entities,
   };
+}
+
+/**
+ * Old name → current slug for pages that list `former-names`. A name that belongs to an existing
+ * page, or that two pages claim, is dropped from the row with a warning.
+ */
+function claimFormerNames(
+  kind: string,
+  rows: { slug: string; formerNames: string[] }[],
+  taken: (name: string) => boolean,
+  report: SyncReport,
+): Map<string, string> {
+  const claimed = new Map<string, string>();
+  for (const row of rows) {
+    row.formerNames = [...new Set(row.formerNames)].filter((name) => {
+      if (taken(name) || claimed.has(name)) {
+        report.warnings.push(`${kind} ${row.slug}: former name ${name} belongs to ${claimed.get(name) ?? "an existing page"}; ignored`);
+        return false;
+      }
+      claimed.set(name, row.slug);
+      return true;
+    });
+  }
+  return claimed;
 }
 
 /**
@@ -737,32 +886,116 @@ function readGameMechanics(gameSlug: string, rawContent: string, report: SyncRep
 type Tx = Parameters<Parameters<Database["transaction"]>[0]>[0];
 type SlugTable = PgTable & { id: PgColumn; slug: PgColumn; updatedAt: PgColumn };
 
+interface UpsertOptions {
+  /** Source files that couldn't be read; rows that came from them are left alone. */
+  broken: Set<string>;
+  /** Collects the ids of those rows. */
+  heldIds?: Set<number>;
+  /** Called with the rows about to be deleted; returns the ids that must stay. */
+  beforeDelete?: (doomed: { id: number; slug: string }[]) => Promise<Set<number>>;
+}
+
 /**
- * Make `table` hold exactly `rows`: delete slugs that are gone, update changed rows, insert
- * new slugs. Returns slug → id for every incoming row.
+ * Games on someone else's list stay, whatever happens to their file. The owner's own entries
+ * come from the files, so they go with the game.
  */
-async function upsertBySlug<Row extends { slug: string }>(
+async function releaseGames(
+  tx: Tx,
+  doomed: { id: number; slug: string }[],
+  incoming: GameRecord[],
+  ownerId: number,
+  report: SyncReport,
+): Promise<Set<number>> {
+  const ids = doomed.map((g) => g.id);
+  const entries = await tx
+    .selectDistinct({ gameId: schema.libraryEntries.gameId })
+    .from(schema.libraryEntries)
+    .where(and(inArray(schema.libraryEntries.gameId, ids), ne(schema.libraryEntries.userId, ownerId)));
+  const keep = new Set(entries.map((e) => e.gameId));
+
+  await tx
+    .delete(schema.libraryEntries)
+    .where(
+      and(
+        eq(schema.libraryEntries.userId, ownerId),
+        inArray(schema.libraryEntries.gameId, ids),
+        notInArray(schema.libraryEntries.gameId, [...keep]),
+      ),
+    );
+
+  if (keep.size) {
+    // Another file may carry the same IGDB/BGG id, which must stay unique.
+    for (const [column, key] of [[schema.games.igdbId, "igdbId"], [schema.games.bggId, "bggId"]] as const) {
+      const used = incoming.map((g) => g.row[key]).filter((id): id is number => id != null);
+      await tx
+        .update(schema.games)
+        .set({ [key]: null })
+        .where(and(inArray(schema.games.id, [...keep]), isNotNull(column), inArray(column, used)));
+    }
+    for (const g of doomed.filter((g) => keep.has(g.id))) {
+      report.errors.push(`Game ${g.slug}: its file is gone but it is on someone's list, so the page stays. If it was renamed, add former-names to the new file`);
+    }
+  }
+  return keep;
+}
+
+/**
+ * Make `table` hold exactly `rows`: rename rows whose page has a new name, delete slugs that are
+ * gone, update changed rows, insert new slugs. Returns slug → id for every row left.
+ */
+async function upsertBySlug<Row extends { slug: string; formerNames?: string[] }>(
   tx: Tx,
   table: SlugTable,
   rows: Row[],
   entityType: EntityType,
   report: SyncReport,
+  { broken, heldIds, beforeDelete }: UpsertOptions,
 ): Promise<Map<string, number>> {
   const counts = report.counts[entityType];
 
-  // Delete first: a removed row can hold a unique value (an IGDB id) that a kept row is
-  // about to take, e.g. when one of two duplicate files is deleted.
-  const keep = rows.map((r) => r.slug);
-  const deleted = await tx
-    .delete(table)
-    .where(keep.length ? notInArray(table.slug, keep) : sql`true`)
-    .returning({ slug: table.slug });
-  counts.deleted += deleted.length;
-
-  const existing = (await tx.select().from(table as PgTable)) as Array<Record<string, unknown> & { id: number; slug: string }>;
+  const existing = (await tx.select().from(table as PgTable)) as Array<
+    Record<string, unknown> & { id: number; slug: string; sourceFile: string | null }
+  >;
   const bySlug = new Map(existing.map((r) => [r.slug, r]));
+  const incoming = new Set(rows.map((r) => r.slug));
   const ids = new Map<string, number>();
   const toInsert: Row[] = [];
+  const keepIds = new Set<number>();
+
+  for (const r of existing) {
+    if (incoming.has(r.slug)) {
+      keepIds.add(r.id);
+    } else if (r.sourceFile && broken.has(r.sourceFile)) {
+      keepIds.add(r.id);
+      ids.set(r.slug, r.id);
+      heldIds?.add(r.id);
+    } else if (!r.sourceFile && broken.size) {
+      // A placeholder exists because some page names it, and that page may be the broken one.
+      keepIds.add(r.id);
+      ids.set(r.slug, r.id);
+    }
+  }
+
+  // Renamed pages: point the new slug at the old row, so everything attached to it follows.
+  for (const row of rows) {
+    if (bySlug.has(row.slug)) continue;
+    const old = row.formerNames?.map((n) => bySlug.get(n)).find((r) => r && !keepIds.has(r.id));
+    if (!old) continue;
+    bySlug.set(row.slug, old);
+    keepIds.add(old.id);
+  }
+
+  // Delete before updating: a removed row can hold a unique value (an IGDB id) that a kept row
+  // is about to take, e.g. when one of two duplicate files is deleted.
+  let doomed = existing.filter((r) => !keepIds.has(r.id));
+  if (doomed.length && beforeDelete) {
+    const stay = await beforeDelete(doomed);
+    doomed = doomed.filter((r) => !stay.has(r.id));
+  }
+  if (doomed.length) {
+    await tx.delete(table).where(inArray(table.id, doomed.map((r) => r.id)));
+    counts.deleted += doomed.length;
+  }
 
   for (const row of rows) {
     const current = bySlug.get(row.slug);

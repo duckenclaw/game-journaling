@@ -121,6 +121,24 @@ library entry. `# Gameplay` and `# Synopsis` are the IGDB summary.
 | `game-genre`, `game-modes`, `game-genre-tags`, `player-perspective` | lists |
 | `developer`, `publisher`, `director` | `"[[Wiki-Links]]"` to studio/publisher/designer files |
 
+### Renaming a page
+
+Rename the file and list its old name, so links and lists follow it and the old address redirects:
+
+```yaml
+former-names: [Neva-2024]
+```
+
+This works for games, mechanics and entities.
+
+### What sync protects
+
+- A file it can't read (a typo in the header, or a header that isn't YAML) keeps its last good
+  version on the site; the problem shows up under Errors in `/admin`.
+- A game on someone else's list is never removed.
+- Removing more than 20 pages in one go is refused until you allow it, with the checkbox in `/admin`
+  or `npm run sync -- --allow-deletions`.
+
 ## Editing from anywhere
 
 ### Obsidian on your laptop
@@ -155,7 +173,7 @@ and a prefix query, drop DLC, packs, bundles and mods, and rank by name match an
 count. A match is only taken automatically when it clearly wins; otherwise you get a picker
 (or, with `--auto`, a list to go through later). When a game's file turns out to have been
 generated from a different game, the backfill prints a `generate:single … --igdb-id` command;
-regenerating keeps everything from `# Review` on.
+regenerating replaces only the header, `# Gameplay` and `# Synopsis`, and keeps every other section.
 
 Tabletop games use the same ranking against BoardGameGeek (board games and RPG books), using
 BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
@@ -177,6 +195,7 @@ BGG's rating counts. BGG's XML API needs an application token in `BGG_TOKEN`
 | `npm run generate:tabletop` | Board games and TTRPGs (CSV platform `Tabletop`) from BoardGameGeek; `-- "Name" --bgg-id 123` for one |
 | `npm run new:mechanic "Name"` | New mechanic file from the template |
 | `npm run calendar` | Add upcoming releases to Apple Calendar |
+| `npm test` | Tests for sync, page headers and saving; needs no database |
 | `npm run typecheck` | Route typegen + `tsc` |
 
 ## Deployment (Railway)
@@ -215,3 +234,8 @@ starts anyway. A sync never runs against an empty folder.
 
 Domain: in Railway, add the custom domain `wiki.duckenclaw.eu`, then in Namecheap add a
 `CNAME` record for host `wiki` pointing at the target Railway shows.
+
+## Licence
+
+Code: [MIT](LICENSE). Pages in `lib/`: [CC BY-SA 4.0](lib/LICENSE.md), except text imported from IGDB
+and BoardGameGeek. The Pixeloid font has its own licence in `public/fonts/OFL.txt`.

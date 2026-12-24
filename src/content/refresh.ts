@@ -2,9 +2,9 @@ import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import type { SyncReport } from "../sync/sync-engine.js";
+import type { SyncOptions, SyncReport } from "../sync/sync-engine.js";
 import { commitFiles, downloadContent, githubConfig, remoteHeadSha } from "./github.js";
-import { contentRoot, fsIO, type StagedIO } from "./io.js";
+import { contentRoot, EditConflictError, fsIO, type StagedIO } from "./io.js";
 
 // Keeps the database in step with the content: pull lib/ from GitHub (when configured) and
 // sync. Runs at boot (CLI below), from the GitHub webhook, and after admin commits.
@@ -49,19 +49,19 @@ function withLock<T>(fn: () => Promise<T>): Promise<T> {
   return run;
 }
 
-async function sync(root: string, sha: string | null): Promise<SyncState> {
+async function sync(root: string, sha: string | null, options?: SyncOptions): Promise<SyncState> {
   // A sync makes the database match the files, so an empty or missing lib/ would delete
   // everything. Refuse rather than wipe the wiki.
   if (!fs.existsSync(path.join(root, "lib/games.csv"))) {
     throw new Error(`No lib/games.csv under ${root}; not syncing`);
   }
   const [{ db }, { syncAll }] = await Promise.all([import("../db/index.js"), import("../sync/sync-engine.js")]);
-  const report = await syncAll(db, process.env.WIKI_OWNER ?? "sen", root);
+  const report = await syncAll(db, process.env.WIKI_OWNER ?? "sen", root, options);
   return writeSyncState(root, sha, report);
 }
 
 /** Pull lib/ from GitHub if configured (else use what's on disk), then sync. */
-export function refreshContent(): Promise<SyncState> {
+export function refreshContent(options?: SyncOptions): Promise<SyncState> {
   return withLock(async () => {
     const root = contentRoot();
     const cfg = githubConfig();
@@ -74,7 +74,7 @@ export function refreshContent(): Promise<SyncState> {
         seedFromImage(root);
       }
     }
-    return sync(root, sha);
+    return sync(root, sha, options);
   });
 }
 
@@ -110,9 +110,13 @@ export function commitChanges(io: StagedIO, message: string): Promise<{ sha: str
     if (!files.length) return { sha: null, files: [], state: null };
 
     const cfg = githubConfig();
+    const disk = fsIO(io.root);
+    if (!cfg) {
+      const changed = files.filter((f) => disk.read(f.path) !== f.base);
+      if (changed.length) throw new EditConflictError(changed.map((f) => f.path));
+    }
     const sha = cfg ? await commitFiles(cfg, files, message) : null;
 
-    const disk = fsIO(io.root);
     for (const f of files) disk.write(f.path, f.content);
 
     const state = await sync(io.root, sha ?? readSyncState(io.root)?.sha ?? null);

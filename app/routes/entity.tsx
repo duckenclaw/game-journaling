@@ -1,8 +1,9 @@
-import { data, Link } from "react-router";
+import { data, Link, redirect } from "react-router";
 import type { Route } from "./+types/entity";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, Html, Infobox, LastEdited, Toc } from "../components/wiki";
-import { getEntity, getLinkIndex, OWNER } from "../lib/db.server";
+import { entities as entitiesTable } from "../../src/db/schema.js";
+import { getEntity, getLinkIndex, OWNER, renamedTo } from "../lib/db.server";
 import { categoryLabel, ENTITY_KIND_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
@@ -10,7 +11,11 @@ const KIND_LABELS = { enemy: "Enemy", boss: "Boss", obstacle: "Obstacle" } as co
 
 export async function loader({ params }: Route.LoaderArgs) {
   const result = await getEntity(params.slug, params.entity);
-  if (!result) throw data(null, { status: 404 });
+  if (!result) {
+    const slug = await renamedTo(entitiesTable, `${params.slug}/${params.entity}`);
+    if (slug) throw redirect(`/games/${slug.split("/").map(encodeURIComponent).join("/")}`, 301);
+    throw data(null, { status: 404 });
+  }
   const links = await getLinkIndex();
   const { entity, game, mechanics, variantOf, variants } = result;
   const md = (text: string | null) => renderMarkdown(text, links, game.slug);

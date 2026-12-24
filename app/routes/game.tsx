@@ -1,15 +1,20 @@
-import { data, Link } from "react-router";
+import { data, Link, redirect } from "react-router";
 import type { Route } from "./+types/game";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc, type TocItem } from "../components/wiki";
-import { getGame, getLinkIndex, getUser, OWNER } from "../lib/db.server";
+import { games as gamesTable } from "../../src/db/schema.js";
+import { getGame, getLinkIndex, getUser, OWNER, renamedTo } from "../lib/db.server";
 import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const owner = await getUser(OWNER);
   const result = owner && (await getGame(params.slug, owner.id));
-  if (!result) throw data(null, { status: 404 });
+  if (!result) {
+    const slug = await renamedTo(gamesTable, params.slug);
+    if (slug) throw redirect(`/games/${encodeURIComponent(slug)}`, 301);
+    throw data(null, { status: 404 });
+  }
 
   const links = await getLinkIndex();
   const { game, entry, developers, publishers, director, mechanics, entities } = result;

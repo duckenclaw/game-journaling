@@ -1,4 +1,4 @@
-import matter from "gray-matter";
+import { parseFrontmatter } from "../content/frontmatter.js";
 import type { ResolvedGameData } from "../igdb/types.js";
 import type { BggThing } from "../bgg/client.js";
 import { toSlug } from "../sync/wiki-link.js";
@@ -29,6 +29,7 @@ export function writeGameMarkdown(
   const lines: string[] = ["---"];
 
   lines.push("class: game");
+  lines.push(...formerNamesLines(io, filePath));
   lines.push(`title: ${yamlString(data.name)}`);
   lines.push(`igdb-id: ${data.igdbId || ""}`);
   lines.push(`cover: ${data.coverImageId ?? ""}`);
@@ -75,15 +76,7 @@ export function writeGameMarkdown(
   }
 
   lines.push("");
-  // Regenerating must never lose writing: keep everything from "# Review" on.
-  const personal = existingPersonalSections(io, filePath);
-  if (personal) {
-    lines.push(personal);
-  } else {
-    lines.push("# Review");
-    lines.push("");
-    lines.push("## Notes");
-  }
+  lines.push(writtenSections(io, filePath));
 
   io.write(filePath, lines.join("\n") + "\n");
 }
@@ -114,6 +107,7 @@ export function writeTabletopMarkdown(
 
   const lines: string[] = ["---"];
   lines.push("class: game");
+  lines.push(...formerNamesLines(io, filePath));
   lines.push(`title: ${yamlString(thing.name)}`);
   lines.push(`bgg-id: ${thing.id}`);
   lines.push(`image: ${thing.image ?? ""}`);
@@ -137,8 +131,7 @@ export function writeTabletopMarkdown(
   lines.push("# Synopsis");
   lines.push("");
 
-  const personal = existingPersonalSections(io, filePath);
-  lines.push(personal ?? "# Review\n\n## Notes");
+  lines.push(writtenSections(io, filePath));
 
   io.write(filePath, lines.join("\n") + "\n");
 }
@@ -247,12 +240,32 @@ export function writePublisherMarkdown(
 // Helpers
 // ──────────────────────────────────────────────
 
-/** The "# Review" heading and everything after it in an existing game file, if any. */
-function existingPersonalSections(io: ContentIO, filePath: string): string | null {
+/**
+ * The hand-written part of a game file: "# Mechanics", then "# Review" and "## Notes".
+ * Regenerating must never lose writing, so every section of an existing file is kept except the
+ * imported "# Gameplay" and "# Synopsis".
+ */
+function writtenSections(io: ContentIO, filePath: string): string {
+  const body = (io.read(filePath) ?? "").replace(/^\uFEFF?---[\s\S]*?\n---[ \t]*(?=\r?\n|$)/, "");
+  const kept = body
+    .split(/^(?=# )/m)
+    .filter((s) => s.startsWith("# ") && !/^# (Gameplay|Synopsis)\s*$/im.test(s.split("\n")[0]))
+    .map((s) => s.trimEnd());
+  const isMechanics = (s: string) => /^# Mechanics\s*$/i.test(s.split("\n")[0]);
+
+  const mechanics = kept.filter(isMechanics);
+  const rest = kept.filter((s) => !isMechanics(s));
+  if (!mechanics.length) mechanics.push("# Mechanics");
+  if (!rest.some((s) => /^# Review\s*$/i.test(s.split("\n")[0]))) rest.push("# Review\n\n## Notes");
+  return [...mechanics, ...rest].join("\n\n");
+}
+
+/** Old names of a page, kept when its file is regenerated so renamed pages stay linked. */
+function formerNamesLines(io: ContentIO, filePath: string): string[] {
   const raw = io.read(filePath);
-  if (raw == null) return null;
-  const at = raw.search(/^# Review\s*$/m);
-  return at >= 0 ? raw.slice(at).trimEnd() : null;
+  if (raw == null) return [];
+  const names = [parseFrontmatter(raw).data["former-names"] ?? []].flat().map(String);
+  return names.length ? yamlArray("former-names", names) : [];
 }
 
 /** Format a string array as YAML list */
@@ -296,7 +309,7 @@ function readExistingFrontmatter(
     const raw = io.read(filePath);
     if (raw == null || raw.trim().length === 0) return null;
 
-    const { data, content } = matter(raw);
+    const { data, content } = parseFrontmatter(raw);
 
     // Parse wiki-links from array fields
     const parseLinks = (val: unknown): string[] => {

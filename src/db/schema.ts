@@ -19,6 +19,9 @@ const timestamps = {
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 };
 
+/** Slugs this page had before it was renamed; old links redirect. */
+const formerNames = text("former_names").array().notNull().default([]);
+
 // ──────────────────────────────────────────────
 // Users
 // ──────────────────────────────────────────────
@@ -88,6 +91,8 @@ export const games = pgTable(
     gameplayMd: text("gameplay_md"),
     synopsisMd: text("synopsis_md"),
 
+    formerNames,
+
     sourceFile: text("source_file"),
     ...timestamps,
   },
@@ -103,9 +108,10 @@ export const libraryEntries = pgTable(
     userId: integer("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
+    // Restrict: removing a page must never remove what someone wrote on their list.
     gameId: integer("game_id")
       .notNull()
-      .references(() => games.id, { onDelete: "cascade" }),
+      .references(() => games.id, { onDelete: "restrict" }),
     status: gameStatus("status"),
     platform: text("platform"),
     reviewMd: text("review_md"),
@@ -127,6 +133,7 @@ export const mechanics = pgTable("mechanics", {
   /** One of MECHANIC_CATEGORIES; free text in the DB so new categories need no migration. */
   category: text("category"),
   definitionMd: text("definition_md"),
+  formerNames,
   createdBy: integer("created_by").references(() => users.id, { onDelete: "set null" }),
   sourceFile: text("source_file"),
   ...timestamps,
@@ -154,6 +161,7 @@ export const entities = pgTable(
     behaviourMd: text("behaviour_md"),
     counterplayMd: text("counterplay_md"),
     notesMd: text("notes_md"),
+    formerNames,
     authorId: integer("author_id").references(() => users.id, { onDelete: "set null" }),
     sourceFile: text("source_file"),
     ...timestamps,
