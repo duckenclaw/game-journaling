@@ -36,6 +36,19 @@ root.createEl("small", {
   attr: { style: "opacity:.7" },
 });
 
+// npm writes the note from outside Obsidian, which takes a moment to notice it. Opening it by
+// link before that makes Obsidian try to create it ("File already exists"), so wait for the file.
+const openGenerated = async (path) => {
+  const deadline = Date.now() + 10000;
+  let file = app.vault.getFileByPath(path);
+  while (!file && Date.now() < deadline) {
+    await sleep(50);
+    file = app.vault.getFileByPath(path);
+  }
+  if (!file) return new Notice(`${path} was written, but Obsidian hasn't picked it up yet`);
+  await app.workspace.getLeaf("tab").openFile(file);
+};
+
 const run = () => {
   const name = nameInput.value.trim();
   const igdbId = idInput.value.trim();
@@ -57,7 +70,7 @@ const run = () => {
     const written = [...log.el.textContent.matchAll(/Wrote: (lib\/games\/[^\s]+\.md)/g)].map((m) => m[1]);
     if (code === 0 && written.length) {
       new Notice(`Generated ${written[0]}`);
-      app.workspace.openLinkText(written[0], "", true);
+      openGenerated(written[0]);
     } else if (code === 0) {
       new Notice("Done (no game file written, see log)");
     } else {
