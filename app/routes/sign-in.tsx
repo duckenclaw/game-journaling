@@ -1,7 +1,7 @@
 import { data, Form, Link, redirect } from "react-router";
 import type { Route } from "./+types/sign-in";
 import { ErrorNote, SubmitButton } from "../admin/ui";
-import { auth, getViewer, passwordEnabled, signInEnabled } from "../lib/auth.server";
+import { auth, getViewer, passwordEnabled, proposalsEnabled, signInEnabled } from "../lib/auth.server";
 import { contributeUrl } from "../lib/repo.server";
 import { safePath } from "../lib/safe-path";
 import adminCss from "../styles/admin.css?url";
@@ -22,6 +22,7 @@ export async function loader({ request }: Route.LoaderArgs) {
     error: !error ? null : error === "access_denied" ? "You cancelled on GitHub, so you're not signed in." : "Signing in didn't work. Please try again.",
     contributeUrl: contributeUrl(),
     password: passwordEnabled(),
+    open: proposalsEnabled(),
   };
 }
 
@@ -39,7 +40,7 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function SignIn({ loaderData }: Route.ComponentProps) {
-  const { next, error, contributeUrl, password } = loaderData;
+  const { next, error, contributeUrl, password, open } = loaderData;
   return (
     <div className="admin">
       <h1 className="admin-title">Sign in</h1>
@@ -53,11 +54,11 @@ export default function SignIn({ loaderData }: Route.ComponentProps) {
         <SubmitButton busy="Going to GitHub…">Sign in with GitHub</SubmitButton>
       </Form>
       <p className="admin-hint">
-        Editing here is only open to maintainers for now.
+        {open ? "Then you can edit any page. A maintainer reads your edits before they go live." : "Editing here is only open to maintainers for now."}
         {contributeUrl && (
           <>
             {" "}
-            Everyone can already <a href={contributeUrl}>suggest changes on GitHub</a>.
+            You can also <a href={contributeUrl}>suggest changes on GitHub</a>.
           </>
         )}
       </p>

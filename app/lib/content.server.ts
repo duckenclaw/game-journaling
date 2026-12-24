@@ -1,6 +1,6 @@
 import { commitChanges, ensureFresh, readSyncState, refreshContent, type SyncState } from "../../src/content/refresh.js";
 import { StagedIO } from "../../src/content/io.js";
-import { githubConfig } from "../../src/content/github.js";
+import { githubConfig, type CommitAuthor } from "../../src/content/github.js";
 import { invalidateLinkIndex } from "./db.server";
 
 // Content operations for the server: every path that syncs also drops the cached link index,
@@ -23,9 +23,9 @@ export async function freshen(knownSha?: string): Promise<void> {
   if (await ensureFresh(knownSha)) invalidateLinkIndex();
 }
 
-export async function commit(io: StagedIO, message: string) {
+export async function commit(io: StagedIO, message: string, author: CommitAuthor | undefined) {
   try {
-    return await commitChanges(io, message);
+    return await commitChanges(io, message, author);
   } finally {
     invalidateLinkIndex();
   }

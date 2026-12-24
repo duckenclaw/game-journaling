@@ -3,7 +3,7 @@ import type { Route } from "./+types/entity";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, Html, Infobox, LastEdited, Toc } from "../components/wiki";
 import { entities as entitiesTable } from "../../src/db/schema.js";
-import { isAdmin } from "../lib/auth.server";
+import { getViewer, offerEdit } from "../lib/auth.server";
 import { getEntity, getLinkIndex, OWNER, renamedTo } from "../lib/db.server";
 import { categoryLabel, ENTITY_KIND_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
@@ -23,7 +23,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const md = (text: string | null) => renderMarkdown(text, links, game.slug);
 
   return {
-    canEdit: await isAdmin(request),
+    canEdit: offerEdit(await getViewer(request)),
     library: `/u/${OWNER}`,
     game,
     entity: {

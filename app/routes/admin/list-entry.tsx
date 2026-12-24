@@ -2,7 +2,7 @@ import { data, Form, Link, redirect, useActionData } from "react-router";
 import type { Route } from "./+types/list-entry";
 import { db } from "../../../src/db/index.js";
 import { getEntry, removeEntry, saveEntry, setEntryFields, StaleEntryError, type EntryInput } from "../../../src/library/entries.js";
-import { isAdmin, requireAdmin } from "../../lib/auth.server";
+import { getViewer, requireOwner } from "../../lib/auth.server";
 import { getPlatforms, getUser, OWNER } from "../../lib/db.server";
 import { STATUS_LABELS, STATUSES } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, field, SubmitButton } from "../../admin/ui";
@@ -18,7 +18,7 @@ async function load(slug: string) {
 }
 
 export async function loader({ request, params }: Route.LoaderArgs) {
-  await requireAdmin(request);
+  await requireOwner(request);
   const { game, entry, version } = await load(params.slug);
   return {
     slug: game.slug,
@@ -35,7 +35,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 
 export async function action({ request, params }: Route.ActionArgs) {
   // A redirect to the login page would throw away what was just written.
-  if (!(await isAdmin(request))) return { error: "You're signed out, or your account can't edit here. Sign in from another tab, then save again here." };
+  if (!(await getViewer(request)).owner) return { error: "You're signed out, or this isn't your list. Sign in from another tab, then save again here." };
 
   const { game, userId } = await load(params.slug);
   const form = await request.formData();

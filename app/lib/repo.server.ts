@@ -31,4 +31,6 @@ export function newMechanicUrl(title: string): string | null {
   return `${url}?${query}`;
 }
 
+export const pullUrl = (number: number) => repoUrl("pull", String(number));
+
 export const contributeUrl = () => repoUrl("blob", branch(), "CONTRIBUTING.md");

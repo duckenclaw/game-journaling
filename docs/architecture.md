@@ -119,12 +119,18 @@ Two safety nets sit behind that:
 2. **Save** runs the content check on the server.
 3. A **new contributor's** save becomes a branch and a pull request. A **trusted** person's save
    becomes a commit on `main`, live within seconds.
-4. I approve or reject on GitHub, or in a review queue in `/admin` that shows the rendered page.
+4. I approve or reject on GitHub, or in a review queue in `/admin` that shows the rendered page and what
+   changes.
 
 GitHub sign-in only identifies the person and asks for no access to their repositories. The app
 commits through its own **GitHub App**, limited to the content repo, and sets the contributor as the
 commit author using their GitHub no-reply address. A contributor's own sign-in can't create the
 branch, because it never has more rights than the contributor has on the repo.
+
+The App may bypass the rule that protects `main`, so the site is what enforces the review: it publishes
+only the exact version a maintainer looked at, only if that changes the one page it was made for, and only
+after the content check. If the page changed in the meantime, the change is moved onto the newest version
+in the editor and looked at again.
 
 Every page also gets an **Edit on GitHub** link for people who prefer that.
 
@@ -149,7 +155,7 @@ On GitHub the check runs from the app repo's code, never from the pull request, 
 |---|---|
 | New | Propose edits, up to 5 open at once |
 | Trusted | Publish directly |
-| Maintainer | Approve edits, change roles, rename and delete pages |
+| Maintainer | Approve edits, change roles (only the owner chooses maintainers), rename and delete pages |
 | Blocked | Read |
 
 Better Auth handles sign-in. It works with Drizzle and with the numeric ids `users` already has. My
@@ -159,7 +165,7 @@ account number, never by login or email, and no GitHub token, email, IP address 
 New or changed tables:
 
 - `users`: add GitHub login and role; `accounts` holds the GitHub id, `sessions` who is signed in (done)
-- `proposals`: author, pull request number, files, state (updated by webhook)
+- `proposals`: author, page, pull request number, state (updated by webhook); the text stays on GitHub (done)
 - `games`, `mechanics`, `entities`: `former_names`, for redirects (done)
 - `library_entries`: same columns, but no longer written by sync
 
@@ -191,9 +197,9 @@ Each step is useful by itself. Outside contributions can start after step 3.
 4. **Add the site editor.** In two parts:
    1. The editor itself: details form, text with preview and link suggestions, the content check and
       conflict detection on every save. Only for me, with the admin password. *Done.*
-   2. Opening it to others. GitHub sign-in is built. *To do:* the GitHub App's commits, proposals, the
-      review queue, changing roles, deleting your own account, and then dropping `ADMIN_PASSWORD`.
-      Before a second maintainer exists, the list and Steam pages in `/admin` need to be for the owner only.
+   2. Opening it to others: GitHub sign-in, proposals, the review queue and roles. *Built; it opens when
+      the GitHub App is set up.* *To do:* contributors adding games and enemies (they can edit those pages
+      and write mechanics), deleting your own account, and then dropping `ADMIN_PASSWORD`.
 5. **Later, if wanted.** Lists for everyone, contributor names on pages, image uploads, other sign-in
    methods.
 

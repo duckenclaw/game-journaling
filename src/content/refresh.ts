@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { SyncOptions, SyncReport } from "../sync/sync-engine.js";
-import { commitFiles, downloadContent, githubConfig, remoteHeadSha } from "./github.js";
+import { commitFiles, downloadContent, githubConfig, remoteHeadSha, type CommitAuthor } from "./github.js";
 import { assertHasPages, contentRoot, EditConflictError, fsIO, type StagedIO } from "./io.js";
 
 // Keeps the database in step with the content: pull lib/ from GitHub (when configured) and
@@ -88,7 +88,7 @@ export async function ensureFresh(knownSha?: string): Promise<boolean> {
  * (one commit), and sync so the site shows them right away. The webhook for our own commit
  * then finds nothing new.
  */
-export function commitChanges(io: StagedIO, message: string): Promise<{ sha: string | null; files: string[]; state: SyncState | null }> {
+export function commitChanges(io: StagedIO, message: string, author?: CommitAuthor): Promise<{ sha: string | null; files: string[]; state: SyncState | null }> {
   return withLock(async () => {
     const files = io.files();
     if (!files.length) return { sha: null, files: [], state: null };
@@ -99,7 +99,7 @@ export function commitChanges(io: StagedIO, message: string): Promise<{ sha: str
       const changed = files.filter((f) => disk.read(f.path) !== f.base);
       if (changed.length) throw new EditConflictError(changed.map((f) => f.path));
     }
-    const sha = cfg ? await commitFiles(cfg, files, message) : null;
+    const sha = cfg ? await commitFiles(cfg, files, message, author) : null;
 
     for (const f of files) disk.write(f.path, f.content);
 

@@ -8,8 +8,8 @@ export const links = adminLinks;
 export const meta = () => adminMeta("Dashboard");
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireAdmin(request);
-  return { state: readSyncState(), github: githubEnabled(), repo: process.env.GITHUB_REPO ?? null };
+  const { owner } = await requireAdmin(request);
+  return { owner, state: readSyncState(), github: githubEnabled(), repo: process.env.GITHUB_REPO ?? null };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -24,7 +24,7 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function Dashboard({ loaderData }: Route.ComponentProps) {
-  const { state, github, repo } = loaderData;
+  const { owner, state, github, repo } = loaderData;
   const result = useActionData<typeof action>();
   const counts = state ? Object.entries(state.counts) : [];
 
@@ -100,6 +100,27 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         <SubmitButton busy="Pulling and syncing…">{github ? "Pull & sync now" : "Sync now"}</SubmitButton>
       </Form>
 
+      {owner && <MyList />}
+
+      <h2>Create</h2>
+      <ul>
+        <li>
+          <Link to="/admin/games/new">Add or refresh a game</Link> from IGDB or BoardGameGeek
+        </li>
+        <li>
+          <Link to="/admin/mechanics/new">New mechanic</Link>
+        </li>
+        <li>
+          <Link to="/admin/entities/new">New enemy, boss or obstacle</Link>
+        </li>
+      </ul>
+    </AdminShell>
+  );
+}
+
+function MyList() {
+  return (
+    <>
       <h2>My list</h2>
       <p>
         Change a status on any game's page while you're logged in. The list exists only in the site's database, so
@@ -116,19 +137,6 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
           <Link to="/admin/steam">Import from Steam</Link>: your library and wishlist
         </li>
       </ul>
-
-      <h2>Create</h2>
-      <ul>
-        <li>
-          <Link to="/admin/games/new">Add or refresh a game</Link> from IGDB or BoardGameGeek
-        </li>
-        <li>
-          <Link to="/admin/mechanics/new">New mechanic</Link>
-        </li>
-        <li>
-          <Link to="/admin/entities/new">New enemy, boss or obstacle</Link>
-        </li>
-      </ul>
-    </AdminShell>
+    </>
   );
 }

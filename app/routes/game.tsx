@@ -3,7 +3,7 @@ import type { Route } from "./+types/game";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc, type TocItem } from "../components/wiki";
 import { games as gamesTable } from "../../src/db/schema.js";
-import { isAdmin } from "../lib/auth.server";
+import { getViewer, offerEdit } from "../lib/auth.server";
 import { getGame, getLinkIndex, getUser, OWNER, renamedTo } from "../lib/db.server";
 import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS, STATUSES } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
@@ -22,11 +22,13 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const { game, entry, developers, publishers, director, mechanics, entities } = result;
   const md = (text: string | null) => renderMarkdown(text, links, game.slug);
 
+  const viewer = await getViewer(request);
   const edits = [game.updatedAt, entry?.updatedAt].filter((d): d is Date => !!d);
 
   return {
     owner: owner.handle,
-    canEdit: await isAdmin(request),
+    canEdit: offerEdit(viewer),
+    ownList: viewer.owner,
     game: {
       slug: game.slug,
       title: game.title,
@@ -86,7 +88,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Game({ loaderData }: Route.ComponentProps) {
-  const { owner, canEdit, game, entry, credits, mechanics, entities } = loaderData;
+  const { owner, canEdit, ownList, game, entry, credits, mechanics, entities } = loaderData;
   const library = `/u/${owner}`;
   const editHere = canEdit ? `/edit/games/${encodeURIComponent(game.slug)}` : null;
   const written = mechanics.flatMap((g) => g.items).filter((m) => m.html).length;
@@ -118,7 +120,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
         rows={[
           [
             "Status",
-            canEdit ? (
+            ownList ? (
               <StatusControl key={game.slug} slug={game.slug} status={entry?.status ?? null} />
             ) : (
               entry?.status && (
@@ -127,7 +129,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
             ),
           ],
           ["Platform", entry?.platform],
-          ["My notes", canEdit && <Link to={`/admin/list/${encodeURIComponent(game.slug)}`}>Edit review and notes</Link>],
+          ["My notes", ownList && <Link to={`/admin/list/${encodeURIComponent(game.slug)}`}>Edit review and notes</Link>],
         ]}
         sections={[
           {

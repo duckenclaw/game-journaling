@@ -1,6 +1,6 @@
 import { Form, redirect, useActionData } from "react-router";
 import type { Route } from "./+types/new-mechanic";
-import { requireAdmin } from "../../lib/auth.server";
+import { commitAuthor, requireAdmin } from "../../lib/auth.server";
 import { commit, freshen, StagedIO } from "../../lib/content.server";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, field, splitList, SubmitButton } from "../../admin/ui";
@@ -17,7 +17,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  await requireAdmin(request);
+  const viewer = await requireAdmin(request);
   const form = await request.formData();
   const title = field(form, "title");
   const category = field(form, "category");
@@ -43,7 +43,7 @@ export async function action({ request }: Route.ActionArgs) {
         io,
       ),
     );
-    await commit(io, `Add mechanic ${title}`);
+    await commit(io, `Add mechanic ${title}`, await commitAuthor(viewer));
     return redirect(`/mechanics/${encodeURIComponent(toSlug(title))}`);
   } catch (err) {
     return { error: `Couldn't create the mechanic: ${err instanceof Error ? err.message : err}` };

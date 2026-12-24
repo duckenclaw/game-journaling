@@ -4,22 +4,24 @@ import type { Route } from "./+types/edit";
 import { ErrorNote, SubmitButton } from "../admin/ui";
 import { LinkTextarea } from "../components/LinkTextarea";
 import { Html } from "../components/wiki";
-import { adminEnabled, isAdmin, requireAdmin } from "../lib/auth.server";
+import { adminEnabled, commitAuthor, getViewer, requireEditor, siteUrl, type Viewer } from "../lib/auth.server";
 import { commit, freshen, StagedIO } from "../lib/content.server";
 import { getLinkIndex } from "../lib/db.server";
+import { openPage, openProposal, pageTitle } from "../lib/edit.server";
 import { clearDraft, readDraft, writeDraft } from "../lib/draft";
 import { CATEGORY_LABELS, humanize } from "../lib/format";
 import { renderMarkdown } from "../lib/markdown.server";
 import adminCss from "../styles/admin.css?url";
 import { checkStaged } from "../../src/content/check.js";
-import { blobSha } from "../../src/content/github.js";
+import { githubConfig } from "../../src/content/github.js";
 import { EditConflictError } from "../../src/content/io.js";
-import { editorFields, InvalidEditError, pageAddress, readPage, writePage, type PageAddress } from "../../src/content/page-file.js";
-import { mechanicFileContent } from "../../src/content/templates.js";
-import { toSlug } from "../../src/sync/wiki-link.js";
+import { editorFields, InvalidEditError, pageAddress, writePage, type EditablePage, type EditorField } from "../../src/content/page-file.js";
+import { db } from "../../src/db/index.js";
+import { getProposal, openProposalFor, propose, ProposalError, revise, type Proposal } from "../../src/proposals/proposals.js";
 
 // The site editor, at /edit/ plus the page's own address: /edit/games/Neva, /edit/mechanics/Dash.
-// A mechanic that has no page yet can be written here too.
+// A mechanic that has no page yet can be written here too. People who can't publish send a proposal
+// instead, and ?proposal= goes on with one that is open.
 
 export const links = () => [{ rel: "stylesheet", href: adminCss }];
 
@@ -30,36 +32,70 @@ export const meta = ({ loaderData }: Route.MetaArgs) => [
 
 const MAX_LENGTH = 200_000; // well over what the check allows, so it gets to explain
 
-const pageTitle = (page: PageAddress) => page.slug.split("/").at(-1)!.replace(/-/g, " ");
+/** The open proposal this edit belongs to, if any. */
+async function findProposal(request: Request, viewer: Viewer, address: string): Promise<Proposal | null> {
+  const id = new URL(request.url).searchParams.get("proposal");
+  const userId = viewer.account?.id;
+  if (id == null) return viewer.edit === "propose" && userId ? openProposalFor(db, userId, address) : null;
+  const p = await getProposal(db, Number(id));
+  if (!p || p.address !== address || !(viewer.admin || (userId && p.authorId === userId))) throw data(null, { status: 404 });
+  if (p.state !== "open") throw redirect(`/proposals/${p.id}`);
+  return p;
+}
 
-/** The file to edit; for a mechanic nobody wrote yet, the template. Null when there's no such page. */
-function openPage(page: PageAddress, io: StagedIO): { raw: string; base: string } | null {
-  const raw = io.read(page.file);
-  if (raw != null) return { raw, base: blobSha(raw) };
-  if (page.kind !== "mechanics" || toSlug(page.slug) !== page.slug) return null;
-  return { raw: mechanicFileContent({ title: pageTitle(page) }, io), base: "" };
+/** The page as it is now next to what somebody wrote. */
+function compare(fields: EditorField[], theirs: EditablePage, values: Record<string, string | undefined>) {
+  const lines = (value = "") => value.split(/\r?\n/).map((v) => v.trim()).filter(Boolean).join(", ");
+  return {
+    body: theirs.body,
+    details: fields
+      .filter((f) => values[f.key] !== undefined && lines(theirs.values[f.key]) !== lines(values[f.key]))
+      .map((f) => `${f.label}: ${lines(theirs.values[f.key]) || "empty"}`),
+  };
 }
 
 export async function loader({ params, request }: Route.LoaderArgs) {
-  await requireAdmin(request);
-  const page = pageAddress(params["*"]);
-  const opened = page && openPage(page, new StagedIO());
-  if (!page || !opened) throw data(null, { status: 404 });
+  const viewer = await requireEditor(request);
+  const address = params["*"];
+  const page = pageAddress(address);
+  if (!page) throw data(null, { status: 404 });
+  const proposal = await findProposal(request, viewer, address);
+  const io = new StagedIO();
+  const opened = proposal ? await openProposal(proposal, page, io) : openPage(page, io);
+  if (!opened) throw data(null, { status: 404 });
 
   const index = await getLinkIndex();
-  const { values, body } = readPage(opened.raw, page.kind);
+  const fields = editorFields(page.kind);
+  const { values, body } = opened.start;
+  const notice: EditResult | null = opened.theirs
+    ? {
+        error: "The page changed in the same places since this was written. Take over what should stay, then save.",
+        conflict: { base: opened.base, ...compare(fields, opened.theirs, values) },
+      }
+    : null;
   return {
-    address: params["*"],
+    address,
+    draftKey: draftKey(address, request.url),
     title: values.title || pageTitle(page),
-    href: page.href,
-    isNew: !opened.base,
+    href: proposal ? `/proposals/${proposal.id}` : page.href,
+    isNew: io.read(page.file) == null,
     base: opened.base,
-    fields: editorFields(page.kind),
+    fields,
     values,
     body,
     previewHtml: renderMarkdown(body, index, page.game),
     suggestions: index.suggestions(page.game),
+    /** Saving sends it to a maintainer instead of publishing it. */
+    proposes: !!proposal || viewer.edit === "propose",
+    proposal: proposal && { note: proposal.note, carried: !!opened.carried, by: proposal.authorId === viewer.account?.id ? null : (proposal.author?.login ?? "someone who left") },
+    notice,
   };
+}
+
+/** Unsaved text for a page and for somebody's proposal for it are kept apart. */
+function draftKey(address: string, url: string): string {
+  const id = new URL(url).searchParams.get("proposal");
+  return id ? `${address}?proposal=${id}` : address;
 }
 
 interface EditResult {
@@ -72,9 +108,11 @@ interface EditResult {
 
 export async function action({ params, request }: Route.ActionArgs): Promise<EditResult | Response> {
   if (!adminEnabled()) throw data(null, { status: 404 });
+  const viewer = await getViewer(request);
   // No redirect to the login page here: it would throw away what was written.
-  if (!(await isAdmin(request))) return { error: "You're signed out, or your account can't edit here. Sign in from another tab, then save again; your text is still here." };
-  const page = pageAddress(params["*"]);
+  if (!viewer.edit) return { error: "You're signed out, or your account can't edit here. Sign in from another tab, then save again; your text is still here." };
+  const address = params["*"];
+  const page = pageAddress(address);
   if (!page) throw data(null, { status: 404 });
 
   const form = await request.formData();
@@ -84,40 +122,48 @@ export async function action({ params, request }: Route.ActionArgs): Promise<Edi
 
   try {
     await freshen();
+    const proposal = await findProposal(request, viewer, address);
     const io = new StagedIO();
-    const current = openPage(page, io);
+    const current = proposal ? await openProposal(proposal, page, io) : openPage(page, io);
     if (!current) return { error: "This page doesn't exist any more." };
     const fields = editorFields(page.kind);
     const values = Object.fromEntries(fields.map((f) => [f.key, form.get(`field:${f.key}`)?.toString()]));
     if (current.base !== form.get("base")) {
-      const theirs = readPage(current.raw, page.kind);
-      const lines = (value = "") => value.split(/\r?\n/).map((v) => v.trim()).filter(Boolean).join(", ");
       return {
-        error: "Someone changed this page while you were editing. Nothing was saved, and your text is still here.",
-        conflict: {
-          base: current.base,
-          body: theirs.body,
-          details: fields
-            .filter((f) => values[f.key] !== undefined && lines(theirs.values[f.key]) !== lines(values[f.key]))
-            .map((f) => `${f.label}: ${lines(theirs.values[f.key]) || "empty"}`),
-        },
+        error: `Someone changed this ${proposal ? "page or proposal" : "page"} while you were editing. Nothing was saved, and your text is still here.`,
+        conflict: { base: current.base, ...compare(fields, current.theirs ?? current.start, values) },
       };
     }
 
-    io.write(page.file, writePage(current.raw, page.kind, { values, body }));
-    if (!io.changes.size) return redirect(page.href);
+    const content = writePage(current.raw, page.kind, { values, body });
+    io.write(page.file, content);
+    if (!io.changes.size) return proposal ? { error: "This is the same as the page on the site now. If that's right, withdraw the proposal instead." } : redirect(page.href);
+    if (proposal && content === current.raw && !current.carried && !current.theirs) return redirect(`/proposals/${proposal.id}`);
 
     const problems = checkStaged(io.root, io.changes);
     if (problems.length) return { error: "Nothing was saved yet. Please fix this first:", problems };
 
+    const title = values.title?.trim() || pageTitle(page);
     const summary = String(form.get("summary") ?? "").replace(/\s+/g, " ").trim().slice(0, 100);
-    await commit(io, `${current.base ? "Edit" : "Add"} ${values.title?.trim() || pageTitle(page)}${summary && `: ${summary}`}`);
+    const author = await commitAuthor(viewer);
+    const [file] = io.files();
+    if (proposal) {
+      const byAuthor = proposal.authorId === viewer.account?.id;
+      await revise(db, githubConfig()!, proposal.id, proposal.headSha, author, { address, title, summary, file }, !byAuthor);
+      return redirect(`/proposals/${proposal.id}${byAuthor ? "?sent" : ""}`);
+    }
+    if (viewer.edit === "propose") {
+      const { id, login, author: by } = viewer.account!;
+      return redirect(`/proposals/${await propose(db, githubConfig()!, { id, login, ...by }, { address, title, summary, file }, siteUrl())}?sent`);
+    }
+    await commit(io, `${current.base ? "Edit" : "Add"} ${title}${summary && `: ${summary}`}`, author);
     return redirect(page.href);
   } catch (err) {
-    if (err instanceof InvalidEditError) return { error: err.message };
+    if (err instanceof Response || !(err instanceof Error)) throw err;
+    if (err instanceof InvalidEditError || err instanceof ProposalError) return { error: err.message };
     if (err instanceof EditConflictError) return { error: "Someone saved this page at the same moment. Nothing of yours was saved; save again to see their version." };
     console.error("[edit]", err);
-    return { error: `Couldn't save, and your text is still here: ${err instanceof Error ? err.message : err}` };
+    return { error: `Couldn't save, and your text is still here: ${err.message}` };
   }
 }
 
@@ -125,11 +171,11 @@ export async function action({ params, request }: Route.ActionArgs): Promise<Edi
 export const shouldRevalidate = () => false;
 
 /** Phones lose their connection: say so and keep the text, instead of showing the error page. */
-export async function clientAction({ params, serverAction }: Route.ClientActionArgs) {
+export async function clientAction({ params, request, serverAction }: Route.ClientActionArgs) {
   try {
     return await serverAction();
   } catch (err) {
-    if (err instanceof Response && err.status >= 300 && err.status < 400) clearDraft(params["*"]); // saved
+    if (err instanceof Response && err.status >= 300 && err.status < 400) clearDraft(draftKey(params["*"], request.url)); // saved
     if (err instanceof TypeError) return { error: "Couldn't reach the site. Your text is still here; try again when you're back online." };
     throw err;
   }
@@ -164,12 +210,12 @@ type Tab = keyof typeof TABS;
 // A new key per page, so moving from one editor to another starts fresh. So does discarding a draft.
 export default function Edit(props: Route.ComponentProps) {
   const [round, setRound] = useState(0);
-  return <Editor key={`${props.loaderData.address}#${round}`} {...props} startOver={() => setRound(round + 1)} />;
+  return <Editor key={`${props.loaderData.draftKey}#${round}`} {...props} startOver={() => setRound(round + 1)} />;
 }
 
 function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { startOver: () => void }) {
-  const { address, title, href, isNew, fields, suggestions } = loaderData;
-  const result = actionData as EditResult | undefined;
+  const { draftKey: address, title, href, isNew, fields, suggestions, proposes, proposal } = loaderData;
+  const result = (actionData as EditResult | undefined) ?? loaderData.notice ?? undefined;
   // Kept until the save works: the next try can fail for another reason.
   const [conflict, setConflict] = useState<EditResult["conflict"]>();
   if (result?.conflict && result.conflict !== conflict) setConflict(result.conflict);
@@ -271,7 +317,7 @@ function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { 
             {title}
           </h1>
           <SubmitButton className="editor-quick-save" busy="Saving…">
-            {conflict ? "Replace theirs" : "Save"}
+            {proposal ? "Save" : proposes ? "Send" : conflict ? "Replace theirs" : "Save"}
           </SubmitButton>
         </div>
         <div className="editor-tabs" role="group" aria-label="Show">
@@ -289,6 +335,18 @@ function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { 
             </button>
           ))}
         </div>
+
+        {proposes && (
+          <div className="editor-notice editor-review-note">
+            {proposal?.by
+              ? `You're changing ${proposal.by}'s proposal.`
+              : proposal
+                ? "This is your open proposal; saving updates it."
+                : "A maintainer reads your edit before it goes live."}
+            {proposal?.carried && " The page changed since it was written, so the change was moved onto the newest version. Check that it still fits."}
+            {proposal?.note && <p className="proposal-note">To change: {proposal.note}</p>}
+          </div>
+        )}
 
         {restored && !result && (
           <p className="admin-ok editor-notice" role="status">
@@ -376,7 +434,7 @@ function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { 
             {conflict && (
               <details open>
                 <summary>Show their version</summary>
-                <p>Copy anything you want to keep into your text. Saving again replaces their version with yours.</p>
+                <p>Copy anything you want to keep into your text. {proposes ? "What you send replaces it, once published." : "Saving again replaces their version with yours."}</p>
                 {conflict.details.length > 0 && (
                   <ul>
                     {conflict.details.map((d) => (
@@ -393,9 +451,9 @@ function Editor({ loaderData, actionData, startOver }: Route.ComponentProps & { 
         <div className="editor-save">
           <label className="admin-field">
             What did you change?
-            <input name="summary" maxLength={100} placeholder="Optional, shown in the page's history" />
+            <input name="summary" maxLength={100} placeholder={proposes ? "Helps the maintainer; anyone can read it" : "Optional, shown in the page's history"} />
           </label>
-          <SubmitButton busy="Saving…">{conflict ? "Replace their version" : "Save page"}</SubmitButton>
+          <SubmitButton busy={proposes ? "Sending…" : "Saving…"}>{proposal ? "Save proposal" : proposes ? "Send for review" : conflict ? "Replace their version" : "Save page"}</SubmitButton>
           <Link to={href}>Cancel</Link>
         </div>
       </Form>

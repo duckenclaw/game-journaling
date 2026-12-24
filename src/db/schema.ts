@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   pgTable,
   pgEnum,
@@ -94,6 +95,39 @@ export const verifications = pgTable("verifications", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   ...timestamps,
 });
+
+export const proposalState = pgEnum("proposal_state", ["open", "merged", "closed"]);
+
+/**
+ * Edits waiting for a maintainer. The text itself is on GitHub, in a branch with a pull request;
+ * this remembers whose it is and which page it's for.
+ */
+export const proposals = pgTable(
+  "proposals",
+  {
+    id: serial("id").primaryKey(),
+    authorId: integer("author_id").references(() => users.id, { onDelete: "set null" }),
+    address: text("address").notNull(), // the page's address without the first slash: "games/Neva"
+    title: text("title").notNull(),
+    summary: text("summary"),
+    isNew: boolean("is_new").notNull(), // a page that doesn't exist yet
+    branch: text("branch").notNull(),
+    pull: integer("pull").notNull().unique(),
+    state: proposalState("state").notNull().default("open"),
+    note: text("note"), // what the maintainer asked for, or why it was declined
+    reviewerId: integer("reviewer_id").references(() => users.id, { onDelete: "set null" }),
+    headSha: text("head_sha").notNull(), // newest commit of the proposal
+    mainSha: text("main_sha").notNull(), // the main branch it was written on
+    baseBlob: text("base_blob").notNull(), // Git's id of the page as it was then; empty for a new page
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    ...timestamps,
+  },
+  (t) => [
+    index("proposals_state_idx").on(t.state),
+    // One open proposal per person and page: editing again changes the same one.
+    uniqueIndex("proposals_open_idx").on(t.authorId, t.address).where(sql`state = 'open'`),
+  ],
+);
 
 // ──────────────────────────────────────────────
 // Entity tables

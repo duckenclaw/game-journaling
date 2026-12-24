@@ -1,6 +1,6 @@
 import { Form, Link, useActionData } from "react-router";
 import type { Route } from "./+types/steam";
-import { requireAdmin } from "../../lib/auth.server";
+import { requireOwner } from "../../lib/auth.server";
 import { getUser, OWNER } from "../../lib/db.server";
 import { STATUS_LABELS } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, SubmitButton } from "../../admin/ui";
@@ -20,7 +20,7 @@ async function plan() {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireAdmin(request);
+  await requireOwner(request);
   try {
     const { changes, kept, noPage, wishlistWithoutPage } = await plan();
     return { changes, kept, noPage, wishlistWithoutPage, error: null };
@@ -30,7 +30,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  await requireAdmin(request);
+  await requireOwner(request);
   try {
     const { owner, changes } = await plan();
     return { ok: `Updated ${await applyList(db, owner.id, changes)} games on your list.`, error: null };
