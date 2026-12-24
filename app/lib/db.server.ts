@@ -51,6 +51,16 @@ export async function renamedTo(table: typeof t.games | typeof t.mechanics | typ
   return row?.slug ?? null;
 }
 
+/** Platforms already in use, to suggest when editing an entry. */
+export async function getPlatforms(): Promise<string[]> {
+  const rows = await db
+    .selectDistinct({ platform: t.libraryEntries.platform })
+    .from(t.libraryEntries)
+    .where(isNotNull(t.libraryEntries.platform))
+    .orderBy(asc(t.libraryEntries.platform));
+  return rows.map((r) => r.platform!);
+}
+
 export type LibraryGame = Awaited<ReturnType<typeof getLibrary>>[number];
 
 export async function getGame(slug: string, userId: number) {

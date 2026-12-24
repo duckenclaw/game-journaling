@@ -1,6 +1,6 @@
 import path from "node:path";
 import { globSync } from "glob";
-import { and, eq, inArray, isNotNull, ne, notInArray } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, notInArray } from "drizzle-orm";
 import type { PgColumn, PgTable } from "drizzle-orm/pg-core";
 import type { Database } from "../db/index.js";
 import * as schema from "../db/schema.js";
@@ -22,7 +22,7 @@ import {
 // People's data hangs off these rows, so sync is careful about removing them:
 // - a renamed page keeps its row (`former-names`, or the same IGDB/BGG id);
 // - a file that can't be read keeps its last good version;
-// - a game on someone else's list is never deleted;
+// - a game on anyone's list is never deleted, and sync never changes a list;
 // - a sync that would remove many pages at once is refused.
 
 // ──────────────────────────────────────────────
@@ -159,6 +159,7 @@ export async function syncAll(
   await db.transaction(async (tx) => {
     const knownGames = await tx
       .select({
+        id: schema.games.id,
         slug: schema.games.slug,
         igdbId: schema.games.igdbId,
         bggId: schema.games.bggId,
@@ -203,37 +204,22 @@ export async function syncAll(
       content.games.map((g) => ({ ...g.row, directorId: lookup(designerIds, g.directorSlug) })),
       "game",
       report,
-      { broken, heldIds: heldGames, beforeDelete: (doomed) => releaseGames(tx, doomed, content.games, owner.id, report) },
+      { broken, heldIds: heldGames, beforeDelete: (doomed) => releaseGames(tx, doomed, content.games, report) },
     );
 
-    // ── Library: the owner's status, platform and review per game ──
+    // ── Library ──
+    // Lists belong to the site (src/library/entries.ts). A file's status, platform, review and
+    // notes only fill in the owner's entry the first time a game appears; after that they're ignored.
 
-    const existingEntries = await tx
-      .select()
-      .from(schema.libraryEntries)
-      .where(eq(schema.libraryEntries.userId, owner.id));
-    const entriesByGame = new Map(existingEntries.map((e) => [e.gameId, e]));
-
-    for (const game of content.games) {
-      const gameId = gameIds.get(game.row.slug)!;
-      const incoming = { userId: owner.id, gameId, ...game.entry };
-      const existing = entriesByGame.get(gameId);
-      if (!existing) {
-        await tx.insert(schema.libraryEntries).values(incoming);
-        report.counts.library.created++;
-        continue;
-      }
-      const fields = changedFields(existing, game.entry);
-      if (fields.length) {
-        await tx
-          .update(schema.libraryEntries)
-          .set({ ...game.entry, updatedAt: new Date() })
-          .where(and(eq(schema.libraryEntries.userId, owner.id), eq(schema.libraryEntries.gameId, gameId)));
-        report.counts.library.updated++;
-        report.changes.push({ entity: game.row.slug, entityType: "library", fields });
-      } else {
-        report.counts.library.unchanged++;
-      }
+    const knownIds = new Set(knownGames.map((g) => g.id));
+    const added = content.games.filter((g) => !knownIds.has(gameIds.get(g.row.slug)!));
+    for (let i = 0; i < added.length; i += 200) {
+      const seeded = await tx
+        .insert(schema.libraryEntries)
+        .values(added.slice(i, i + 200).map((g) => ({ userId: owner.id, gameId: gameIds.get(g.row.slug)!, ...g.entry })))
+        .onConflictDoNothing()
+        .returning({ gameId: schema.libraryEntries.gameId });
+      report.counts.library.created += seeded.length;
     }
 
     // ── Derived junctions: rebuilt from scratch, they carry no content of their own ──
@@ -417,6 +403,7 @@ export async function syncAll(
 // ──────────────────────────────────────────────
 
 interface KnownGame {
+  id: number;
   slug: string;
   igdbId: number | null;
   bggId: number | null;
@@ -896,32 +883,19 @@ interface UpsertOptions {
 }
 
 /**
- * Games on someone else's list stay, whatever happens to their file. The owner's own entries
- * come from the files, so they go with the game.
+ * Games on anyone's list stay, whatever happens to their file: the entry exists nowhere else.
  */
 async function releaseGames(
   tx: Tx,
   doomed: { id: number; slug: string }[],
   incoming: GameRecord[],
-  ownerId: number,
   report: SyncReport,
 ): Promise<Set<number>> {
-  const ids = doomed.map((g) => g.id);
   const entries = await tx
     .selectDistinct({ gameId: schema.libraryEntries.gameId })
     .from(schema.libraryEntries)
-    .where(and(inArray(schema.libraryEntries.gameId, ids), ne(schema.libraryEntries.userId, ownerId)));
+    .where(inArray(schema.libraryEntries.gameId, doomed.map((g) => g.id)));
   const keep = new Set(entries.map((e) => e.gameId));
-
-  await tx
-    .delete(schema.libraryEntries)
-    .where(
-      and(
-        eq(schema.libraryEntries.userId, ownerId),
-        inArray(schema.libraryEntries.gameId, ids),
-        notInArray(schema.libraryEntries.gameId, [...keep]),
-      ),
-    );
 
   if (keep.size) {
     // Another file may carry the same IGDB/BGG id, which must stay unique.
@@ -933,7 +907,7 @@ async function releaseGames(
         .where(and(inArray(schema.games.id, [...keep]), isNotNull(column), inArray(column, used)));
     }
     for (const g of doomed.filter((g) => keep.has(g.id))) {
-      report.errors.push(`Game ${g.slug}: its file is gone but it is on someone's list, so the page stays. If it was renamed, add former-names to the new file`);
+      report.errors.push(`Game ${g.slug}: its file is gone but it is on someone's list, so the page stays. If it was renamed, add former-names to the new file; to delete it, first remove it from the list`);
     }
   }
   return keep;

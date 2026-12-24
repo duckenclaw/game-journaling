@@ -1,13 +1,14 @@
-import { data, Link, redirect } from "react-router";
+import { data, Link, redirect, useFetcher } from "react-router";
 import type { Route } from "./+types/game";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc, type TocItem } from "../components/wiki";
 import { games as gamesTable } from "../../src/db/schema.js";
+import { isAdmin } from "../lib/auth.server";
 import { getGame, getLinkIndex, getUser, OWNER, renamedTo } from "../lib/db.server";
-import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS } from "../lib/format";
+import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS, STATUSES } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const owner = await getUser(OWNER);
   const result = owner && (await getGame(params.slug, owner.id));
   if (!result) {
@@ -24,6 +25,7 @@ export async function loader({ params }: Route.LoaderArgs) {
 
   return {
     owner: owner.handle,
+    canEdit: await isAdmin(request),
     game: {
       slug: game.slug,
       title: game.title,
@@ -81,7 +83,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Game({ loaderData }: Route.ComponentProps) {
-  const { owner, game, entry, credits, mechanics, entities } = loaderData;
+  const { owner, canEdit, game, entry, credits, mechanics, entities } = loaderData;
   const library = `/u/${owner}`;
   const written = mechanics.flatMap((g) => g.items).filter((m) => m.html).length;
 
@@ -112,11 +114,16 @@ export default function Game({ loaderData }: Route.ComponentProps) {
         rows={[
           [
             "Status",
-            entry?.status && (
-              <span className={`pill pill-${entry.status.replace(" ", "-")}`}>{STATUS_LABELS[entry.status]}</span>
+            canEdit ? (
+              <StatusControl key={game.slug} slug={game.slug} status={entry?.status ?? null} />
+            ) : (
+              entry?.status && (
+                <span className={`pill pill-${entry.status.replace(" ", "-")}`}>{STATUS_LABELS[entry.status]}</span>
+              )
             ),
           ],
           ["Platform", entry?.platform],
+          ["My notes", canEdit && <Link to={`/admin/list/${encodeURIComponent(game.slug)}`}>Edit review and notes</Link>],
         ]}
         sections={[
           {
@@ -256,5 +263,25 @@ export default function Game({ loaderData }: Route.ComponentProps) {
       <CategoryBar links={categories} />
       <LastEdited at={game.updatedAt} />
     </article>
+  );
+}
+
+/** Changes the status as soon as another one is picked; only shown when logged in. */
+function StatusControl({ slug, status }: { slug: string; status: string | null }) {
+  const fetcher = useFetcher<{ error: string | null }>();
+  const shown = String(fetcher.formData?.get("status") ?? status ?? "");
+  return (
+    <fetcher.Form method="post" action={`/admin/list/${encodeURIComponent(slug)}`}>
+      <input type="hidden" name="intent" value="status" />
+      <select name="status" aria-label="Status" value={shown} onChange={(e) => fetcher.submit(e.currentTarget.form)}>
+        <option value="">None</option>
+        {STATUSES.map((s) => (
+          <option key={s} value={s}>
+            {STATUS_LABELS[s]}
+          </option>
+        ))}
+      </select>
+      {fetcher.data?.error && <div role="alert">{fetcher.data.error}</div>}
+    </fetcher.Form>
   );
 }

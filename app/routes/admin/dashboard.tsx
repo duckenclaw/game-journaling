@@ -100,6 +100,20 @@ export default function Dashboard({ loaderData }: Route.ComponentProps) {
         <SubmitButton busy="Pulling and syncing…">{github ? "Pull & sync now" : "Sync now"}</SubmitButton>
       </Form>
 
+      <h2>My list</h2>
+      <p>
+        Change a status on any game's page while you're logged in. The list exists only in the site's database, so
+        download a copy now and then.
+      </p>
+      <ul>
+        <li>
+          <a href="/admin/list/export?format=json">Download as JSON</a>, which can be restored
+        </li>
+        <li>
+          <a href="/admin/list/export">Download as markdown</a>, to read
+        </li>
+      </ul>
+
       <h2>Create</h2>
       <ul>
         <li>
