@@ -1,4 +1,5 @@
 import "dotenv/config";
+import { assertHasPages } from "../content/io.js";
 import { db, pool } from "../db/index.js";
 import { syncAll, type EntityCounts } from "./sync-engine.js";
 
@@ -6,6 +7,13 @@ const OWNER = process.env.WIKI_OWNER ?? "sen";
 
 console.log("=== Game Journaling Sync ===");
 console.log(`Owner: ${OWNER}\n`);
+
+try {
+  assertHasPages();
+} catch (err) {
+  console.error(`Sync failed: ${(err as Error).message}`);
+  process.exit(1);
+}
 
 const report = await syncAll(db, OWNER, undefined, {
   allowMassDeletion: process.argv.includes("--allow-deletions"),

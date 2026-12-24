@@ -105,8 +105,10 @@ export async function commitFiles(
 /**
  * Replace `<dir>/lib` with lib/ from the branch's latest tarball. Extracts next to it first and
  * swaps at the end, so readers never see a half-written tree. Returns the commit sha.
+ * A Git clone is left alone: swapping would throw away edits that aren't committed yet.
  */
 export async function downloadContent(cfg: GitHubConfig, dir: string): Promise<string> {
+  if (fs.existsSync(path.join(dir, ".git"))) throw new Error(`${path.resolve(dir)} is a Git clone; use "git pull" there`);
   const sha = await remoteHeadSha(cfg);
   // The API redirects to codeload with a short-lived token in the URL, so the redirect
   // works without forwarding our Authorization header.
@@ -123,7 +125,9 @@ export async function downloadContent(cfg: GitHubConfig, dir: string): Promise<s
     tar.x({
       cwd: next,
       strip: 1, // drop the "<owner>-<repo>-<sha>/" folder
-      filter: (p) => /^[^/]+\/lib(\/|$)/.test(p),
+      // Pages are plain files. A link could point the server at one of its own files.
+      filter: (p, entry) =>
+        /^[^/]+\/lib(\/|$)/.test(p) && "type" in entry && ["File", "OldFile", "ContiguousFile", "Directory"].includes(entry.type),
     }),
   );
   if (!fs.existsSync(path.join(next, "lib"))) throw new Error("GitHub tarball had no lib/ folder");

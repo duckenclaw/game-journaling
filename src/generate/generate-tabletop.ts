@@ -1,6 +1,7 @@
 import "dotenv/config";
 import { globSync } from "glob";
 import { readFrontmatter } from "../content/frontmatter.js";
+import { contentRoot } from "../content/io.js";
 import { fetchBggThings, type BggThing } from "../bgg/client.js";
 import { syncIfConfigured } from "../sync/run.js";
 import { slugFromPath, toSlug } from "../sync/wiki-link.js";
@@ -44,7 +45,7 @@ if (bggId != null && !name) {
   process.exit(1);
 }
 
-const files = globSync("lib/games/*.md")
+const files = globSync("lib/games/*.md", { cwd: contentRoot(), absolute: true })
   .sort()
   .map((file) => ({ slug: slugFromPath(file), fm: readFrontmatter(file).data }));
 const rows: { slug: string; name: string; knownId?: number }[] = name

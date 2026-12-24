@@ -1,6 +1,7 @@
 import path from "node:path";
 import fs from "node:fs";
 import { globSync } from "glob";
+import { contentRoot } from "../content/io.js";
 import { parseMarkdownFile } from "../sync/parser.js";
 import { slugFromPath } from "../sync/wiki-link.js";
 import { gameFrontmatterSchema, type GameFrontmatter } from "../sync/validators.js";
@@ -89,8 +90,8 @@ function today(): string {
 /** Read game frontmatter, keeping only games with a usable future release date. */
 function collectUpcoming(slugs: string[] | undefined, includePast: boolean, report: CalendarReport): UpcomingGame[] {
   const files = slugs
-    ? slugs.map((s) => path.join("lib/games", `${s}.md`)).filter((f) => fs.existsSync(f))
-    : globSync("lib/games/*.md");
+    ? slugs.map((s) => path.join(contentRoot(), "lib/games", `${s}.md`)).filter((f) => fs.existsSync(f))
+    : globSync("lib/games/*.md", { cwd: contentRoot(), absolute: true });
 
   const cutoff = today();
   const upcoming: UpcomingGame[] = [];

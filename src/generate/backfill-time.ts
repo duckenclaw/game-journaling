@@ -8,9 +8,10 @@
 import "dotenv/config";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { contentRoot } from "../content/io.js";
 import { approximateHours, fetchTimeToBeats } from "../igdb/client.js";
 
-const DIR = "lib/games";
+const DIR = join(contentRoot(), "lib/games");
 const force = process.argv.includes("--force");
 
 const FRONTMATTER = /^---\n([\s\S]*?)\n---/;

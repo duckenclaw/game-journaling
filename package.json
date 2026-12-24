@@ -7,6 +7,7 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "start": "tsx src/content/refresh.ts && react-router-serve ./build/server/index.js",
+    "check": "tsx src/content/check.ts",
     "test": "tsx --test test/*.test.ts",
     "typecheck": "react-router typegen && tsc --noEmit",
     "db:generate": "drizzle-kit generate",

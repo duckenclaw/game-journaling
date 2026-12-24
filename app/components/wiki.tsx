@@ -153,7 +153,7 @@ export function CategoryBar({ links }: { links: Crumb[] }) {
   );
 }
 
-export function LastEdited({ at }: { at: string | Date | null | undefined }) {
+export function LastEdited({ at, source }: { at: string | Date | null | undefined; source?: { edit: string; history: string } | null }) {
   if (!at) return null;
   const date = new Date(at);
   return (
@@ -163,6 +163,12 @@ export function LastEdited({ at }: { at: string | Date | null | undefined }) {
         {date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
       </time>
       .
+      {source && (
+        <>
+          {" "}
+          <a href={source.edit}>Edit on GitHub</a> · <a href={source.history}>History</a>
+        </>
+      )}
     </p>
   );
 }

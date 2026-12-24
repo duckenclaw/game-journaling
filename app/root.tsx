@@ -9,14 +9,20 @@ import {
   Scripts,
   ScrollRestoration,
   useLocation,
+  useRouteLoaderData,
   useSearchParams,
 } from "react-router";
 import type { Route } from "./+types/root";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
 import { useNonce } from "./lib/nonce";
+import { contributeUrl } from "./lib/repo.server";
 import "./styles/app.css";
 
 const OWNER = "sen";
+
+export function loader() {
+  return { contributeUrl: contributeUrl() };
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://images.igdb.com" },
@@ -104,6 +110,7 @@ function Favicons() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const nonce = useNonce();
+  const contribute = useRouteLoaderData<typeof loader>("root")?.contributeUrl; // missing on error pages
   return (
     <html lang="en">
       <head>
@@ -136,6 +143,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <footer className="footer">
           <span>
             Written as I play. <a href="https://sen.duckenclaw.eu">About me</a>.
+            {contribute && (
+              <>
+                {" "}
+                <a href={contribute}>Help write it</a>.
+              </>
+            )}
           </span>
           <span>
             Game data and cover art from <a href="https://www.igdb.com">IGDB</a>. Board games{" "}
