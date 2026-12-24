@@ -10,9 +10,9 @@ export { readSyncState, StagedIO, type SyncState };
 
 export const githubEnabled = () => githubConfig() != null;
 
-export async function refresh(): Promise<SyncState> {
+export async function refresh(options?: { allowMassDeletion?: boolean }): Promise<SyncState> {
   try {
-    return await refreshContent();
+    return await refreshContent(options);
   } finally {
     invalidateLinkIndex();
   }

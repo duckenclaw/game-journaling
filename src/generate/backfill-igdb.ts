@@ -1,7 +1,7 @@
 import "dotenv/config";
 import fs from "node:fs";
 import { globSync } from "glob";
-import matter from "gray-matter";
+import { parseFrontmatter, readFrontmatter } from "../content/frontmatter.js";
 import { fetchGameById, findGameCandidates, normalizeTitle } from "../igdb/client.js";
 import type { IgdbGame } from "../igdb/types.js";
 import { parseCsvFile } from "../sync/csv-parser.js";
@@ -42,7 +42,7 @@ const notFound: string[] = [];
 
 const files = globSync("lib/games/*.md").sort();
 const todo = files.filter((f) => {
-  const fm = matter.read(f).data;
+  const fm = readFrontmatter(f).data;
   return (!fm["igdb-id"] || !fm.cover) && fm.platform !== "Tabletop" && !fm["bgg-id"] && !tabletop.has(toSlug(slugFromPath(f)));
 });
 
@@ -51,7 +51,7 @@ console.log(`=== IGDB backfill: ${todo.length} of ${files.length} game files nee
 for (const filePath of todo) {
   const slug = slugFromPath(filePath);
   const raw = fs.readFileSync(filePath, "utf-8");
-  const fm = matter(raw).data;
+  const fm = parseFrontmatter(raw).data as Record<string, any>;
   const title: string = fm.title ?? csvTitles.get(slug) ?? slug.replace(/-/g, " ");
 
   let game: IgdbGame | null = null;

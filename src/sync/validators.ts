@@ -70,8 +70,16 @@ const optionalText = z
   .nullable()
   .transform((v) => (v == null ? null : String(v).trim() || null));
 
+/** File names a page had before it was renamed; "[[Links]]" work too. */
+const formerNames = z
+  .union([z.string(), z.number(), z.array(z.union([z.string(), z.number()]))])
+  .optional()
+  .nullable()
+  .transform((v) => (v == null ? [] : [v].flat().map((n) => parseWikiLink(String(n).trim())).filter(Boolean)));
+
 export const gameFrontmatterSchema = z.object({
   class: z.literal("game"),
+  "former-names": formerNames,
   title: optionalText,
   "igdb-id": z.coerce.number().int().positive().optional().nullable().catch(null),
   cover: optionalText,
@@ -149,6 +157,7 @@ export const designerFrontmatterSchema = z
 
 export const mechanicFrontmatterSchema = z.object({
   class: z.literal("mechanic"),
+  "former-names": formerNames,
   title: optionalText,
   category: z.enum(MECHANIC_CATEGORIES).optional().nullable().transform((v) => v ?? null),
   aliases: optionalStringArray,
@@ -158,6 +167,7 @@ export const mechanicFrontmatterSchema = z.object({
 
 export const entityFrontmatterSchema = z.object({
   class: z.enum(ENTITY_KINDS),
+  "former-names": formerNames,
   title: optionalText,
   game: wikiLinkSchema,
   mechanics: optionalWikiLinkArray,

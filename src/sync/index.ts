@@ -7,7 +7,12 @@ const OWNER = process.env.WIKI_OWNER ?? "sen";
 console.log("=== Game Journaling Sync ===");
 console.log(`Owner: ${OWNER}\n`);
 
-const report = await syncAll(db, OWNER);
+const report = await syncAll(db, OWNER, undefined, {
+  allowMassDeletion: process.argv.includes("--allow-deletions"),
+}).catch((err: Error) => {
+  console.error(`Sync failed: ${err.message}`);
+  process.exit(1);
+});
 await pool.end();
 
 // ── Print results ─────────────────────────────

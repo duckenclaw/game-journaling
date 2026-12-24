@@ -1,8 +1,10 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import * as tar from "tar";
+import { EditConflictError, type StagedFile } from "./io.js";
 
 // GitHub is the vault: Obsidian pushes to it, the server pulls lib/ from it, and the admin
 // page commits to it. Needs a fine-grained token with Contents read/write on the repo.
@@ -52,18 +54,39 @@ export async function remoteHeadSha(cfg: GitHubConfig): Promise<string> {
   return ref.object.sha;
 }
 
+/** The id Git gives a file with this content. */
+export function blobSha(content: string): string {
+  const bytes = Buffer.from(content, "utf-8");
+  return crypto.createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+}
+
+async function assertUnchanged(cfg: GitHubConfig, treeSha: string, files: StagedFile[]): Promise<void> {
+  const { tree, truncated } = await gh<{ tree: { path: string; sha: string }[]; truncated: boolean }>(
+    cfg,
+    "GET",
+    `/git/trees/${treeSha}?recursive=1`,
+  );
+  if (truncated) throw new Error("The repository is too large to check for conflicting edits");
+  const current = new Map(tree.map((e) => [e.path, e.sha]));
+  const changed = files.filter((f) => (current.get(f.path) ?? null) !== (f.base == null ? null : blobSha(f.base)));
+  if (changed.length) throw new EditConflictError(changed.map((f) => f.path));
+}
+
 /**
  * Commit files to the branch in one commit (Git Data API). If someone pushed in between
  * (Obsidian), the ref update is rejected as non-fast-forward; rebuild on the new head once.
+ * Every attempt first checks that the files still are what the edit started from, so a save
+ * never overwrites someone else's change to the same file.
  */
 export async function commitFiles(
   cfg: GitHubConfig,
-  files: { path: string; content: string }[],
+  files: StagedFile[],
   message: string,
 ): Promise<string> {
   for (let attempt = 0; ; attempt++) {
     const parent = await remoteHeadSha(cfg);
     const parentCommit = await gh<{ tree: { sha: string } }>(cfg, "GET", `/git/commits/${parent}`);
+    await assertUnchanged(cfg, parentCommit.tree.sha, files);
     const tree = await gh<{ sha: string }>(cfg, "POST", "/git/trees", {
       base_tree: parentCommit.tree.sha,
       tree: files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })),

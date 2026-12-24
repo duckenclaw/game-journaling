@@ -1,4 +1,4 @@
-import matter from "gray-matter";
+import { parseFrontmatter } from "./frontmatter.js";
 import { toSlug } from "../sync/wiki-link.js";
 import { yamlString } from "../generate/markdown-writer.js";
 import { fsIO, type ContentIO } from "./io.js";
@@ -43,7 +43,7 @@ function templateBody(io: ContentIO, name: string, fallback: string): string {
   const raw = io.read(`lib/templates/${name}-template.md`);
   if (!raw) return fallback;
   // Placeholder links like "## [[Game-File-Name]]" would sync as broken links.
-  return matter(raw).content.replace(/^\n+/, "").replace(/^#+ \[\[[\w-]*File-Name\]\]\s*$\n?/gm, "");
+  return parseFrontmatter(raw).content.replace(/^\n+/, "").replace(/^#+ \[\[[\w-]*File-Name\]\]\s*$\n?/gm, "");
 }
 
 /** Put `text` under the first heading named `heading`, replacing whatever placeholder is there. */

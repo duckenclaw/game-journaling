@@ -14,6 +14,6 @@
     "noEmit": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*", "app/**/*", ".react-router/types/**/*", "*.ts"],
+  "include": ["src/**/*", "test/**/*", "app/**/*", ".react-router/types/**/*", "*.ts"],
   "exclude": ["node_modules", "build", "drizzle"]
 }

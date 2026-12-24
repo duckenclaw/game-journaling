@@ -1,6 +1,6 @@
 import "dotenv/config";
 import fs from "node:fs";
-import matter from "gray-matter";
+import { readFrontmatter } from "../content/frontmatter.js";
 import { fetchBggThings, type BggThing } from "../bgg/client.js";
 import { syncIfConfigured } from "../sync/run.js";
 import { parseCsvFile } from "../sync/csv-parser.js";
@@ -112,7 +112,7 @@ if (written.length) {
 
 function hasBggId(slug: string): boolean {
   const file = `lib/games/${slug}.md`;
-  return fs.existsSync(file) && !!matter.read(file).data["bgg-id"];
+  return fs.existsSync(file) && !!readFrontmatter(file).data["bgg-id"];
 }
 
 function formatThing(t: BggThing): string {
