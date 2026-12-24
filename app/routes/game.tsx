@@ -285,7 +285,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
       )}
 
       <CategoryBar links={categories} />
-      <LastEdited at={game.updatedAt} source={game.sourceLinks} />
+      <LastEdited at={game.updatedAt} source={game.sourceLinks} editHere={canEdit ? `/edit/games/${encodeURIComponent(game.slug)}` : null} />
     </article>
   );
 }

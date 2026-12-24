@@ -77,11 +77,21 @@ export function listFiles(root: string): string[] {
   return [...new Set(out.split("\0"))].filter((f) => f && fs.lstatSync(path.join(root, f), { throwIfNoEntry: false })).sort();
 }
 
-function readPages(root: string, files: string[], fail: (file: string, message: string) => void): Page[] {
+/** The pages under lib/, for a server that has no Git clone. */
+export function listLib(root: string): string[] {
+  return (fs.readdirSync(path.join(root, "lib"), { recursive: true, withFileTypes: true }) as fs.Dirent[])
+    .filter((e) => !e.isDirectory())
+    .map((e) => path.relative(root, path.join(e.parentPath, e.name)).split(path.sep).join("/"))
+    .sort();
+}
+
+/** `staged` holds files that aren't saved yet, by path; they count instead of the ones on disk. */
+function readPages(root: string, files: string[], fail: (file: string, message: string) => void, staged?: ReadonlyMap<string, string>): Page[] {
   const pages: Page[] = [];
   for (const file of files) {
-    const stat = fs.lstatSync(path.join(root, file));
-    if (!stat.isFile()) {
+    const draft = staged?.get(file);
+    const stat = draft === undefined ? fs.lstatSync(path.join(root, file)) : null;
+    if (stat && !stat.isFile()) {
       fail(file, "links to other files and submodules aren't allowed; add the page itself");
       continue;
     }
@@ -91,14 +101,15 @@ function readPages(root: string, files: string[], fail: (file: string, message: 
       fail(file, "not a place for pages; see CONTRIBUTING.md for where each kind goes");
       continue;
     }
-    if (stat.size > MAX_BYTES) {
-      fail(file, `too large (${Math.round(stat.size / 1000)} KB; the limit is ${MAX_BYTES / 1000} KB)`);
+    const size = stat?.size ?? Buffer.byteLength(draft!);
+    if (size > MAX_BYTES) {
+      fail(file, `too large (${Math.round(size / 1000)} KB; the limit is ${MAX_BYTES / 1000} KB)`);
       continue;
     }
     const [, folder, game, name] = match;
     const kind = (folder ?? "entities") as Kind;
     try {
-      const { data, content } = parseFrontmatter(fs.readFileSync(path.join(root, file), "utf-8"));
+      const { data, content } = parseFrontmatter(draft ?? fs.readFileSync(path.join(root, file), "utf-8"));
       const former = isEmpty(data["former-names"]) ? [] : [data["former-names"]].flat();
       const names = former.map((n) => parseWikiLink(String(n).trim())).filter(Boolean);
       pages.push({
@@ -181,13 +192,13 @@ function checkBody(page: Page, fail: (message: string) => void): void {
 export function checkContent(
   root: string,
   files: string[],
-  { base, allowRemovals = false }: { base?: { root: string; files: string[] }; allowRemovals?: boolean } = {},
+  { base, allowRemovals = false, staged }: { base?: { root: string; files: string[] }; allowRemovals?: boolean; staged?: ReadonlyMap<string, string> } = {},
 ): CheckResult {
   const errors: Problem[] = [];
   const notes: Problem[] = [];
   const fail = (file: string, message: string) => errors.push({ file, message });
 
-  const pages = readPages(root, files, fail);
+  const pages = readPages(root, files, fail, staged);
   for (const page of pages) {
     const report = (message: string) => fail(page.file, message);
     checkHeader(page, report);
@@ -270,6 +281,17 @@ export function checkContent(
   }
 
   return { errors, notes };
+}
+
+/**
+ * What's wrong with files somebody is about to save on the site. Mistakes that are already in
+ * other pages aren't theirs to fix, so they don't count.
+ */
+export function checkStaged(root: string, staged: ReadonlyMap<string, string>): string[] {
+  const files = [...new Set([...listLib(root), ...staged.keys()])];
+  return checkContent(root, files, { staged })
+    .errors.filter((e) => staged.has(e.file))
+    .map((e) => e.message);
 }
 
 // ── CLI ──

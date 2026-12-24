@@ -153,7 +153,16 @@ export function CategoryBar({ links }: { links: Crumb[] }) {
   );
 }
 
-export function LastEdited({ at, source }: { at: string | Date | null | undefined; source?: { edit: string; history: string } | null }) {
+export function LastEdited({
+  at,
+  source,
+  editHere,
+}: {
+  at: string | Date | null | undefined;
+  source?: { edit: string; history: string } | null;
+  /** The site's own editor, for people who may use it. */
+  editHere?: string | null;
+}) {
   if (!at) return null;
   const date = new Date(at);
   return (
@@ -163,6 +172,13 @@ export function LastEdited({ at, source }: { at: string | Date | null | undefine
         {date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
       </time>
       .
+      {editHere && (
+        <>
+          {" "}
+          <Link to={editHere}>Edit this page</Link>
+          {source && " ·"}
+        </>
+      )}
       {source && (
         <>
           {" "}

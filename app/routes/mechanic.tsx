@@ -3,12 +3,13 @@ import type { Route } from "./+types/mechanic";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc } from "../components/wiki";
 import { mechanics as mechanicsTable } from "../../src/db/schema.js";
+import { isAdmin } from "../lib/auth.server";
 import { getLinkIndex, getMechanic, renamedTo } from "../lib/db.server";
 import { categoryLabel, releaseYear } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 import { newMechanicUrl, sourceLinks } from "../lib/repo.server";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const result = await getMechanic(params.slug);
   if (!result) {
     const slug = await renamedTo(mechanicsTable, params.slug);
@@ -19,6 +20,7 @@ export async function loader({ params }: Route.LoaderArgs) {
   const { mechanic, related, games, usedBy } = result;
 
   return {
+    editHere: (await isAdmin(request)) ? `/edit/mechanics/${encodeURIComponent(mechanic.slug)}` : null,
     mechanic: {
       title: mechanic.title,
       category: mechanic.category,
@@ -55,7 +57,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Mechanic({ loaderData }: Route.ComponentProps) {
-  const { mechanic, related, games, usedBy } = loaderData;
+  const { editHere, mechanic, related, games, usedBy } = loaderData;
   const crumbs = [{ label: "Mechanics", to: "/mechanics" }];
   if (mechanic.category) crumbs.push({ label: mechanic.categoryLabel!, to: `/mechanics?category=${mechanic.category}` });
 
@@ -106,7 +108,12 @@ export default function Mechanic({ loaderData }: Route.ComponentProps) {
           {mechanic.written
             ? "This mechanic has no definition yet."
             : "This page has not been written yet. A game links to this mechanic, but it has no article of its own."}
-          {mechanic.writeUrl && (
+          {editHere && !mechanic.written ? (
+            <>
+              {" "}
+              <Link to={editHere}>Write it</Link>.
+            </>
+          ) : mechanic.writeUrl && (
             <>
               {" "}
               <a href={mechanic.writeUrl}>Write it on GitHub</a>.
@@ -190,7 +197,7 @@ export default function Mechanic({ loaderData }: Route.ComponentProps) {
           ...(!mechanic.written ? [{ label: "Articles to write", to: "/mechanics?unwritten=1" }] : []),
         ]}
       />
-      {mechanic.written && <LastEdited at={mechanic.updatedAt} source={mechanic.source} />}
+      {mechanic.written && <LastEdited at={mechanic.updatedAt} source={mechanic.source} editHere={editHere} />}
     </article>
   );
 }

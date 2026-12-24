@@ -187,8 +187,10 @@ Each step is useful by itself. Outside contributions can start after step 3.
    it.* Split it out with its history, add the check, protect `main`, write the
    contributing guide, add licences, and add **Edit on GitHub** links. *People can then contribute.*
    Left for later: dropping empty studio and publisher files, and moving IGDB text out of the pages.
-4. **Add the site editor.** GitHub sign-in, the GitHub App, editor and preview, proposals, review
-   queue, roles.
+4. **Add the site editor.** In two parts:
+   1. The editor itself: details form, text with preview and link suggestions, the content check and
+      conflict detection on every save. Only for me, with the admin password. *Done.*
+   2. Opening it to others: GitHub sign-in, the GitHub App, proposals, review queue, roles. *To do.*
 5. **Later, if wanted.** Lists for everyone, contributor names on pages, image uploads, other sign-in
    methods.
 

@@ -1,4 +1,4 @@
-import { parseFrontmatter } from "../content/frontmatter.js";
+import { parseFrontmatter, replaceHeaderFields } from "../content/frontmatter.js";
 import type { ResolvedGameData } from "../igdb/types.js";
 import type { BggThing } from "../bgg/client.js";
 import { toSlug } from "../sync/wiki-link.js";
@@ -272,20 +272,8 @@ function steamFields(ids: number[], tags: string[]): string[] {
 
 /** Put Steam ids and tags in a game file's header, replacing earlier ones and nothing else. */
 export function setSteamFields(file: string, ids: number[], tags: string[]): string {
-  const end = file.search(/\n---[ \t]*(\r?\n|$)/);
-  if (!file.startsWith("---") || end < 0) throw new Error("no header");
-  const eol = file.slice(0, end + 1).includes("\r\n") ? "\r\n" : "\n";
-  const lines = file.slice(0, end).split(/\r?\n/);
-  const kept: string[] = [];
-  let skipping = false;
-  for (const line of lines) {
-    if (/^steam-(id|tags):/.test(line)) skipping = true;
-    else if (!/^(\s|-\s)/.test(line)) skipping = false;
-    if (!skipping) kept.push(line);
-  }
-  const after = ["cover:", "igdb-id:", "title:", "class:"].map((k) => kept.findIndex((l) => l.startsWith(k))).find((i) => i >= 0)!;
-  kept.splice(after + 1, 0, ...steamFields(ids, tags));
-  return kept.join(eol) + file.slice(end);
+  const [id, ...tagLines] = steamFields(ids, tags);
+  return replaceHeaderFields(file, new Map([["steam-id", [id]], ["steam-tags", tagLines]]), ["cover", "igdb-id", "title", "class"]);
 }
 
 /** Format a string array as YAML list */
