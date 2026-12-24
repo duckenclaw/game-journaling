@@ -3,6 +3,7 @@ import type { Route } from "./+types/entity";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, Html, Infobox, LastEdited, Toc } from "../components/wiki";
 import { entities as entitiesTable } from "../../src/db/schema.js";
+import { isAdmin } from "../lib/auth.server";
 import { getEntity, getLinkIndex, OWNER, renamedTo } from "../lib/db.server";
 import { categoryLabel, ENTITY_KIND_LABELS } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
@@ -10,7 +11,7 @@ import { sourceLinks } from "../lib/repo.server";
 
 const KIND_LABELS = { enemy: "Enemy", boss: "Boss", obstacle: "Obstacle" } as const;
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
   const result = await getEntity(params.slug, params.entity);
   if (!result) {
     const slug = await renamedTo(entitiesTable, `${params.slug}/${params.entity}`);
@@ -22,9 +23,11 @@ export async function loader({ params }: Route.LoaderArgs) {
   const md = (text: string | null) => renderMarkdown(text, links, game.slug);
 
   return {
+    canEdit: await isAdmin(request),
     library: `/u/${OWNER}`,
     game,
     entity: {
+      slug: entity.slug,
       title: entity.title,
       kind: entity.kind,
       kindLabel: KIND_LABELS[entity.kind],
@@ -62,7 +65,8 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 export default function Entity({ loaderData }: Route.ComponentProps) {
-  const { library, game, entity, mechanics, variantOf, variants } = loaderData;
+  const { canEdit, library, game, entity, mechanics, variantOf, variants } = loaderData;
+  const editHere = canEdit ? `/edit/games/${entity.slug.split("/").map(encodeURIComponent).join("/")}` : null;
   const href = (slug: string) => `/games/${slug}`;
   const gameAnchor = `${href(game.slug)}#${entity.kindPlural.toLowerCase()}`;
 
@@ -77,6 +81,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
   return (
     <article className="article">
       <ArticleHeader
+        edit={editHere ? { to: editHere, label: "Edit" } : null}
         title={entity.title}
         crumbs={[
           { label: "Games", to: library },
@@ -156,7 +161,7 @@ export default function Entity({ loaderData }: Route.ComponentProps) {
           ...(variantOf ? [{ label: `${variantOf.title} variants`, to: href(variantOf.slug) }] : []),
         ]}
       />
-      <LastEdited at={entity.updatedAt} source={entity.source} />
+      <LastEdited at={entity.updatedAt} source={entity.source} editHere={editHere} />
     </article>
   );
 }

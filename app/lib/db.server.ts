@@ -300,9 +300,18 @@ export interface LinkTarget {
   missing?: boolean;
 }
 
+export interface LinkSuggestion {
+  /** What goes between the brackets. */
+  name: string;
+  title: string;
+  kind: "game" | "mechanic" | "entity";
+}
+
 export interface LinkIndex {
   /** Resolve an Obsidian link target. Entities are named per game, so the current game wins. */
   resolve(target: string, gameSlug?: string): LinkTarget | null;
+  /** Everything a page can link to, to suggest while writing. Enemies only for their own game. */
+  suggestions(gameSlug?: string): LinkSuggestion[];
 }
 
 /** Cached per process; `invalidateLinkIndex()` runs after every sync. */
@@ -343,6 +352,13 @@ export function getLinkIndex(): Promise<LinkIndex> {
       return {
         // Obsidian links use the file name, which may still have spaces ("[[Fast travel]]").
         resolve: (target, gameSlug) => lookup(target, gameSlug) ?? lookup(toSlug(target), gameSlug),
+        suggestions: (gameSlug) => [
+          ...mechanics.map((m) => ({ name: m.slug, title: m.title, kind: "mechanic" as const })),
+          ...entities
+            .filter((e) => gameSlug && e.slug.startsWith(`${gameSlug}/`))
+            .map((e) => ({ name: e.slug.slice(e.slug.indexOf("/") + 1), title: e.title, kind: "entity" as const })),
+          ...games.map((g) => ({ name: g.slug, title: g.title, kind: "game" as const })),
+        ],
       };
     })
     .catch((err) => {

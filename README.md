@@ -13,6 +13,7 @@ see its [contributing guide](https://github.com/duckenclaw/game-wiki/blob/main/C
 - `/games/:slug/:name`: an enemy, boss or obstacle of that game, and the mechanics it uses
 - `/mechanics` and `/mechanics/:slug`: a mechanic's definition and how each game uses it
 - `/admin`: owner-only page to add games, edit the game list and create mechanic and entity pages
+- `/edit/…`: owner-only editor for game, mechanic and enemy pages, with a live preview
 
 ## How it fits together
 
@@ -98,6 +99,20 @@ Sync is more forgiving, so one bad file never breaks the site.
   or `npm run sync -- --allow-deletions`.
 
 ## Editing from anywhere
+
+### On the site
+
+Logged in at `/admin`, every game, mechanic and enemy page has **Edit this page** at the bottom, and a
+mechanic without a page has **Write it**. Details are a form, the text is markdown with a live preview,
+and `[[` suggests pages to link to.
+
+On a phone the editor fills the screen, with tabs for the text, the preview and the details. Unsaved
+text is kept in the browser until you save or discard it, so a closed tab or a lost connection
+doesn't lose it.
+
+Saving runs [the check](#the-check), then commits to the pages repo. Only the lines you changed are
+rewritten. If someone else changed the page in the meantime, nothing is saved: you see their version and
+decide. Renaming, deleting and the fields that aren't in the form are still done in the file.
 
 ### Files
 

@@ -30,11 +30,11 @@ export function AdminShell({ title, children }: { title: string; children: React
 }
 
 /** Submit button that shows progress: generating and committing takes a few seconds. */
-export function SubmitButton({ children, busy = "Working…", name, value }: { children: ReactNode; busy?: string; name?: string; value?: string }) {
+export function SubmitButton({ children, busy = "Working…", name, value, className = "" }: { children: ReactNode; busy?: string; name?: string; value?: string; className?: string }) {
   const nav = useNavigation();
   const pending = nav.state === "submitting" && (!name || nav.formData?.get(name) === value);
   return (
-    <button type="submit" className="admin-button" name={name} value={value} disabled={nav.state === "submitting"}>
+    <button type="submit" className={`admin-button ${className}`.trim()} name={name} value={value} disabled={nav.state === "submitting"}>
       {pending ? busy : children}
     </button>
   );

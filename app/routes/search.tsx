@@ -1,4 +1,4 @@
-import { Link, redirect } from "react-router";
+import { Form, Link, redirect } from "react-router";
 import type { Route } from "./+types/search";
 import { ArticleHeader } from "../components/wiki";
 import { getUser, OWNER, search } from "../lib/db.server";
@@ -42,9 +42,14 @@ export default function Search({ loaderData }: Route.ComponentProps) {
   const { q, groups, total } = loaderData;
   return (
     <article className="article">
-      <ArticleHeader title="Search results" />
+      <ArticleHeader title={q ? "Search results" : "Search"} />
+      {/* Phones only: there the header has no search box. */}
+      <Form key={q} className="search search-page" method="get" action="/search" role="search">
+        <input type="search" name="q" aria-label="Search duckenclaw wiki" placeholder="Game, mechanic or enemy" defaultValue={q} autoComplete="off" autoFocus={!q} enterKeyHint="search" />
+        <button type="submit">Search</button>
+      </Form>
       {!q ? (
-        <p>Type a game, mechanic or enemy name into the search box at the top of the page.</p>
+        <p>Type a game, mechanic or enemy name into the search box.</p>
       ) : total === 0 ? (
         <p>
           There were no results matching “<b>{q}</b>”. Try a shorter word, or browse <Link to="/mechanics">all mechanics</Link>.

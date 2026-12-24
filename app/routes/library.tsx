@@ -89,6 +89,7 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 export default function Library({ loaderData }: Route.ComponentProps) {
   const { games, playing, stats, total, counts, platforms, genres, tags, filters } = loaderData;
   const submit = useSubmit();
+  const active = [filters.platform, filters.genre, filters.tag, filters.sort !== "status"].filter(Boolean).length;
 
   const tabHref = (status: string, extra: Record<string, string> = {}) => {
     const params = new URLSearchParams();
@@ -132,45 +133,51 @@ export default function Library({ loaderData }: Route.ComponentProps) {
           <span>Search</span>
           <input type="search" name="q" defaultValue={filters.q} placeholder="Game title" />
         </label>
-        <label className="field">
-          <span>Platform</span>
-          <select name="platform" defaultValue={filters.platform}>
-            <option value="">Any</option>
-            {platforms.map((p) => (
-              <option key={p}>{p}</option>
-            ))}
-          </select>
+        <input id="more-filters" type="checkbox" className="fold-switch" defaultChecked={active > 0} />
+        <label htmlFor="more-filters" className="fold-label">
+          Filters{active > 0 && ` (${active})`}
         </label>
-        <label className="field">
-          <span>Genre</span>
-          <select name="genre" defaultValue={filters.genre}>
-            <option value="">Any</option>
-            {genres.map((g) => (
-              <option key={g}>{g}</option>
-            ))}
-          </select>
-        </label>
-        {tags.length > 0 && (
+        <div className="fold filter-fields">
           <label className="field">
-            <span>Steam tag</span>
-            <select name="tag" defaultValue={filters.tag}>
+            <span>Platform</span>
+            <select name="platform" defaultValue={filters.platform}>
               <option value="">Any</option>
-              {tags.map((t) => (
-                <option key={t}>{t}</option>
+              {platforms.map((p) => (
+                <option key={p}>{p}</option>
               ))}
             </select>
           </label>
-        )}
-        <label className="field">
-          <span>Sort</span>
-          <select name="sort" defaultValue={filters.sort}>
-            {Object.entries(SORTS).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+          <label className="field">
+            <span>Genre</span>
+            <select name="genre" defaultValue={filters.genre}>
+              <option value="">Any</option>
+              {genres.map((g) => (
+                <option key={g}>{g}</option>
+              ))}
+            </select>
+          </label>
+          {tags.length > 0 && (
+            <label className="field">
+              <span>Steam tag</span>
+              <select name="tag" defaultValue={filters.tag}>
+                <option value="">Any</option>
+                {tags.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className="field">
+            <span>Sort</span>
+            <select name="sort" defaultValue={filters.sort}>
+              {Object.entries(SORTS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
         <button className="button" type="submit">
           Apply
         </button>
@@ -198,7 +205,11 @@ export default function Library({ loaderData }: Route.ComponentProps) {
               </span>
             )}
           </p>
-          <div className="stats-grid">
+          <input id="more-stats" type="checkbox" className="fold-switch" />
+          <label htmlFor="more-stats" className="fold-label">
+            By genre, platform, studio and publisher
+          </label>
+          <div className="stats-grid fold">
             <StatTable title="Genre" rows={stats.byGenre} href={(name) => tabHref("finished", { genre: name })} />
             <StatTable title="Platform" rows={stats.byPlatform} href={(name) => tabHref("finished", { platform: name })} />
             <StatTable title="Studio" rows={stats.byStudio} />

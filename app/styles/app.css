@@ -221,8 +221,31 @@ img {
   padding: 20px 16px 40px;
 }
 
+/* Also a popover, for phones: here it's a plain column. */
 .sidebar {
+  position: static;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
   font-size: 14px;
+}
+
+/* Things phones show differently (mobile.css) */
+.tabbar,
+.search-page,
+.fold-switch,
+.fold-label {
+  display: none;
+}
+
+.filter-fields {
+  display: contents;
 }
 
 .portlet + .portlet {
@@ -263,36 +286,6 @@ img {
   background: var(--surface);
 }
 
-@media (max-width: 860px) {
-  .shell {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 12px 8px 32px;
-  }
-  .sidebar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 20px;
-  }
-  .portlet + .portlet {
-    margin-top: 0;
-  }
-  .portlet:not(:first-child) {
-    display: none;
-  }
-  .portlet h2 {
-    display: none;
-  }
-  .portlet ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 2px 16px;
-  }
-  .content {
-    padding: 16px;
-  }
-}
-
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -330,6 +323,33 @@ img {
   font-size: 2em;
   font-weight: 400;
   line-height: 1.3;
+}
+
+/* The title's rule belongs to the row, so it also runs under the edit button. */
+.heading-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.heading-row .first-heading {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+  overflow-wrap: break-word;
+}
+
+.edit-button {
+  flex: none;
+  margin-bottom: 6px;
+  padding: 3px 14px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface-head);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .tagline {
@@ -499,17 +519,6 @@ img {
   width: auto;
   background: var(--surface-head);
   text-align: center;
-}
-
-@media (max-width: 720px) {
-  .infobox {
-    float: none;
-    width: 100%;
-    margin: 0 0 16px;
-  }
-  .infobox-image .cover-hero {
-    width: 150px;
-  }
 }
 
 /* ── Contents box ────────────────────────────── */

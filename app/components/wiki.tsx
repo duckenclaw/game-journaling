@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment, useId, type ReactNode } from "react";
 import { Link } from "react-router";
 
 // The pieces that make a page read as a wiki article: title block, infobox, contents box,
@@ -17,7 +17,18 @@ export interface Crumb {
   to: string;
 }
 
-export function ArticleHeader({ title, crumbs = [], kicker }: { title: string; crumbs?: Crumb[]; kicker?: ReactNode }) {
+export function ArticleHeader({
+  title,
+  crumbs = [],
+  kicker,
+  edit,
+}: {
+  title: string;
+  crumbs?: Crumb[];
+  kicker?: ReactNode;
+  /** Where to edit this page, for people who may. */
+  edit?: { to: string; label: string } | null;
+}) {
   return (
     <header className="article-head">
       {crumbs.length > 0 && (
@@ -30,9 +41,17 @@ export function ArticleHeader({ title, crumbs = [], kicker }: { title: string; c
           ))}
         </nav>
       )}
-      <h1 className="first-heading">{title}</h1>
+      <div className="heading-row">
+        <h1 className="first-heading">{title}</h1>
+        {edit && (
+          <Link className="edit-button" to={edit.to}>
+            {edit.label}
+          </Link>
+        )}
+      </div>
       <p className="tagline">
-        From duckenclaw wiki{kicker && <> · {kicker}</>}
+        <span className="tagline-site">From duckenclaw wiki{kicker && " · "}</span>
+        {kicker}
       </p>
     </header>
   );
@@ -55,8 +74,10 @@ export function Infobox({
 }) {
   const show = (r: InfoboxRow[]) =>
     r.filter(([, v]) => v != null && v !== false && v !== "" && !(Array.isArray(v) && !v.length));
+  const more = sections.filter((s) => show(s.rows).length);
+  const id = useId();
   return (
-    <aside className="infobox" aria-label={`${title} summary`}>
+    <aside className={image ? "infobox infobox-pictured" : "infobox"} aria-label={`${title} summary`}>
       <div className="infobox-title">{title}</div>
       {image && <div className="infobox-image">{image}</div>}
       {caption && <div className="infobox-caption">{caption}</div>}
@@ -68,25 +89,36 @@ export function Infobox({
               <td>{value}</td>
             </tr>
           ))}
-          {sections.map((s) =>
-            show(s.rows).length ? (
-              <Fragment key={s.title}>
-                <tr>
-                  <th colSpan={2} className="infobox-section">
-                    {s.title}
-                  </th>
-                </tr>
-                {show(s.rows).map(([label, value]) => (
-                  <tr key={label}>
-                    <th scope="row">{label}</th>
-                    <td>{value}</td>
-                  </tr>
-                ))}
-              </Fragment>
-            ) : null,
-          )}
         </tbody>
       </table>
+      {more.length > 0 && (
+        <>
+          {/* Phones start with these rows folded; elsewhere the switch is hidden. */}
+          <input id={id} type="checkbox" className="fold-switch" />
+          <label htmlFor={id} className="fold-label">
+            Details
+          </label>
+          <table className="fold">
+            <tbody>
+              {more.map((s) => (
+                <Fragment key={s.title}>
+                  <tr>
+                    <th colSpan={2} className="infobox-section">
+                      {s.title}
+                    </th>
+                  </tr>
+                  {show(s.rows).map(([label, value]) => (
+                    <tr key={label}>
+                      <th scope="row">{label}</th>
+                      <td>{value}</td>
+                    </tr>
+                  ))}
+                </Fragment>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
     </aside>
   );
 }
@@ -153,7 +185,16 @@ export function CategoryBar({ links }: { links: Crumb[] }) {
   );
 }
 
-export function LastEdited({ at, source }: { at: string | Date | null | undefined; source?: { edit: string; history: string } | null }) {
+export function LastEdited({
+  at,
+  source,
+  editHere,
+}: {
+  at: string | Date | null | undefined;
+  source?: { edit: string; history: string } | null;
+  /** The site's own editor, for people who may use it. */
+  editHere?: string | null;
+}) {
   if (!at) return null;
   const date = new Date(at);
   return (
@@ -163,6 +204,13 @@ export function LastEdited({ at, source }: { at: string | Date | null | undefine
         {date.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
       </time>
       .
+      {editHere && (
+        <>
+          {" "}
+          <Link to={editHere}>Edit this page</Link>
+          {source && " ·"}
+        </>
+      )}
       {source && (
         <>
           {" "}

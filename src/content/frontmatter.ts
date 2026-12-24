@@ -30,3 +30,30 @@ export function parseFrontmatter(raw: string): Frontmatter {
 export function readFrontmatter(filePath: string): Frontmatter {
   return parseFrontmatter(fs.readFileSync(filePath, "utf-8"));
 }
+
+/**
+ * Replace fields in a file's header and leave every other line as it is. Each field comes with its
+ * complete lines, or none to remove it. New fields go after the one before them in the map, the
+ * first after `after`, or else at the end.
+ */
+export function replaceHeaderFields(file: string, fields: Map<string, string[]>, after?: string[]): string {
+  const end = file.search(/\n---[ \t]*(\r?\n|$)/);
+  if (!file.startsWith("---") || end < 0) throw new Error("no header");
+  const eol = file.slice(0, end + 1).includes("\r\n") ? "\r\n" : "\n";
+  // Each block is a field with the lines that continue it (lists, folded text).
+  const blocks: string[][] = [];
+  for (const line of file.slice(0, end).replace(/\r$/, "").split(/\r?\n/)) {
+    if (blocks.length > 1 && /^(\s|-\s|-$|$)/.test(line)) blocks.at(-1)!.push(line);
+    else blocks.push([line]);
+  }
+  const find = (key: string) => blocks.findIndex((b) => b[0].startsWith(`${key}:`));
+
+  let previous = after?.find((key) => find(key) >= 0);
+  for (const [key, lines] of fields) {
+    const at = find(key);
+    if (at >= 0) blocks.splice(at, 1, ...(lines.length ? [lines] : []));
+    else if (lines.length) blocks.splice(previous ? find(previous) + 1 : blocks.length, 0, lines);
+    if (lines.length) previous = key;
+  }
+  return blocks.flat().join(eol) + (eol === "\r\n" ? "\r" : "") + file.slice(end);
+}
