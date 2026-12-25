@@ -1,6 +1,6 @@
 import { Form, redirect, useActionData } from "react-router";
 import type { Route } from "./+types/new-entity";
-import { requireAdmin } from "../../lib/auth.server";
+import { commitAuthor, requireAdmin } from "../../lib/auth.server";
 import { getPickLists } from "../../lib/admin.server";
 import { commit, freshen, StagedIO } from "../../lib/content.server";
 import { categoryLabel, ENTITY_KINDS } from "../../lib/format";
@@ -21,7 +21,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  await requireAdmin(request);
+  const viewer = await requireAdmin(request);
   const form = await request.formData();
   const kind = field(form, "kind") as EntityKindName;
   const title = field(form, "title");
@@ -42,7 +42,7 @@ export async function action({ request }: Route.ActionArgs) {
     if (io.read(path) != null) return { error: `${path} already exists.` };
     io.write(path, entityFileContent({ kind, title, gameSlug, mechanics, variantOf, description: field(form, "description") }, io));
 
-    await commit(io, `Add ${kind} ${title} (${gameSlug})`);
+    await commit(io, `Add ${kind} ${title} (${gameSlug})`, await commitAuthor(viewer));
     return redirect(`/games/${encodeURIComponent(gameSlug)}/${encodeURIComponent(toSlug(title))}`);
   } catch (err) {
     return { error: `Couldn't create the page: ${err instanceof Error ? err.message : err}` };

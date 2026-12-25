@@ -102,9 +102,10 @@ Sync is more forgiving, so one bad file never breaks the site.
 
 ### On the site
 
-Logged in at `/admin`, every game, mechanic and enemy page has **Edit this page** at the bottom, and a
-mechanic without a page has **Write it**. Details are a form, the text is markdown with a live preview,
-and `[[` suggests pages to link to.
+Signed in, every game, mechanic and enemy page has **Edit** at the top, and a mechanic without a page has
+**Write it**. Details are a form, the text is markdown with a live preview, and `[[` suggests pages to
+link to. What saving does depends on [who you are](#people): it publishes the page, or it sends a
+[proposal](#proposals).
 
 On a phone the editor fills the screen, with tabs for the text, the preview and the details. Unsaved
 text is kept in the browser until you save or discard it, so a closed tab or a lost connection
@@ -113,6 +114,35 @@ doesn't lose it.
 Saving runs [the check](#the-check), then commits to the pages repo. Only the lines you changed are
 rewritten. If someone else changed the page in the meantime, nothing is saved: you see their version and
 decide. Renaming, deleting and the fields that aren't in the form are still done in the file.
+
+### Proposals
+
+An edit by somebody new becomes a pull request on the pages repo, made by the wiki's GitHub App and
+credited to them. They can follow, change or withdraw it under **Contribute**, and have five waiting at
+once. **Contribute** is also where they start a page for a new mechanic.
+
+**Review** in `/admin` lists what is waiting. A proposal shows what changes and the page as it would look:
+
+- **Publish** merges exactly the version on the screen. It is refused if the proposal or the page changed
+  since, or if the check finds a mistake.
+- **Edit** lets you fix something first, and brings a proposal up to date when the page has moved on.
+- **Send back** asks for a change, or declines with a reason. The message is also posted on GitHub.
+
+You can do the same on GitHub; the site notices. Pull requests that people make on GitHub themselves are
+linked from the queue and handled there.
+
+### People
+
+**People** in `/admin` lists everyone who has signed in, with their role:
+
+| Role | Can |
+|---|---|
+| New | send proposals; everyone starts here |
+| Trusted | publish edits directly |
+| Maintainer | also review, and use `/admin` |
+| Blocked | read |
+
+Only the owner chooses maintainers, and only the owner sees the pages for the game list and Steam.
 
 ### Files
 
@@ -150,12 +180,13 @@ in `STEAM_SKIP`, separated by commas.
 
 ### Admin page
 
-`/admin` (needs `ADMIN_PASSWORD` and `SESSION_SECRET`; without them it doesn't exist):
+`/admin`, for maintainers, or with `ADMIN_PASSWORD` (it needs `SESSION_SECRET` either way):
 
 - **Add game**: search IGDB or BoardGameGeek, pick a result, set status and platform. It
   writes the game, studio and publisher files and puts the game on the list. Using an existing
   name refreshes that game, sets its status and platform, and keeps its review and notes.
 - **New mechanic** and **New enemy / obstacle**: create files from the templates.
+- **Review** and **People**, see [above](#proposals).
 - **Pull & sync now**, plus the last sync's warnings.
 
 With GitHub configured, every change is one commit on `main` and the site updates right away. Without it (local dev), files are written to
@@ -214,7 +245,8 @@ Service variables:
 | Variable | Value |
 |---|---|
 | `DATABASE_URL` | from the Postgres plugin |
-| `GITHUB_TOKEN` | fine-grained token: only the pages repo, *Contents* read and write |
+| `GITHUB_APP_ID`, `GITHUB_APP_PRIVATE_KEY` | the App that commits to the pages repo, see below |
+| `GITHUB_TOKEN` | only without the App: fine-grained token for the pages repo, *Contents* read and write. No proposals then |
 | `GITHUB_REPO`, `GITHUB_BRANCH` | `duckenclaw/game-wiki`, `main` |
 | `GITHUB_WEBHOOK_SECRET` | random string, the same as in the webhook below |
 | `CONTENT_DIR` | `/tmp/content` |
@@ -230,26 +262,35 @@ Service variables:
 
 Webhook: in the pages repo on GitHub, *Settings → Webhooks → Add webhook*. Payload URL
 `https://wiki.duckenclaw.eu/hooks/github`, content type `application/json`, the secret above,
-*Just the push event*.
+*Let me select individual events*: **Pushes** and **Pull requests**.
 
-### GitHub sign-in
+### The GitHub App
 
-People sign in through a GitHub App, which only tells the site who they are. Without the two
-`GITHUB_CLIENT_*` variables sign-in is off and hidden. To register the app, go to GitHub
-*Settings → Developer settings → GitHub Apps → New GitHub App*:
+One GitHub App does two things: people sign in through it, which only tells the site who they are, and it
+commits to the pages repo. Each part is off and hidden until its variables are set. To register the app,
+go to GitHub *Settings → Developer settings → GitHub Apps → New GitHub App*:
 
 - **Homepage URL**: `https://wiki.duckenclaw.eu`
 - **Callback URL**: `https://wiki.duckenclaw.eu/auth/callback/github`, and with *Add callback URL*
   also `http://localhost:5173/auth/callback/github` to try it locally. Leave wildcard matching off.
 - **Webhook**: untick *Active*
-- **Permissions**: none
+- **Repository permissions**: *Contents* and *Pull requests*, both read and write
 - **Where can this GitHub App be installed?**: *Any account*. With *Only on this account*, nobody
   else can sign in.
 
-Then copy the client id, generate a client secret, and set both.
+For signing in, copy the client id, generate a client secret, and set `GITHUB_CLIENT_ID`,
+`GITHUB_CLIENT_SECRET` and `WIKI_OWNER_GITHUB_ID`.
 
-Everyone starts with the role `new` and can only read for now; the owner is `maintainer`, which opens
-`/admin` and the editor. Roles are in `users.role`.
+For commits and proposals, in this order:
+
+1. *Install App*: on your account, *Only select repositories*, the pages repo.
+2. In the pages repo, *Settings → Rules → Rulesets → Protect main → Bypass list*: add the App, *Always*.
+   Without this GitHub refuses everything the site publishes, since `main` wants an approved pull request.
+3. On the App's page, *Generate a private key*. Set `GITHUB_APP_ID` to the App ID, and
+   `GITHUB_APP_PRIVATE_KEY` to the text of the downloaded `.pem` file. Then delete the file.
+4. In the pages repo's webhook, add the *Pull requests* event.
+
+Once that works, remove `GITHUB_TOKEN`.
 
 If GitHub can't be reached at boot, the server starts anyway with what is in the database. A sync
 never runs against an empty folder.

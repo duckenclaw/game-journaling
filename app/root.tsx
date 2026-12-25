@@ -17,18 +17,22 @@ import {
 import type { Route } from "./+types/root";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
 import { useNonce } from "./lib/nonce";
-import { getViewer, signInEnabled } from "./lib/auth.server";
+import { getViewer, proposalsEnabled, signInEnabled } from "./lib/auth.server";
 import { contributeUrl } from "./lib/repo.server";
+import { db } from "../src/db/index.js";
+import { countOpen } from "../src/proposals/proposals.js";
 import "./styles/app.css";
 import "./styles/mobile.css";
 
 const OWNER = "sen";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { account, admin } = await getViewer(request);
+  const { account, admin, edit } = await getViewer(request);
   return {
     contributeUrl: contributeUrl(),
     admin,
+    contributes: !admin && edit != null && proposalsEnabled(),
+    waiting: admin && proposalsEnabled() ? await countOpen(db) : 0,
     signedInAs: account ? { login: account.login, blocked: account.role === "blocked" } : null,
     signIn: signInEnabled(),
   };
@@ -121,7 +125,20 @@ function Sidebar({ root }: { root?: RootData }) {
               <Link to="/admin/entities/new">New enemy</Link>
             </li>
             <li>
+              <Link to="/admin/review">Review{root.waiting > 0 && ` (${root.waiting})`}</Link>
+            </li>
+            <li>
               <Link to="/admin">Admin</Link>
+            </li>
+          </ul>
+        </div>
+      )}
+      {root?.contributes && (
+        <div className="portlet portlet-write">
+          <h2>Write</h2>
+          <ul>
+            <li>
+              <Link to="/proposals">Contribute</Link>
             </li>
           </ul>
         </div>
@@ -292,7 +309,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     status === 404
       ? ["Page not found", "There is currently no text on this page. You can search for its title or go back to the main page."]
       : status === 403
-        ? ["Not open to you yet", "Only maintainers can edit on the site for now. You can suggest changes on GitHub, with the link at the bottom of the page."]
+        ? ["Not open to you", "Your account can't use this part of the wiki. You can suggest changes on GitHub, with the link at the bottom of the page."]
         : ["Something broke", "The page failed to load. Try again in a moment."];
   return (
     <article className="article">

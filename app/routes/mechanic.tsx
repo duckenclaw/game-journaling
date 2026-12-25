@@ -3,7 +3,7 @@ import type { Route } from "./+types/mechanic";
 import { Cover } from "../components/Cover";
 import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited, Toc } from "../components/wiki";
 import { mechanics as mechanicsTable } from "../../src/db/schema.js";
-import { isAdmin } from "../lib/auth.server";
+import { getViewer, offerEdit } from "../lib/auth.server";
 import { getLinkIndex, getMechanic, renamedTo } from "../lib/db.server";
 import { categoryLabel, releaseYear } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
@@ -20,7 +20,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const { mechanic, related, games, usedBy } = result;
 
   return {
-    editHere: (await isAdmin(request)) ? `/edit/mechanics/${encodeURIComponent(mechanic.slug)}` : null,
+    editHere: offerEdit(await getViewer(request)) ? `/edit/mechanics/${encodeURIComponent(mechanic.slug)}` : null,
     mechanic: {
       title: mechanic.title,
       category: mechanic.category,

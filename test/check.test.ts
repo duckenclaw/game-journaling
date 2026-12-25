@@ -135,7 +135,7 @@ test("the server takes only plain files from GitHub, and leaves a clone alone", 
       ? new Response(fs.readFileSync(path.join(work, "t.tgz")))
       : new Response(JSON.stringify({ object: { sha: "abc" } }))) as typeof fetch;
 
-  const cfg = { token: "t", repo: "o/r", branch: "main" };
+  const cfg = { token: async () => "t", repo: "o/r", branch: "main" };
   const dir = path.join(work, "content");
   assert.equal(await downloadContent(cfg, dir), "abc");
   assert.deepEqual(fs.readdirSync(path.join(dir, "lib/games")), ["Neva.md"]);

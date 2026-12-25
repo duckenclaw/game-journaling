@@ -91,7 +91,7 @@ function fakeGitHub(first: Record<string, string>, afterPush: Record<string, str
   return writes;
 }
 
-const cfg = { token: "t", repo: "o/r", branch: "main" };
+const cfg = { token: async () => "t", repo: "o/r", branch: "main" };
 const edit = [{ path: "lib/a.md", content: "mine", base: "original" }];
 
 test("a push to another file doesn't block a save", async () => {

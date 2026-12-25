@@ -1,6 +1,6 @@
 import { Form, redirect, useActionData } from "react-router";
 import type { Route } from "./+types/new-game";
-import { requireAdmin } from "../../lib/auth.server";
+import { commitAuthor, requireAdmin } from "../../lib/auth.server";
 import { commit, freshen, StagedIO } from "../../lib/content.server";
 import { STATUS_LABELS, STATUSES } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, field, SubmitButton } from "../../admin/ui";
@@ -33,14 +33,14 @@ interface Candidate {
 }
 
 export async function loader({ request }: Route.LoaderArgs) {
-  await requireAdmin(request);
+  const { owner: ownList } = await requireAdmin(request);
   const params = new URL(request.url).searchParams;
   const q = params.get("find")?.trim() ?? "";
   const source: Source = params.get("source") === "bgg" ? "bgg" : "igdb";
-  if (!q) return { q, source, candidates: [] as Candidate[], existing: null, error: null };
+  if (!q) return { ownList, q, source, candidates: [] as Candidate[], existing: null, error: null };
 
   // A game already on the list keeps its status and platform unless changed here.
-  const owner = await getUser(OWNER);
+  const owner = ownList ? await getUser(OWNER) : null;
   const entry = owner && (await getEntry(db, owner.id, toSlug(q)))?.entry;
   const existing = entry ? { status: entry.status, platform: entry.platform } : null;
   try {
@@ -64,15 +64,15 @@ export async function loader({ request }: Route.LoaderArgs) {
             detail: [t.type === "rpgitem" ? "RPG book" : "Board game", t.year ?? "—", `${t.usersRated} ratings`].join(" · "),
             image: t.thumbnail ?? t.image,
           }));
-    return { q, source, candidates, existing, error: null };
+    return { ownList, q, source, candidates, existing, error: null };
   } catch (err) {
     const hint = source === "igdb" ? "Check TWITCH_CLIENT_ID/SECRET." : "Check BGG_TOKEN.";
-    return { q, source, candidates: [] as Candidate[], existing, error: `Search failed: ${err instanceof Error ? err.message : err}. ${hint}` };
+    return { ownList, q, source, candidates: [] as Candidate[], existing, error: `Search failed: ${err instanceof Error ? err.message : err}. ${hint}` };
   }
 }
 
 export async function action({ request }: Route.ActionArgs) {
-  await requireAdmin(request);
+  const viewer = await requireAdmin(request);
   const form = await request.formData();
   const source: Source = field(form, "source") === "bgg" ? "bgg" : "igdb";
   const pick = field(form, "pick");
@@ -81,7 +81,8 @@ export async function action({ request }: Route.ActionArgs) {
   const platform = field(form, "platform") || (source === "bgg" ? "Tabletop" : "PC");
 
   if (!listName) return { error: "The name is required: it names the file." };
-  if (!(STATUSES as readonly string[]).includes(status)) return { error: "Pick a status." };
+  // The list is the owner's; other maintainers only make the page.
+  if (viewer.owner && !(STATUSES as readonly string[]).includes(status)) return { error: "Pick a status." };
   if (!pick) return { error: "Pick a search result (or “No match”)." };
 
   try {
@@ -101,7 +102,8 @@ export async function action({ request }: Route.ActionArgs) {
       writeTabletopFiles(slug, thing, io);
     }
 
-    await commit(io, `Add ${listName} (${source === "igdb" ? "IGDB" : "BGG"})`);
+    await commit(io, `Add ${listName} (${source === "igdb" ? "IGDB" : "BGG"})`, await commitAuthor(viewer));
+    if (!viewer.owner) return redirect(`/games/${encodeURIComponent(slug)}`);
     const owner = await getUser(OWNER);
     const saved = owner && (await getEntry(db, owner.id, slug));
     if (!saved) return { error: "The page was written, but the last sync didn't load it, so it isn't on your list yet. See the errors on the dashboard." };
@@ -113,7 +115,7 @@ export async function action({ request }: Route.ActionArgs) {
 }
 
 export default function NewGame({ loaderData }: Route.ComponentProps) {
-  const { q, source, candidates, existing, error } = loaderData;
+  const { q, source, candidates, existing, error, ownList } = loaderData;
   const result = useActionData<typeof action>();
 
   return (
@@ -178,22 +180,24 @@ export default function NewGame({ loaderData }: Route.ComponentProps) {
               <span className="admin-hint">The file is named after it. Use an existing game's name to refresh it; written sections are kept.</span>
             </label>
           </div>
-          <div className="admin-row">
-            <label className="admin-field">
-              Status
-              <select name="status" defaultValue={existing?.status ?? "not started"}>
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {STATUS_LABELS[s]} ({s})
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="admin-field">
-              Platform
-              <input name="platform" defaultValue={existing?.platform ?? (source === "bgg" ? "Tabletop" : "PC")} />
-            </label>
-          </div>
+          {ownList && (
+            <div className="admin-row">
+              <label className="admin-field">
+                Status
+                <select name="status" defaultValue={existing?.status ?? "not started"}>
+                  {STATUSES.map((s) => (
+                    <option key={s} value={s}>
+                      {STATUS_LABELS[s]} ({s})
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="admin-field">
+                Platform
+                <input name="platform" defaultValue={existing?.platform ?? (source === "bgg" ? "Tabletop" : "PC")} />
+              </label>
+            </div>
+          )}
           <ErrorNote error={result?.error} />
           <SubmitButton busy="Generating and committing…">Save game</SubmitButton>
         </Form>

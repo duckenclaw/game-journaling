@@ -16,6 +16,8 @@ export function AdminShell({ title, children }: { title: string; children: React
     <div className="admin">
       <nav className="admin-nav" aria-label="Admin">
         <Link to="/admin">Dashboard</Link>
+        <Link to="/admin/review">Review</Link>
+        <Link to="/admin/people">People</Link>
         <Link to="/admin/games/new">Add game</Link>
         <Link to="/admin/mechanics/new">New mechanic</Link>
         <Link to="/admin/entities/new">New enemy / obstacle</Link>

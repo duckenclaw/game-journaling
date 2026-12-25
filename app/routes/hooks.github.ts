@@ -1,9 +1,14 @@
 import crypto from "node:crypto";
 import { data } from "react-router";
 import type { Route } from "./+types/hooks.github";
+import { proposalsEnabled } from "../lib/auth.server";
 import { freshen } from "../lib/content.server";
+import { githubConfig } from "../../src/content/github.js";
+import { db } from "../../src/db/index.js";
+import { refreshProposals } from "../../src/proposals/proposals.js";
 
-// GitHub push webhook: content pushed to GitHub reaches the site without a redeploy.
+// GitHub webhook. A push: new content reaches the site without a redeploy. A pull request: proposals
+// that were merged, closed or changed on GitHub are up to date here too.
 // Configure it on the repo with content type application/json and GITHUB_WEBHOOK_SECRET.
 
 function validSignature(body: string, header: string | null, secret: string): boolean {
@@ -30,6 +35,10 @@ export async function action({ request }: Route.ActionArgs) {
 
   const event = request.headers.get("X-GitHub-Event");
   if (event === "ping") return data("pong", { status: 200 });
+  if (event === "pull_request" && proposalsEnabled()) {
+    refreshProposals(db, githubConfig()!).catch((err) => console.error(`[webhook] proposals: ${err}`));
+    return data("Refreshing", { status: 202 });
+  }
   if (event !== "push") return data("Ignored", { status: 202 });
 
   const push = JSON.parse(body) as PushEvent;
