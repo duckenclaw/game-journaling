@@ -47,6 +47,17 @@ export function releaseYear(release: string | null): string | null {
   return release?.slice(0, 4) ?? null;
 }
 
+/** "19 Nov 2026" for a YYYY-MM-DD date. */
+export function formatDay(date: string): string {
+  return new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** "28 Dec 2026, 14:03 UTC" for a moment. The same on the server and in the browser. */
+export function formatMoment(iso: string): string {
+  const time = new Date(iso).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "UTC" });
+  return `${formatDay(iso.slice(0, 10))}, ${time} UTC`;
+}
+
 /** "45 min", "9.5 h", "1,204 h" for time actually played. Null when there is none. */
 export function formatPlaytime(minutes: number | null | undefined): string | null {
   if (!minutes) return null;

@@ -1,4 +1,4 @@
-import crypto from "node:crypto";
+import { signJwt } from "../jwt.js";
 
 // The wiki's GitHub App commits under its own name, only to the pages repo. It proves who it is with
 // its private key and gets a token that works for an hour.
@@ -18,11 +18,9 @@ export function readPrivateKey(value: string): string {
 }
 
 function appJwt({ appId, privateKey }: AppCredentials, now: number): string {
-  const part = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
   const seconds = Math.floor(now / 1000);
   // GitHub's advice: a minute in the past, in case the clocks differ. At most ten minutes long.
-  const unsigned = `${part({ alg: "RS256", typ: "JWT" })}.${part({ iat: seconds - 60, exp: seconds + 540, iss: appId })}`;
-  return `${unsigned}.${crypto.sign("RSA-SHA256", Buffer.from(unsigned), privateKey).toString("base64url")}`;
+  return signJwt({ iat: seconds - 60, exp: seconds + 540, iss: appId }, privateKey);
 }
 
 /** Gives out the App's token for one repo, and gets a new one when it is about to run out. */

@@ -1,6 +1,7 @@
 import { Form, redirect, useActionData } from "react-router";
 import type { Route } from "./+types/new-game";
 import { commitAuthor, requireAdmin } from "../../lib/auth.server";
+import { listChanged } from "../../lib/calendar.server";
 import { commit, freshen, StagedIO } from "../../lib/content.server";
 import { STATUS_LABELS, STATUSES } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, field, SubmitButton } from "../../admin/ui";
@@ -108,6 +109,7 @@ export async function action({ request }: Route.ActionArgs) {
     const saved = owner && (await getEntry(db, owner.id, slug));
     if (!saved) return { error: "The page was written, but the last sync didn't load it, so it isn't on your list yet. See the errors on the dashboard." };
     await setEntryFields(db, owner.id, saved.game.id, { status: status as GameStatus, platform });
+    listChanged(status === "not started" ? slug : undefined);
     return redirect(`/games/${encodeURIComponent(slug)}`);
   } catch (err) {
     return { error: `Couldn't write the game: ${err instanceof Error ? err.message : err}` };
