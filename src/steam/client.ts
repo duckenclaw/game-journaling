@@ -16,6 +16,8 @@ async function steam<T>(method: string, params: Record<string, string>): Promise
 export interface SteamApp {
   appId: number;
   name: string;
+  /** Time played on this account. */
+  minutes: number;
 }
 
 /** The profile to import from: the 17-digit STEAM_ID. */
@@ -36,7 +38,7 @@ export function skippedApps(): Set<number> {
 
 /** Games on the account, without the skipped ones. Steam answers with nothing at all when the profile hides them. */
 export async function fetchOwned(steamid: string): Promise<SteamApp[]> {
-  const { games } = await steam<{ games?: { appid: number; name?: string }[] }>("IPlayerService/GetOwnedGames", {
+  const { games } = await steam<{ games?: { appid: number; name?: string; playtime_forever?: number }[] }>("IPlayerService/GetOwnedGames", {
     steamid,
     include_appinfo: "true",
     include_played_free_games: "true",
@@ -44,7 +46,7 @@ export async function fetchOwned(steamid: string): Promise<SteamApp[]> {
   });
   if (!games?.length) throw new Error('Steam returned no games. Set "Game details" to public in the profile\'s privacy settings');
   const skip = skippedApps();
-  return games.filter((g) => !skip.has(g.appid)).map((g) => ({ appId: g.appid, name: g.name ?? `App ${g.appid}` }));
+  return games.filter((g) => !skip.has(g.appid)).map((g) => ({ appId: g.appid, name: g.name ?? `App ${g.appid}`, minutes: g.playtime_forever ?? 0 }));
 }
 
 export async function fetchWishlist(steamid: string): Promise<number[]> {

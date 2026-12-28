@@ -15,6 +15,7 @@ import {
   type ShouldRevalidateFunctionArgs,
 } from "react-router";
 import type { Route } from "./+types/root";
+import { SignOut } from "./components/SignOut";
 import { CATEGORY_LABELS, MECHANIC_CATEGORIES, STATUS_LABELS, STATUSES } from "./lib/format";
 import { useNonce } from "./lib/nonce";
 import { getViewer, proposalsEnabled, signInEnabled } from "./lib/auth.server";
@@ -75,7 +76,7 @@ function AccountMenu({ signedInAs, admin, signIn }: Pick<RootData, "signedInAs" 
   if (!signedInAs && !admin && !signIn) return null;
   const next = pathname === "/sign-in" ? "" : `?next=${encodeURIComponent(pathname + search)}`;
   return (
-    <div className="portlet">
+    <div className="portlet portlet-account">
       <h2>Account</h2>
       <ul>
         {signedInAs && (
@@ -86,11 +87,7 @@ function AccountMenu({ signedInAs, admin, signIn }: Pick<RootData, "signedInAs" 
         )}
         <li>
           {signedInAs || admin ? (
-            <Form method="post" action="/sign-out">
-              <button type="submit" className="link-button">
-                Sign out
-              </button>
-            </Form>
+            <SignOut buttonClass="link-button" />
           ) : (
             <Link to={`/sign-in${next}`} rel="nofollow">
               Sign in
@@ -164,8 +161,7 @@ function Sidebar({ root }: { root?: RootData }) {
           </li>
         </ul>
       </div>
-      {root && <AccountMenu {...root} />}
-      <div className="portlet">
+      <div className="portlet portlet-browse">
         <h2>Mechanics</h2>
         <ul>
           {MECHANIC_CATEGORIES.map((c) => (
@@ -175,7 +171,7 @@ function Sidebar({ root }: { root?: RootData }) {
           ))}
         </ul>
       </div>
-      <div className="portlet">
+      <div className="portlet portlet-browse">
         <h2>Library</h2>
         <ul>
           {STATUSES.map((s) => (
@@ -185,6 +181,7 @@ function Sidebar({ root }: { root?: RootData }) {
           ))}
         </ul>
       </div>
+      {root && <AccountMenu {...root} />}
     </nav>
   );
 }

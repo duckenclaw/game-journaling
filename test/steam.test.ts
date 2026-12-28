@@ -89,7 +89,7 @@ before(async () => {
 });
 
 test("the list gains new games, and what was already said stays", async () => {
-  const owned = [1, 2, 3, 99].map((appId) => ({ appId, name: `App ${appId}` }));
+  const owned = [1, 2, 3, 99].map((appId) => ({ appId, name: `App ${appId}`, minutes: 0 }));
   const plan = await planList(db, me, owned, [4, 5, 3, 98]);
   assert.deepEqual(plan.changes.map((c) => [c.slug, c.from, c.to]), [
     ["Backlog", "not started", "bought"],
@@ -98,7 +98,7 @@ test("the list gains new games, and what was already said stays", async () => {
   ]);
   assert.deepEqual([plan.kept, plan.noPage.map((g) => g.appId), plan.wishlistWithoutPage], [2, [99], 1]);
 
-  assert.equal(await applyList(db, me, plan.changes), 3);
+  assert.deepEqual(await applyList(db, me, plan), { statuses: 3, times: 0 });
   const list = await db
     .select({ slug: schema.games.slug, status: schema.libraryEntries.status, platform: schema.libraryEntries.platform, notes: schema.libraryEntries.notesMd })
     .from(schema.libraryEntries)
@@ -112,5 +112,54 @@ test("the list gains new games, and what was already said stays", async () => {
     { slug: "Wished", status: "played", platform: "PS5", notes: "mine" },
   ]);
   assert.equal((await planList(db, me, owned, [4, 5, 3, 98])).changes.length, 0);
-  assert.equal(await applyList(db, me, plan.changes), 0); // a stale plan changes nothing
+  assert.deepEqual(await applyList(db, me, plan), { statuses: 0, times: 0 }); // a stale plan changes nothing
+});
+
+test("hours come from Steam, and two of them make a backlog game played", async () => {
+  const { libraryEntries: entries, games } = schema;
+  const idOf = async (slug: string) => (await db.select().from(games).where(eq(games.slug, slug)))[0].id;
+  const list = async () =>
+    Object.fromEntries(
+      (await db.select().from(entries).innerJoin(games, eq(games.id, entries.gameId)).where(eq(entries.userId, me))).map(({ library_entries: e, games: g }) => [g.slug, e]),
+    );
+  await db.delete(entries);
+  const add = async (slug: string, status: schema.GameStatus, userId = me) =>
+    db.insert(entries).values({ userId, gameId: await idOf(slug), status, notesMd: "mine" });
+  await add("Finished", "finished");
+  await add("Backlog", "not started");
+  await add("NewOwned", "not started");
+  await add("NewWish", "bought");
+  const friend = (await db.insert(schema.users).values({ handle: "friend" }).returning())[0].id;
+  await add("Backlog", "not started", friend);
+  const before = await list();
+
+  const owned = [[1, 3000], [2, 60], [103, 60], [3, 119], [4, 600], [5, 600], [6, 0]].map(([appId, minutes]) => ({ appId, name: "", minutes }));
+  const plan = await planList(db, me, owned, []);
+  assert.deepEqual(plan.changes.map((c) => [c.slug, c.to]), [
+    ["Backlog", "played"], // an hour in each of two editions
+    ["Friend", "bought"],
+    ["NewOwned", "bought"], // a minute short
+    ["Wished", "played"],
+  ]);
+  assert.deepEqual(plan.playedOwned.map((c) => c.slug), ["NewWish"]);
+  assert.deepEqual(await applyList(db, me, plan), { statuses: 4, times: 5 });
+
+  const after = await list();
+  assert.deepEqual(Object.entries(after).map(([slug, e]) => [slug, e.status, e.minutesPlayed]).sort(), [
+    ["Backlog", "played", 120],
+    ["Finished", "finished", 3000],
+    ["Friend", "bought", null],
+    ["NewOwned", "bought", 119],
+    ["NewWish", "bought", 600],
+    ["Wished", "played", 600],
+  ]);
+  assert.equal(after.Backlog.notesMd, "mine");
+  assert.deepEqual(after.Finished.updatedAt, before.Finished.updatedAt); // an open editor can still save
+  const [theirs] = await db.select().from(entries).where(eq(entries.userId, friend));
+  assert.deepEqual([theirs.status, theirs.minutesPlayed], ["not started", null]);
+
+  await applyList(db, me, { changes: plan.playedOwned, playtime: [] });
+  assert.equal((await list()).NewWish.status, "played");
+  const again = await planList(db, me, owned.map((g) => (g.appId === 1 ? { ...g, minutes: 3060 } : g)), []);
+  assert.deepEqual([again.changes, again.playedOwned, again.playtime.map((p) => p.minutes)], [[], [], [3060]]);
 });

@@ -5,7 +5,7 @@ import { ArticleHeader, CategoryBar, H2, H3, Hatnote, Html, Infobox, LastEdited,
 import { games as gamesTable } from "../../src/db/schema.js";
 import { getViewer, offerEdit } from "../lib/auth.server";
 import { getGame, getLinkIndex, getUser, OWNER, renamedTo } from "../lib/db.server";
-import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, groupByCategory, humanize, STATUS_LABELS, STATUSES } from "../lib/format";
+import { ENTITY_KIND_LABELS, ENTITY_KINDS, formatHours, formatPlaytime, groupByCategory, humanize, STATUS_LABELS, STATUSES } from "../lib/format";
 import { plainExcerpt, renderMarkdown } from "../lib/markdown.server";
 import { sourceLinks } from "../lib/repo.server";
 
@@ -53,6 +53,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     entry: entry && {
       status: entry.status,
       platform: entry.platform,
+      minutesPlayed: entry.minutesPlayed,
       reviewHtml: md(entry.reviewMd),
       notesHtml: md(entry.notesMd),
     },
@@ -129,6 +130,7 @@ export default function Game({ loaderData }: Route.ComponentProps) {
             ),
           ],
           ["Platform", entry?.platform],
+          ["Time played", entry?.minutesPlayed ? `${formatPlaytime(entry.minutesPlayed)} on Steam` : null],
           ["My notes", ownList && <Link to={`/admin/list/${encodeURIComponent(game.slug)}`}>Edit review and notes</Link>],
         ]}
         sections={[

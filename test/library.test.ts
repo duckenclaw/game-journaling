@@ -70,9 +70,10 @@ test("changing the status keeps the review, notes and platform", async () => {
 });
 
 test("an export restores everything, also after a rename", async () => {
+  await db.update(schema.libraryEntries).set({ minutesPlayed: 90 }).where(eq(schema.libraryEntries.gameId, (await entry()).game.id));
   const list = JSON.parse(JSON.stringify(await exportList(db, "sen")));
   const before = await db.select().from(schema.libraryEntries);
-  assert.match(listToMarkdown(list), /## Neva\n\nStatus: played · PS5\n\n### Review\nLovely\.\n\n### Notes\n- a note/);
+  assert.match(listToMarkdown(list), /## Neva\n\nStatus: played · PS5 · 1\.5 h on Steam\n\n### Review\nLovely\.\n\n### Notes\n- a note/);
 
   await db.delete(schema.libraryEntries);
   assert.deepEqual(await restoreList(db, list), { restored: 2, missing: [] });

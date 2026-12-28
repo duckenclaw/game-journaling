@@ -1015,30 +1015,238 @@ img {
 
 /* ── Library stats ───────────────────────────── */
 
-.stats-lead {
-  margin: 0.4em 0 0.6em;
-}
-
-.stats-grid {
+.stat-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 0 16px;
-  align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0.6em 0 12px;
 }
 
-.stats-table caption {
-  padding: 4px 0;
+.stat-tiles > div {
+  padding: 10px 14px;
+  border: 1px solid var(--border-soft);
+  border-top: 3px solid var(--green);
+  background: var(--surface-sunk);
+}
+
+.stat-tiles dt {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.stat-tiles dd {
+  margin: 0;
+  font-size: 1.75em;
   font-weight: 700;
-  text-align: left;
+  line-height: 1.25;
 }
 
-.stats-table tbody th {
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+}
+
+.charts-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.article .charts-head h3 {
+  margin: 0;
+}
+
+.segmented {
+  display: flex;
+}
+
+.segmented button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.segmented button + button {
+  border-left: 0;
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface-head);
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--green);
+}
+
+.chart {
+  min-width: 0;
+  margin: 0;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--border-soft);
+  background: var(--surface-sunk);
+}
+
+.chart figcaption {
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.chart-note {
+  color: var(--text-muted);
+  font-size: 13px;
   font-weight: 400;
-  white-space: normal;
 }
 
-.stats-table .num {
-  width: 1%;
-  text-align: right;
+.article .chart ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  padding: 2px 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+a.bar-row:hover {
+  text-decoration: none;
+}
+
+a.bar-row:hover .bar-label {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+.bar-label {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The longest bar leaves room for its number. */
+.bar-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-right: 64px;
+  border-left: 1px solid var(--border);
+}
+
+.bar-fill {
+  flex: none;
+  min-width: 2px;
+  height: 14px;
+  border-radius: 0 4px 4px 0;
+  background: var(--green);
+  transition: width 0.3s ease-out;
+}
+
+/* The status colours are defined for dots; here they fill bars. */
+.bar-fill.dot-finished {
+  background: var(--finished);
+}
+.bar-fill.dot-playing {
+  background: var(--playing);
+}
+.bar-fill.dot-played {
+  background: var(--played);
+}
+.bar-fill.dot-bought {
+  background: var(--bought);
+}
+.bar-fill.dot-not-started {
+  background: var(--not-started);
+}
+
+.bar-value {
+  margin-right: -64px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+.bar-row:hover .bar-fill {
+  filter: brightness(1.15);
+}
+
+.bar-tip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 2px);
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 2px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bar-row:hover .bar-tip,
+.bar-row:focus-visible .bar-tip {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    transition: none;
+  }
+}
+
+/* ── Confirmation window ─────────────────────── */
+
+.confirm {
+  width: min(380px, calc(100vw - 32px));
+  padding: 0;
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--green);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.confirm::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+.confirm-body {
+  padding: 16px 20px 20px;
+}
+
+.confirm h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-heading);
+  font-size: 1.5em;
+  font-weight: 400;
+}
+
+.confirm p {
+  margin: 0 0 18px;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.confirm .button {
+  height: 36px;
 }

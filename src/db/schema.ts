@@ -211,6 +211,7 @@ export const libraryEntries = pgTable(
       .references(() => games.id, { onDelete: "restrict" }),
     status: gameStatus("status"),
     platform: text("platform"),
+    minutesPlayed: integer("minutes_played"), // from Steam; null when Steam doesn't know
     reviewMd: text("review_md"),
     notesMd: text("notes_md"),
     ...timestamps,
