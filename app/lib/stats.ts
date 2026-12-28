@@ -1,4 +1,4 @@
-import { humanize } from "./format";
+import { humanize, STATUSES } from "./format";
 
 export interface StatRow {
   name: string;
@@ -8,6 +8,12 @@ export interface StatRow {
 }
 
 export interface LibraryStats {
+  /** Every game on the list; the groups below count finished ones only. */
+  total: number;
+  byStatus: { status: string; games: number }[];
+  /** Time played on Steam, whatever the status. */
+  minutesPlayed: number;
+  mostPlayed: { slug: string; title: string; status: string | null; minutesPlayed: number }[];
   finished: number;
   hours: number;
   /** Finished games that have a time estimate, so the reader can tell how complete `hours` is. */
@@ -19,6 +25,9 @@ export interface LibraryStats {
 }
 
 interface StatGame {
+  slug: string;
+  title: string;
+  minutesPlayed: number | null;
   status: string | null;
   hours: number | null;
   platform: string | null;
@@ -40,11 +49,18 @@ function tally(games: StatGame[], keys: (g: StatGame) => string[]): StatRow[] {
   return [...rows.values()].sort((a, b) => b.games - a.games || b.hours - a.hours || a.name.localeCompare(b.name));
 }
 
-/** Progress figures over the finished games. A game counts once in every group it belongs to. */
+const MOST_PLAYED = 8;
+
+/** Figures for the charts. A game counts once in every group it belongs to. */
 export function libraryStats(games: StatGame[]): LibraryStats {
   const finished = games.filter((g) => g.status === "finished");
   const timed = finished.filter((g) => g.hours != null);
+  const played = games.flatMap(({ slug, title, status, minutesPlayed }) => (minutesPlayed ? [{ slug, title, status, minutesPlayed }] : []));
   return {
+    total: games.length,
+    byStatus: STATUSES.map((status) => ({ status, games: games.filter((g) => g.status === status).length })),
+    minutesPlayed: played.reduce((sum, g) => sum + g.minutesPlayed, 0),
+    mostPlayed: played.sort((a, b) => b.minutesPlayed - a.minutesPlayed).slice(0, MOST_PLAYED),
     finished: finished.length,
     hours: timed.reduce((sum, g) => sum + g.hours!, 0),
     timed: timed.length,

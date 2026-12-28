@@ -1,10 +1,11 @@
 import { data, Form, Link, useSubmit } from "react-router";
 import type { Route } from "./+types/library";
 import { GameCard } from "../components/GameCard";
+import { StatCharts } from "../components/StatCharts";
 import { ArticleHeader } from "../components/wiki";
 import { getLibrary, getUser, OWNER } from "../lib/db.server";
 import { STATUS_LABELS, STATUSES, statusRank } from "../lib/format";
-import { formatTotalHours, libraryStats, type StatRow } from "../lib/stats";
+import { libraryStats } from "../lib/stats";
 
 const SORTS = {
   status: "By status",
@@ -13,6 +14,7 @@ const SORTS = {
   oldest: "Oldest release",
   shortest: "Shortest first",
   longest: "Longest first",
+  played: "Most played",
 } as const;
 
 export async function loader({ params, request }: Route.LoaderArgs) {
@@ -51,6 +53,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   // getLibrary returns games by title, and sort() is stable, so title stays the tie-break.
   if (sort === "status") {
     games.sort((a, b) => statusRank(a.status) - statusRank(b.status));
+  } else if (sort === "played") {
+    games.sort((a, b) => (b.minutesPlayed ?? 0) - (a.minutesPlayed ?? 0));
   } else if (sort === "shortest" || sort === "longest") {
     const dir = sort === "shortest" ? 1 : -1;
     // Games without a time sink to the bottom either way.
@@ -195,32 +199,18 @@ export default function Library({ loaderData }: Route.ComponentProps) {
           </div>
         </section>
       )}
-      {stats && stats.finished > 0 && (
+      {stats && stats.total > 0 && (
         <section aria-labelledby="stats-title">
           <h2 id="stats-title">Stats</h2>
-          <p className="stats-lead">
-            I've finished <strong>{stats.finished}</strong> games, about <strong>{formatTotalHours(stats.hours)}</strong>{" "}
-            of play (main story and side content).{" "}
-            {stats.timed < stats.finished && (
-              <span className="small">
-                {stats.finished - stats.timed} of them have no time estimate, so they add no hours.
-              </span>
-            )}
-          </p>
-          <input id="more-stats" type="checkbox" className="fold-switch" />
-          <label htmlFor="more-stats" className="fold-label">
-            By genre, platform, studio and publisher
-          </label>
-          <div className="stats-grid fold">
-            <StatTable title="Genre" rows={stats.byGenre} href={(name) => tabHref("finished", { genre: name })} />
-            <StatTable title="Platform" rows={stats.byPlatform} href={(name) => tabHref("finished", { platform: name })} />
-            <StatTable title="Studio" rows={stats.byStudio} />
-            <StatTable title="Publisher" rows={stats.byPublisher} />
-          </div>
-          <p className="small">A game counts once in each of its genres, studios and publishers.</p>
+          <StatCharts
+            stats={stats}
+            statusHref={tabHref}
+            genreHref={(genre) => tabHref("finished", { genre })}
+            platformHref={(platform) => tabHref("finished", { platform })}
+          />
         </section>
       )}
-      {(playing.length > 0 || (stats && stats.finished > 0)) && <h2>All games</h2>}
+      {(playing.length > 0 || (stats && stats.total > 0)) && <h2>All games</h2>}
 
       {games.length ? (
         <div className="gallery">
@@ -232,46 +222,5 @@ export default function Library({ loaderData }: Route.ComponentProps) {
         <p className="empty">No games match these filters.</p>
       )}
     </article>
-  );
-}
-
-const STAT_ROWS = 10;
-
-function StatTable({ title, rows, href }: { title: string; rows: StatRow[]; href?: (name: string) => string }) {
-  if (!rows.length) return null;
-  const shown = rows.slice(0, STAT_ROWS);
-  return (
-    <div className="table-scroll">
-      <table className="wikitable stats-table">
-        <caption>
-          {title}
-          {rows.length > STAT_ROWS && <span className="small"> · top {STAT_ROWS} of {rows.length}</span>}
-        </caption>
-        <thead>
-          <tr>
-            <th scope="col">{title}</th>
-            <th scope="col" className="num">Games</th>
-            <th scope="col" className="num">Hours</th>
-          </tr>
-        </thead>
-        <tbody>
-          {shown.map((r) => (
-            <tr key={r.name}>
-              <th scope="row">
-                {href ? (
-                  <Link to={href(r.name)} preventScrollReset>
-                    {r.name}
-                  </Link>
-                ) : (
-                  r.name
-                )}
-              </th>
-              <td className="num">{r.games}</td>
-              <td className="num">{r.hours ? formatTotalHours(r.hours) : "–"}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
   );
 }

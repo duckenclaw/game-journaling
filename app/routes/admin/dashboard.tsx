@@ -134,7 +134,7 @@ function MyList() {
           <a href="/admin/list/export">Download as markdown</a>, to read
         </li>
         <li>
-          <Link to="/admin/steam">Import from Steam</Link>: your library and wishlist
+          <Link to="/admin/steam">Refresh from Steam</Link>: your hours, library and wishlist
         </li>
       </ul>
     </>

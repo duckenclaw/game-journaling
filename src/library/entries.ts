@@ -84,6 +84,7 @@ const exportSchema = z.object({
       bggId: z.number().nullable(),
       status: z.enum(t.gameStatus.enumValues).nullable(),
       platform: z.string().nullable(),
+      minutesPlayed: z.number().int().nullish(), // missing in exports from before Steam times
       reviewMd: z.string().nullable(),
       notesMd: z.string().nullable(),
       updatedAt: z.string(),
@@ -101,6 +102,7 @@ export async function exportList(db: Database, handle: string): Promise<ListExpo
       bggId: t.games.bggId,
       status: t.libraryEntries.status,
       platform: t.libraryEntries.platform,
+      minutesPlayed: t.libraryEntries.minutesPlayed,
       reviewMd: t.libraryEntries.reviewMd,
       notesMd: t.libraryEntries.notesMd,
       updatedAt: t.libraryEntries.updatedAt,
@@ -122,7 +124,7 @@ export function listToMarkdown(list: ListExport): string {
   const games = list.entries.map((e) =>
     [
       `## ${e.title}`,
-      `Status: ${e.status ?? "none"}${e.platform ? ` · ${e.platform}` : ""}`,
+      `Status: ${e.status ?? "none"}${e.platform ? ` · ${e.platform}` : ""}${e.minutesPlayed ? ` · ${(e.minutesPlayed / 60).toFixed(1)} h on Steam` : ""}`,
       e.reviewMd && `### Review\n${e.reviewMd}`,
       e.notesMd && `### Notes\n${e.notesMd}`,
     ]
@@ -157,7 +159,7 @@ export async function restoreList(db: Database, raw: unknown): Promise<{ restore
         missing.push(e.game);
         continue;
       }
-      const values = { status: e.status, platform: e.platform, reviewMd: e.reviewMd, notesMd: e.notesMd, updatedAt: new Date(e.updatedAt) };
+      const values = { status: e.status, platform: e.platform, minutesPlayed: e.minutesPlayed, reviewMd: e.reviewMd, notesMd: e.notesMd, updatedAt: new Date(e.updatedAt) };
       await tx
         .insert(t.libraryEntries)
         .values({ userId: user.id, gameId: game.id, ...values })

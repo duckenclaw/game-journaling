@@ -47,6 +47,14 @@ export function releaseYear(release: string | null): string | null {
   return release?.slice(0, 4) ?? null;
 }
 
+/** "45 min", "9.5 h", "1,204 h" for time actually played. Null when there is none. */
+export function formatPlaytime(minutes: number | null | undefined): string | null {
+  if (!minutes) return null;
+  if (minutes < 60) return `${minutes} min`;
+  const hours = minutes / 60;
+  return `${hours.toLocaleString("en-US", { maximumFractionDigits: hours < 10 ? 1 : 0 })} h`;
+}
+
 /** "~12 h", "~30 min" for a time-to-beat in hours. */
 export function formatHours(hours: number | null | undefined): string | null {
   if (hours == null) return null;

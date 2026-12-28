@@ -164,14 +164,15 @@ The list can't be rebuilt from Git, so keep backups:
 ### Importing from Steam
 
 Needs `STEAM_API_KEY` and `STEAM_ID` (the 17-digit id of your profile, whose *Game details* must be
-public). Run it again whenever you like; it only adds what is new.
+public). Run it again whenever you like; it adds what is new and updates your hours.
 
 1. `npm run steam:pages` creates pages for the games in your library and wishlist, and fills in
    `steam-id` and `steam-tags` on every game page. `-- --dry-run` only shows what it would do. Commit
    and push the pages repo.
-2. **Import from Steam** in `/admin` puts them on the list: the library as Owned, the wishlist as
-   Backlog. It shows the changes first. Games already on the list keep their status, except that a
-   Backlog game you now own becomes Owned.
+2. **Refresh from Steam** in `/admin` puts them on the list with the hours you played: the library as
+   Owned, or Played from 2 hours on, and the wishlist as Backlog. It shows the changes first. Games
+   already on the list keep their status, except that a Backlog game you now own becomes Owned or
+   Played. Owned games with 2 hours or more only become Played if you tick the box.
 
 Games are matched by the Steam id IGDB has for them, never by name. Games IGDB doesn't know and DLC are
 skipped. An edition ("Definitive", "Redux", "Remastered") joins the original's page if there is one. To
@@ -256,7 +257,7 @@ Service variables:
 | `WIKI_OWNER_GITHUB_ID` | the GitHub account number that signs in as the owner: `51297941` |
 | `SITE_URL` | optional, default `https://wiki.duckenclaw.eu` |
 | `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
-| `STEAM_API_KEY`, `STEAM_ID` | only for *Import from Steam* in `/admin` |
+| `STEAM_API_KEY`, `STEAM_ID` | only for *Refresh from Steam* in `/admin` |
 | `STEAM_SKIP` | optional, Steam app ids to leave out of the import, separated by commas |
 | `WIKI_OWNER` | optional, default `sen` |
 
