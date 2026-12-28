@@ -96,7 +96,7 @@ Sync is more forgiving, so one bad file never breaks the site.
 - A game on anyone's list is never removed, and sync never touches a list. To delete a game, take it
   off the list first.
 - Removing more than 20 pages in one go is refused until you allow it, with the checkbox in `/admin`
-  or `npm run sync -- --allow-deletions`.
+  or `npm run sync -- --allow-deletions`. The checkbox appears after a sync was refused.
 
 ## Editing from anywhere
 
@@ -179,6 +179,27 @@ skipped. An edition ("Definitive", "Redux", "Remastered") joins the original's p
 attach an app to a page yourself, write its `steam-id` in the file. To leave games out, put their app ids
 in `STEAM_SKIP`, separated by commas.
 
+### Release calendar
+
+**Release calendar** in `/admin` keeps a Google calendar of the backlog games that aren't out yet: an all-day
+event for each, with the date from IGDB. When only a month, quarter or year is known, the title says so. It
+updates by itself when the list changes on the site, and the page shows and makes any other changes, such as
+a game that was delayed. Events you delete in Google Calendar stay deleted unless you ask for them back, and
+events the wiki didn't make are never touched. The rules are in
+[docs/admin-redesign.md](docs/admin-redesign.md#release-calendar).
+
+It needs `CALENDAR_ID` and `GOOGLE_SERVICE_ACCOUNT_KEY`. The calendar's secret iCal address can't be used,
+because it is read-only.
+
+1. In the [Google Cloud console](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com),
+   pick or create a project and enable the **Google Calendar API**.
+2. Under *IAM & Admin → Service accounts*, create one without any roles, then *Keys → Add key → JSON*.
+3. In Google Calendar, open the calendar's *Settings and sharing* and share it with the service account's email
+   address, with **Make changes to events**. The calendar's ID is under *Integrate calendar*.
+4. Set the two variables; the key is the text of the JSON file. Then delete the file.
+
+`npm run calendar` is separate: it adds releases to Apple Calendar on a Mac.
+
 ### Admin page
 
 `/admin`, for maintainers, or with `ADMIN_PASSWORD` (it needs `SESSION_SECRET` either way):
@@ -188,7 +209,8 @@ in `STEAM_SKIP`, separated by commas.
   name refreshes that game, sets its status and platform, and keeps its review and notes.
 - **New mechanic** and **New enemy / obstacle**: create files from the templates.
 - **Review** and **People**, see [above](#proposals).
-- **Pull & sync now**, plus the last sync's warnings.
+- **Overview**: what needs attention, upcoming releases, backups of the list, the last sync with **Pull & sync now**,
+  and which services still miss a variable.
 
 With GitHub configured, every change is one commit on `main` and the site updates right away. Without it (local dev), files are written to
 `CONTENT_DIR` directly.
@@ -256,8 +278,9 @@ Service variables:
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | for signing in with GitHub, see below |
 | `WIKI_OWNER_GITHUB_ID` | the GitHub account number that signs in as the owner: `51297941` |
 | `SITE_URL` | optional, default `https://wiki.duckenclaw.eu` |
-| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | only for adding games from `/admin` |
+| `TWITCH_CLIENT_ID`, `TWITCH_CLIENT_SECRET`, `BGG_TOKEN` | for adding games from `/admin`; the Twitch pair also for the release calendar |
 | `STEAM_API_KEY`, `STEAM_ID` | only for *Refresh from Steam* in `/admin` |
+| `CALENDAR_ID`, `GOOGLE_SERVICE_ACCOUNT_KEY` | only for the [release calendar](#release-calendar) |
 | `STEAM_SKIP` | optional, Steam app ids to leave out of the import, separated by commas |
 | `WIKI_OWNER` | optional, default `sen` |
 

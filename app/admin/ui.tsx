@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import { Link, useNavigation } from "react-router";
+import { NavLink, useNavigation, useRouteLoaderData } from "react-router";
 import { SignOut } from "../components/SignOut";
+import type { loader as rootLoader } from "../root";
 import adminCss from "../styles/admin.css?url";
 
 // Shared by the admin route modules. Admin pages are private: never indexed.
@@ -13,20 +14,54 @@ export const adminMeta = (title: string) => [
 ];
 
 export function AdminShell({ title, children }: { title: string; children: ReactNode }) {
+  const root = useRouteLoaderData<typeof rootLoader>("root");
+  const waiting = root?.waiting ?? 0;
   return (
     <div className="admin">
       <nav className="admin-nav" aria-label="Admin">
-        <Link to="/admin">Dashboard</Link>
-        <Link to="/admin/review">Review</Link>
-        <Link to="/admin/people">People</Link>
-        <Link to="/admin/games/new">Add game</Link>
-        <Link to="/admin/mechanics/new">New mechanic</Link>
-        <Link to="/admin/entities/new">New enemy / obstacle</Link>
+        <NavLink to="/admin" end>
+          Overview
+        </NavLink>
+        <NavLink to="/admin/review">
+          Review
+          {waiting > 0 && (
+            <span className="admin-count">
+              {waiting}
+              <span className="visually-hidden"> waiting</span>
+            </span>
+          )}
+        </NavLink>
+        {root?.owner && (
+          <>
+            <NavLink to="/admin/calendar">Release calendar</NavLink>
+            <NavLink to="/admin/steam">Steam</NavLink>
+          </>
+        )}
+        <NavLink to="/admin/people">People</NavLink>
+        <span className="admin-nav-new" role="group" aria-label="New page">
+          <span aria-hidden="true">New:</span>
+          <NavLink to="/admin/games/new">Game</NavLink>
+          <NavLink to="/admin/mechanics/new">Mechanic</NavLink>
+          <NavLink to="/admin/entities/new">Enemy</NavLink>
+        </span>
         <SignOut className="admin-logout" />
       </nav>
       <h1 className="admin-title">{title}</h1>
       {children}
     </div>
+  );
+}
+
+/** A boxed part of a page, under its own heading. */
+export function Panel({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) {
+  return (
+    <section className="panel">
+      <header>
+        <h2>{title}</h2>
+        {action}
+      </header>
+      {children}
+    </section>
   );
 }
 

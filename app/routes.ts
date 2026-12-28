@@ -29,6 +29,7 @@ export default [
   route("admin/login", "routes/admin/login.tsx"),
   route("admin/list/export", "routes/admin/list-export.ts"),
   route("admin/list/:slug", "routes/admin/list-entry.tsx"),
+  route("admin/calendar", "routes/admin/calendar.tsx"),
   route("admin/steam", "routes/admin/steam.tsx"),
   route("admin/games/new", "routes/admin/new-game.tsx"),
   route("admin/mechanics/new", "routes/admin/new-mechanic.tsx"),

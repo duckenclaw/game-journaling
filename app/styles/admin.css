@@ -11,14 +11,41 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 16px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--rule, #999);
+  gap: 0 18px;
+  border-bottom: 1px solid var(--border-soft, #ccc);
   font-size: 14px;
 }
 
 .admin-nav a {
+  padding: 10px 0;
   color: inherit;
+}
+
+.admin-nav a[aria-current="page"] {
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--green, #009b4c);
+}
+
+.admin-nav-new {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 18px;
+  border-left: 1px solid var(--border-soft, #ccc);
+}
+
+.admin-nav-new > span {
+  color: var(--text-muted, #555);
+}
+
+.admin-count {
+  margin-left: 5px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: var(--green-dark, #004d26);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .admin-logout {
@@ -165,24 +192,184 @@
   align-items: baseline;
 }
 
-.admin-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-  gap: 8px;
+/* Overview */
+
+.attention {
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  border-left: 4px solid var(--playing, #c77d00);
+  background: rgb(199 125 0 / 9%);
+}
+
+.admin .attention h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.attention ul {
   margin: 0;
+  padding-left: 18px;
+  overflow-wrap: anywhere;
+}
+
+.admin-quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.admin-quick .admin-field {
+  flex: 1 1 240px;
+}
+
+.admin-quick .admin-quick-source {
+  flex: 0 1 150px;
+}
+
+.admin-quick input,
+.admin-quick select,
+.admin-quick .admin-button {
+  height: 42px;
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 0 14px 14px;
+  border: 1px solid var(--border-soft, #ccc);
+}
+
+.panel > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 -14px 12px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--border-soft, #ccc);
+  background: var(--surface-head, #eee);
+  font-size: 14px;
+}
+
+.panel > header h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.panel p {
+  margin: 0 0 10px;
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+.panel details {
+  margin-top: 12px;
+}
+
+.release-list,
+.services {
+  margin: 0 0 10px;
   padding: 0;
   list-style: none;
 }
 
-.admin-stats li {
-  padding: 10px;
-  border: 1px solid var(--rule, #999);
-  font-size: 14px;
+.release-list li {
+  display: grid;
+  grid-template-columns: 7.2em minmax(0, 1fr);
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft, #ccc);
+  overflow-wrap: anywhere;
 }
 
-.admin-stats strong {
+.release-list time {
+  color: var(--text-muted, #555);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.8;
+}
+
+.services li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft, #ccc);
+}
+
+.release-list li:last-child,
+.services li:last-child {
+  border-bottom: 0;
+}
+
+.services-missing {
   display: block;
-  font-size: 20px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.service-on,
+.service-off {
+  flex: none;
+  font-size: 13px;
+}
+
+.service-on {
+  color: var(--text-muted, #555);
+}
+
+.service-off {
+  font-weight: 700;
+}
+
+.admin-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 2px 16px;
+  margin: 0 0 10px;
+}
+
+.admin-counts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.admin-counts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-form + details,
+.admin details + details,
+.admin ul + details {
+  margin-top: 16px;
+}
+
+.admin-setup {
+  margin-top: 20px;
+  padding: 0 16px 6px;
+  border: 1px solid var(--border-soft, #ccc);
+}
+
+.admin .admin-setup h2 {
+  margin-top: 14px;
+}
+
+.admin-setup li {
+  margin-bottom: 6px;
+  overflow-wrap: anywhere;
 }
 
 .admin-warnings {
@@ -365,6 +552,10 @@
     scrollbar-width: none;
   }
 
+  .admin-nav-new {
+    flex: none;
+  }
+
   .admin-nav a,
   .admin-logout button {
     display: block;
@@ -374,10 +565,6 @@
   .admin-title {
     margin: 16px 0 12px;
     font-size: 22px;
-  }
-
-  .admin-stats {
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   }
 
   .admin-button {

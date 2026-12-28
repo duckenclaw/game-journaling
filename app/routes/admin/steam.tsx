@@ -1,6 +1,7 @@
 import { Form, Link, useActionData } from "react-router";
 import type { Route } from "./+types/steam";
 import { requireOwner } from "../../lib/auth.server";
+import { listChanged } from "../../lib/calendar.server";
 import { getUser, OWNER } from "../../lib/db.server";
 import { STATUS_LABELS } from "../../lib/format";
 import { AdminShell, adminLinks, adminMeta, ErrorNote, SubmitButton } from "../../admin/ui";
@@ -9,7 +10,7 @@ import { fetchOwned, fetchWishlist, steamId } from "../../../src/steam/client.js
 import { applyList, planList, type ListChange } from "../../../src/steam/import-list.js";
 
 export const links = adminLinks;
-export const meta = () => adminMeta("Refresh from Steam");
+export const meta = () => adminMeta("Steam");
 
 async function plan() {
   const owner = await getUser(OWNER);
@@ -38,6 +39,7 @@ export async function action({ request }: Route.ActionArgs) {
     const { owner, changes, playedOwned, playtime } = await plan();
     const wanted = form.get("playedOwned") === "on" ? [...changes, ...playedOwned] : changes;
     const { statuses, times } = await applyList(db, owner.id, { changes: wanted, playtime });
+    if (statuses) listChanged();
     return { ok: `Updated the status of ${count(statuses)} and the hours of ${count(times)}.`, error: null };
   } catch (err) {
     return { ok: null, error: `Nothing was changed: ${err instanceof Error ? err.message : err}` };
@@ -58,7 +60,7 @@ export default function Steam({ loaderData }: Route.ComponentProps) {
   ].filter((g) => g.items.length);
 
   return (
-    <AdminShell title="Refresh from Steam">
+    <AdminShell title="Steam">
       <p>
         Updates the hours you've played, and adds your Steam library and wishlist to your list: a game you own as{" "}
         {STATUS_LABELS.bought}, or {STATUS_LABELS.played} from 2 hours on, and a wish as {STATUS_LABELS["not started"]}. Games already

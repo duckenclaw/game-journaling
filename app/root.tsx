@@ -28,10 +28,11 @@ import "./styles/mobile.css";
 const OWNER = "sen";
 
 export async function loader({ request }: Route.LoaderArgs) {
-  const { account, admin, edit } = await getViewer(request);
+  const { account, admin, owner, edit } = await getViewer(request);
   return {
     contributeUrl: contributeUrl(),
     admin,
+    owner,
     contributes: !admin && edit != null && proposalsEnabled(),
     waiting: admin && proposalsEnabled() ? await countOpen(db) : 0,
     signedInAs: account ? { login: account.login, blocked: account.role === "blocked" } : null,
