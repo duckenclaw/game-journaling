@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { formatPlaytime, STATUS_LABELS } from "../lib/format";
+import { STATUS_LABELS } from "../lib/format";
 import { formatTotalHours, type LibraryStats, type StatRow } from "../lib/stats";
 
 // Bar charts in plain HTML: they need no script to show, and each bar is labelled in text.
@@ -71,7 +71,7 @@ function groupBars(rows: StatRow[], measure: Measure, href?: (name: string) => s
       label: r.name,
       value: r[measure],
       shown: measure === "games" ? String(r.games) : formatTotalHours(r.hours),
-      detail: `${games(r.games)}, ${r.hours ? `about ${formatTotalHours(r.hours)}` : "no time estimate"}`,
+      detail: `${games(r.games)}, ${r.hours ? `about ${formatTotalHours(r.hours)}` : "no hours known"}`,
       to: href?.(r.name),
     }));
 }
@@ -104,14 +104,14 @@ export function StatCharts({ stats, statusHref, genreHref, platformHref }: Props
         </div>
         {stats.hours > 0 && (
           <div>
-            <dt>Time to finish those</dt>
+            <dt>Time in finished games</dt>
             <dd>~{formatTotalHours(stats.hours)}</dd>
           </div>
         )}
-        {stats.minutesPlayed > 0 && (
+        {stats.hoursPlayed > 0 && (
           <div>
-            <dt>Played on Steam</dt>
-            <dd>{formatPlaytime(stats.minutesPlayed)}</dd>
+            <dt>Time in all games</dt>
+            <dd>~{formatTotalHours(stats.hoursPlayed)}</dd>
           </div>
         )}
       </dl>
@@ -131,13 +131,13 @@ export function StatCharts({ stats, statusHref, genreHref, platformHref }: Props
         />
         <BarChart
           title="Most played"
-          note="hours on Steam"
+          note="in hours"
           bars={stats.mostPlayed.map((g) => ({
             key: g.slug,
             label: g.title,
-            value: g.minutesPlayed,
-            shown: formatPlaytime(g.minutesPlayed)!,
-            detail: `${formatPlaytime(g.minutesPlayed)}${g.status ? `, ${STATUS_LABELS[g.status].toLowerCase()}` : ""}`,
+            value: g.hours,
+            shown: `${g.estimated ? "~" : ""}${formatTotalHours(g.hours)}`,
+            detail: `${formatTotalHours(g.hours)} ${g.estimated ? "estimated" : "on Steam"}${g.status ? `, ${STATUS_LABELS[g.status].toLowerCase()}` : ""}`,
             to: `/games/${encodeURIComponent(g.slug)}`,
           }))}
         />
@@ -170,9 +170,9 @@ export function StatCharts({ stats, statusHref, genreHref, platformHref }: Props
             ))}
           </div>
           <p className="small muted">
-            A finished game counts once in each of its genres, studios and publishers. Hours here are estimates for the main story and
-            side content
-            {stats.timed < stats.finished && `; ${games(stats.finished - stats.timed)} without one add no hours`}.
+            A finished game counts once in each of its genres, studios and publishers. Hours are what I played on Steam, or else an
+            estimate for the main story and side content
+            {stats.timed < stats.finished && `; ${games(stats.finished - stats.timed)} with neither add no hours`}.
           </p>
         </>
       )}
