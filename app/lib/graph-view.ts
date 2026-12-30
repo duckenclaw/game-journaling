@@ -1,26 +1,8 @@
-import {
-  forceCollide,
-  forceLink,
-  forceManyBody,
-  forceSimulation,
-  forceX,
-  forceY,
-  type ForceLink,
-  type SimulationLinkDatum,
-  type SimulationNodeDatum,
-} from "d3-force";
+import { createPhysics, SMALLEST, type Body } from "./graph-physics";
 import { matches, NODE_FAMILIES, NODE_ICONS, NODE_KINDS, type Graph, type GraphForces, type NodeKind } from "./graph";
 
 // Draws the graph on a canvas and moves it. React decides what is shown and selected; this class
 // holds everything that changes on every frame: positions, zoom and the pointer.
-
-interface Body extends SimulationNodeDatum {
-  /** Place in the graph's nodes. Not d3's own `index`, which counts only the nodes shown. */
-  id: number;
-  radius: number;
-  x: number;
-  y: number;
-}
 
 const MIN_ZOOM = 0.05;
 const MAX_ZOOM = 6;
@@ -28,15 +10,15 @@ const MAX_ZOOM = 6;
 const CLICK_SLOP = 5;
 /** Icons are drawn once at this size, then scaled. */
 const SPRITE = 96;
-/** Nodes never look smaller than this many pixels, so their icons survive zooming out. */
-const MIN_RADIUS = 5.5;
+/** The smallest nodes never look smaller than this many pixels, so their icons survive zooming out. */
+const MIN_RADIUS = 4.5;
 
 export class GraphView {
   private readonly ctx: CanvasRenderingContext2D;
+  private readonly physics: ReturnType<typeof createPhysics>;
   private readonly bodies: Body[];
   private readonly near: Set<number>[];
-  private readonly simulation = forceSimulation<Body>();
-  private readonly links: ForceLink<Body, SimulationLinkDatum<Body>> = forceLink<Body, SimulationLinkDatum<Body>>();
+  private readonly simulation: ReturnType<typeof createPhysics>["simulation"];
   private readonly cleanup = new AbortController();
   private readonly resizer: ResizeObserver;
   private readonly calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,21 +51,14 @@ export class GraphView {
   ) {
     this.ctx = canvas.getContext("2d")!;
     this.near = near.map((n) => new Set(n));
-    // A spiral, as d3 would place them; set here because hidden nodes need a place too.
-    this.bodies = graph.nodes.map((_, id) => {
-      const distance = 12 * Math.sqrt(id + 0.5);
-      const angle = id * Math.PI * (3 - Math.sqrt(5));
-      return { id, radius: Math.min(26, 5 + 1.8 * Math.sqrt(near[id].length)), x: distance * Math.cos(angle), y: distance * Math.sin(angle) };
-    });
-
+    this.physics = createPhysics(graph);
+    this.bodies = this.physics.bodies;
+    this.simulation = this.physics.simulation;
     this.simulation
-      .force("collide", forceCollide<Body>((b) => b.radius + 2))
-      .force("link", this.links)
       .on("tick", () => {
         if (this.following) this.fitNow();
         this.draw();
-      })
-      .stop();
+      });
 
     this.readColors();
     const { signal } = this.cleanup;
@@ -107,22 +82,13 @@ export class GraphView {
     this.shown = this.bodies.filter((b) => shown.has(b.id));
     this.shownLinks = this.graph.links.filter(([a, b]) => shown.has(a) && shown.has(b));
     if (this.hovered != null && !shown.has(this.hovered)) this.hovered = null;
-    this.simulation.nodes(this.shown);
-    this.links.links(this.shownLinks.map(([a, b]) => ({ source: this.bodies[a], target: this.bodies[b] })));
+    this.physics.show(this.shown, this.shownLinks);
     this.following = true;
     this.run(0.6);
   }
 
-  setForces({ center, repel, link, distance }: GraphForces) {
-    const degree = (end: Body | string | number) => this.near[(end as Body).id].size;
-    this.simulation
-      .force("x", forceX<Body>().strength(center))
-      .force("y", forceY<Body>().strength(center))
-      .force("charge", forceManyBody<Body>().strength(-repel).distanceMax(900));
-    // Links of a busy node pull less each, or a publisher with 40 games would fold into a point.
-    this.links
-      .distance((l) => distance + (l.source as Body).radius + (l.target as Body).radius)
-      .strength((l) => Math.min(1, link / Math.min(degree(l.source), degree(l.target))));
+  setForces(forces: GraphForces) {
+    this.physics.setForces(forces);
     this.run(0.6);
   }
 
@@ -302,7 +268,8 @@ export class GraphView {
 
   /** A node's radius as drawn, in graph units. */
   private size(b: Body) {
-    return Math.max(b.radius, MIN_RADIUS / this.zoom);
+    // Zoomed out, hubs still look bigger than the rest, only less so.
+    return Math.max(b.radius, (MIN_RADIUS * Math.sqrt(b.radius / SMALLEST)) / this.zoom);
   }
 
   private bodyAt(x: number, y: number, slack: number): Body | null {
@@ -405,7 +372,7 @@ export class GraphView {
   /** Titles under the nodes, biggest first, leaving out the ones that would overlap. */
   private paintLabels(inView: Body[], active: number | null, found: Set<number> | null, bright: (i: number) => boolean) {
     const { ctx, zoom, colors } = this;
-    const wanted = (b: Body) => b.id === active || b.id === this.selected || (bright(b.id) && (active != null || !!found || b.radius * zoom > 11));
+    const wanted = (b: Body) => b.id === active || b.id === this.selected || (bright(b.id) && (active != null || !!found || this.size(b) * zoom > 10));
     const rank = (b: Body) => (b.id === active ? 2000 : b.id === this.selected ? 1000 : 0) + b.radius;
     ctx.font = `12px ${colors.font}`;
     ctx.textAlign = "center";

@@ -127,11 +127,17 @@ export interface GraphForces {
   link: number;
   /** The length links try to have. */
   distance: number;
+  /** How much nodes gather around the best connected one they link to, from 0 to 1. */
+  group: number;
+  /** How much bigger each link makes a node. */
+  size: number;
 }
 
-export const DEFAULT_FORCES: GraphForces = { center: 0.08, repel: 120, link: 1, distance: 40 };
+export const DEFAULT_FORCES: GraphForces = { center: 0.08, repel: 120, link: 1, distance: 40, group: 0.7, size: 6 };
 
 export const FORCE_CONTROLS: { key: keyof GraphForces; label: string; min: number; max: number; step: number }[] = [
+  { key: "group", label: "Group around hubs", min: 0, max: 1, step: 0.05 },
+  { key: "size", label: "Size by links", min: 0, max: 12, step: 0.5 },
   { key: "center", label: "Pull to the centre", min: 0, max: 0.4, step: 0.01 },
   { key: "repel", label: "Push apart", min: 0, max: 600, step: 10 },
   { key: "link", label: "Pull of links", min: 0, max: 2, step: 0.05 },

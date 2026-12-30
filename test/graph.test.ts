@@ -7,6 +7,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
 import { DEFAULT_FILTERS, DEFAULT_FORCES, neighbours, readSettings, visibleNodes, type Graph, type GraphFilters } from "../app/lib/graph.js";
+import { createPhysics, hubs } from "../app/lib/graph-physics.js";
 import type { Database } from "../src/db/index.js";
 import * as schema from "../src/db/schema.js";
 import { loadGraph } from "../src/graph/load-graph.js";
@@ -81,4 +82,23 @@ test("saved settings survive, broken ones don't", () => {
   const saved = readSettings(JSON.stringify({ filters: { hidden: ["studio", "gone"], minLinks: 2, unwritten: false, query: "x", depth: 2 }, forces: { repel: 300 } }));
   assert.deepEqual(saved.filters, { hidden: ["studio"], minLinks: 2, unwritten: false, query: "", depth: 0 });
   assert.deepEqual(saved.forces, { ...DEFAULT_FORCES, repel: 300 });
+});
+
+test("nodes gather around the best connected one they link to", () => {
+  // Two hubs with six pages each, and one page that links to both.
+  const pages = Array.from({ length: 14 }, (_, i) => ({ id: `game:${i}`, kind: "game" as const, title: `${i}`, href: null }));
+  const links: [number, number][] = [2, 3, 4, 5, 6, 7].map((i) => [0, i]);
+  links.push(...[8, 9, 10, 11, 12, 13].map((i): [number, number] => [1, i]), [1, 2]);
+  const two: Graph = { nodes: pages, links };
+  assert.deepEqual(hubs(neighbours(two)), [0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1]);
+  assert.deepEqual(hubs([[1, 2], [0, 2], [0, 1], []]), [0, 0, 0, 3], "equals share one hub, and a lone page is its own");
+
+  const { bodies, simulation, setForces, show } = createPhysics(two);
+  setForces(DEFAULT_FORCES);
+  show(bodies, links);
+  simulation.tick(300);
+  assert.ok(bodies[0].radius > bodies[2].radius && bodies[2].radius > bodies[3].radius, "more links, bigger");
+  const apart = (a: number, b: number) => Math.hypot(bodies[a].x - bodies[b].x, bodies[a].y - bodies[b].y);
+  for (const i of [3, 4, 5, 6, 7]) assert.ok(apart(i, 0) < apart(i, 1), `${i} is nearer its own hub`);
+  for (const i of [8, 9, 10, 11, 12, 13]) assert.ok(apart(i, 1) < apart(i, 0), `${i} is nearer its own hub`);
 });
