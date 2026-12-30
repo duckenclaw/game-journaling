@@ -7,6 +7,8 @@ export default [
   route("games/:slug/:entity", "routes/entity.tsx"),
   route("mechanics", "routes/mechanics.tsx"),
   route("mechanics/:slug", "routes/mechanic.tsx"),
+  route("graph", "routes/graph.tsx"),
+  route("graph/node", "routes/graph-node.ts"),
   route("edit/*", "routes/edit.tsx"),
   route("search", "routes/search.tsx"),
   route("random", "routes/random.ts"),

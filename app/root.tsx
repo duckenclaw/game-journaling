@@ -158,6 +158,9 @@ function Sidebar({ root }: { root?: RootData }) {
             </NavLink>
           </li>
           <li>
+            <NavLink to="/graph">Graph</NavLink>
+          </li>
+          <li>
             <Link to="/random">Random page</Link>
           </li>
         </ul>

@@ -12,6 +12,7 @@ see its [contributing guide](https://github.com/duckenclaw/game-wiki/blob/main/C
 - `/games/:slug`: a game's details, review and the mechanics written up for it
 - `/games/:slug/:name`: an enemy, boss or obstacle of that game, and the mechanics it uses
 - `/mechanics` and `/mechanics/:slug`: a mechanic's definition and how each game uses it
+- `/graph`: every page and how they link, as a graph with filters, adjustable forces and a side panel
 - `/admin`: owner-only page to add games, edit the game list and create mechanic and entity pages
 - `/edit/…`: owner-only editor for game, mechanic and enemy pages, with a live preview
 
